@@ -1,0 +1,16 @@
+name: Accessibility problem
+description: Report a keyboard, screen-reader, contrast, layout or caption problem.
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened and what should happen?
+      description: Include device, browser and assistive technology if useful. Avoid private information.
+    validations:
+      required: true

@@ -1,0 +1,23 @@
+name: Factual correction
+description: Correct a claim, quotation, bill status or attribution.
+title: "Correction: "
+body:
+  - type: textarea
+    id: passage
+    attributes:
+      label: Page and exact passage
+      description: Include the page URL and the wording to correct. Do not post private information.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Original source, date and surrounding context
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed correction and reason
+    validations:
+      required: true

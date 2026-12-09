@@ -1,5 +1,62 @@
 use laravel::prelude::*;
 
 pub fn routes(route: &mut Router) {
-    route.view("/", "home");
+    route.get("/media/prevent-extinction.svg", async || {
+        (
+            [
+                ("content-type", "image/svg+xml"),
+                (
+                    "content-disposition",
+                    "attachment; filename=\"prevent-extinction.svg\"",
+                ),
+            ],
+            include_bytes!("../../public/media/prevent-extinction.svg").as_slice(),
+        )
+    });
+    route.get("/media/prevent-extinction-1080x1350.png", async || {
+        (
+            [
+                ("content-type", "image/png"),
+                (
+                    "content-disposition",
+                    "attachment; filename=\"prevent-extinction-1080x1350.png\"",
+                ),
+            ],
+            include_bytes!("../../public/media/prevent-extinction-1080x1350.png").as_slice(),
+        )
+    });
+    route.get("/media/prevent-extinction-a4.pdf", async || {
+        (
+            [
+                ("content-type", "application/pdf"),
+                (
+                    "content-disposition",
+                    "attachment; filename=\"prevent-extinction-a4.pdf\"",
+                ),
+            ],
+            include_bytes!("../../public/media/prevent-extinction-a4.pdf").as_slice(),
+        )
+    });
+    let pages: Vec<serde_json::Value> =
+        serde_json::from_str(include_str!(concat!(env!("OUT_DIR"), "/site.json")))
+            .expect("validated site manifest");
+    let mut not_found = String::new();
+    for page in pages {
+        let path = page["path"].as_str().unwrap();
+        let body = page["body"].as_str().unwrap().to_owned();
+        let content_type = page["content_type"].as_str().unwrap().to_owned();
+        if path == "/404/" {
+            not_found = body;
+            continue;
+        }
+        route.get(path, move || {
+            let body = body.clone();
+            let content_type = content_type.clone();
+            async move { ([("content-type", content_type)], body) }
+        });
+    }
+    route.fallback(move || {
+        let body = not_found.clone();
+        async move { (StatusCode::NOT_FOUND, laravel::view::Html::raw(body)) }
+    });
 }

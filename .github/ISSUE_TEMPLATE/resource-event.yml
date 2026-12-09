@@ -1,0 +1,22 @@
+name: Resource or event
+description: Suggest a source, video, statement or independently organized event.
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Original publisher or organizer URL
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Title, author or organizer, date and context
+      description: For events include start/end time, IANA time zone and location. For statements include exact wording and context.
+    validations:
+      required: true
+  - type: textarea
+    id: relevance
+    attributes:
+      label: Relevance, limitations and rights
+    validations:
+      required: true

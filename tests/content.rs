@@ -1,0 +1,125 @@
+#[path = "../build/content.rs"]
+mod content;
+
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::Path;
+
+fn copy_directory(from: &Path, to: &Path) {
+    fs::create_dir_all(to).unwrap();
+    for entry in fs::read_dir(from).unwrap() {
+        let path = entry.unwrap().path();
+        let target = to.join(path.file_name().unwrap());
+        if path.is_dir() {
+            copy_directory(&path, &target);
+        } else {
+            fs::copy(&path, &target).unwrap();
+        }
+    }
+}
+
+fn fixture() -> tempfile::TempDir {
+    let directory = tempfile::tempdir().unwrap();
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    for folder in ["content", "resources", "public"] {
+        copy_directory(&root.join(folder), &directory.path().join(folder));
+    }
+    directory
+}
+
+fn compile(root: &Path, noindex: bool) -> Result<Vec<serde_json::Value>, String> {
+    let output = root.join("output");
+    content::build(root, &output, "2026-12-09", noindex)?;
+    Ok(serde_json::from_str(&fs::read_to_string(output.join("site.json")).unwrap()).unwrap())
+}
+
+#[test]
+fn duplicate_ids_and_paths_name_the_editorial_problem() {
+    let root = fixture();
+    let page = root.path().join("content/pages/proposal.md");
+    fs::copy(&page, root.path().join("content/pages/duplicate.md")).unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(error.contains("duplicate id proposal"), "{error}");
+    fs::remove_file(root.path().join("content/pages/duplicate.md")).unwrap();
+    let text = fs::read_to_string(&page)
+        .unwrap()
+        .replace("path: /proposal/", "path: /");
+    fs::write(&page, text).unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(
+        error.contains("duplicate page path /") && error.contains("proposal.md"),
+        "{error}"
+    );
+}
+
+#[test]
+fn missing_sources_assets_and_invalid_event_zones_fail_the_build() {
+    let root = fixture();
+    let source = root.path().join("content/sources/microsoft-smith.md");
+    let original = fs::read_to_string(&source).unwrap();
+    fs::remove_file(&source).unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(error.contains("unknown source microsoft-smith"), "{error}");
+    fs::write(source, original).unwrap();
+    let event = root.path().join("content/events/ban-rsi-meetup.md");
+    let original = fs::read_to_string(&event).unwrap();
+    fs::write(&event, original.replace("Europe/London", "Not/AZone")).unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(error.contains("timezone must be an IANA name"), "{error}");
+    fs::write(event, original).unwrap();
+    fs::remove_file(root.path().join("public/media/prevent-extinction.svg")).unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(error.contains("missing or unsafe asset"), "{error}");
+}
+
+#[test]
+fn source_links_are_resolved_and_markdown_is_sanitized() {
+    let source = content::parse("source.md", "---\nid: evidence\nkind: source\ntitle: Evidence\npublished: true\nurl: https://example.org/corrected\n---\n\nOriginal source.\n").unwrap();
+    let records = BTreeMap::from([("evidence".to_owned(), source)]);
+    let page = content::parse("page.md", "---\nid: page\nkind: page\ntitle: Page\npublished: true\n---\n\n[Evidence](source:evidence)\n\n<img src=\"x\" onerror=\"alert(1)\">\n").unwrap();
+    let html = content::render_markdown(&page, &records).unwrap();
+    assert!(html.contains("https://example.org/corrected"));
+    assert!(!html.contains("onerror"));
+    let unsafe_page = content::parse("unsafe.md", "---\nid: unsafe\nkind: page\ntitle: Unsafe\npublished: true\n---\n\n<iframe src=\"https://example.org/\"></iframe>\n").unwrap();
+    assert!(
+        content::render_markdown(&unsafe_page, &records)
+            .unwrap_err()
+            .contains("unsafe embed")
+    );
+}
+
+#[test]
+fn broken_internal_links_are_reported_with_the_filename() {
+    let root = fixture();
+    let path = root.path().join("content/pages/about.md");
+    let text = format!(
+        "{}\n[Missing](/never-published/)\n",
+        fs::read_to_string(&path).unwrap()
+    );
+    fs::write(path, text).unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(
+        error.contains("about.md") && error.contains("broken internal link /never-published/"),
+        "{error}"
+    );
+}
+
+#[test]
+fn drafts_are_excluded_and_preview_builds_are_noindex() {
+    let root = fixture();
+    fs::write(root.path().join("content/pages/draft.md"), "---\nid: secret-draft\nkind: page\ntitle: Secret draft\npublished: false\n---\n\nUnreleased text.\n").unwrap();
+    let pages = compile(root.path(), true).unwrap();
+    assert!(
+        !serde_json::to_string(&pages)
+            .unwrap()
+            .contains("Unreleased text.")
+    );
+    let home = pages.iter().find(|r| r["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    assert!(home.contains("noindex, nofollow"));
+    let robots = pages.iter().find(|r| r["path"] == "/robots.txt").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    assert!(robots.contains("Disallow: /"));
+}

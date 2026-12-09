@@ -1,0 +1,13 @@
+name: Design suggestion
+description: Suggest a clearer layout or campaign graphic.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Reader problem and proposed improvement
+    validations:
+      required: true
+  - type: textarea
+    id: rights
+    attributes:
+      label: Artwork sources and reuse permission

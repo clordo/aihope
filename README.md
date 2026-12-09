@@ -1,58 +1,96 @@
-# aihope.fyi
+# AIhope.fyi · Human Oversight
 
-An empty static-content site served by [Laravel for Rust](https://laravel.com/rust).
-All pages and assets live in this repository. No database, Redis, Node.js, or
-frontend build is required. The homepage contains only the site name.
+A campaign site served by official [Laravel for Rust](https://laravel.com/rust).
+Warm paper, cobalt typography and the supplied Prevent Extinction artwork lead
+the design. The policy is visibly a draft; the campaign’s proposed century term
+is kept distinct from other organizations’ conditions and introduced US bills.
 
-## Run locally
+## Run
 
-Install [Rust with rustup](https://rustup.rs) and a C compiler/linker. The repo
-pins Rust 1.99.0 and Laravel for Rust 0.3.0 (currently beta).
+Install rustup and a C compiler/linker. Rust 1.99.0, Laravel for Rust 0.3.0 and
+all resolved dependencies are pinned. No database, Redis, Node.js, migration,
+queue worker, login or persistent session is required.
 
 ```sh
 cp .env.example .env
 cargo run --locked -- key:generate
-cargo run --locked
+SITE_NOINDEX=true cargo run --locked
 ```
 
-Visit <http://localhost:3000>. Edit `resources/views/home.html` and refresh;
-debug mode reloads templates automatically.
+Visit <http://localhost:3000>. Markdown is compiled into the binary; rebuild
+after editing content. The framework is beta; upgrades need an explicit review.
 
-## Add content
+## Content and architecture
 
-- Keep HTML pages in `resources/views/`.
-- Register pages in `src/routes/web.rs`, for example
-  `route.view("/about", "about");` for `resources/views/about.html`.
-- Put CSS, images, and other public files in `public/`. Files there are served
-  at the corresponding URL, such as `/assets/site.css`.
+`content/` holds one Markdown/YAML record per page, source, claim, statement,
+event, petition, video or poster. `content/site/settings.md` holds navigation,
+UI copy, public repo URL, artist credit and the supplied Buttondown destination.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the GitHub web-editor workflow.
 
-Routes use the stateless routing group, so public pages don't start sessions or
-set session cookies. Database, Redis, and Inertia features are disabled in
-`Cargo.toml`. `/up` is the health endpoint; unknown URLs return 404.
+`build/content.rs` validates metadata and references, sanitizes Markdown, renders
+layout templates and writes immutable `site.json` and `routes.json` into Cargo’s
+build output. The manifest, pages, sitemap, robots and RSS are embedded in the
+binary. This is our build step, not a built-in framework static exporter.
+`src/routes/web.rs` registers explicit GET/HEAD routes and an actual 404.
+Laravel accepts either trailing-slash form; canonical URLs use the slash. Public assets are packaged separately.
 
-## Check
+The build rejects duplicate IDs/paths, missing fields/sources/assets, unsafe raw
+embeds, invalid video IDs, event offsets inconsistent with IANA zones and broken
+internal page/asset links. Drafts remain in Git but are omitted from output.
+Events archive according to `SITE_BUILD_DATE` (UTC date at build time by default);
+the browser also moves ended events into the archive. Rebuild regularly for
+up-to-date no-JavaScript event categories.
+
+Filters and video players progressively enhance complete HTML. No third-party
+video request occurs before Play. A direct watch link always works without
+JavaScript. YouTube and Buttondown were blocked from this environment; their
+playback/captions and opt-in/unsubscribe flows still need the owners’ live checks.
+
+## Verify
 
 ```sh
 cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
-```
-
-## Deploy
-
-```sh
 cargo build --release --locked
 ```
 
-Deploy `target/release/aihope`, `resources/views/`, and `public/`. Run the binary
-from the directory containing those folders, or set `APP_BASE_PATH` to it.
-Provide a writable `storage/` directory for framework runtime files.
+The tests cover generated routes, content and metadata failure cases, source
+resolution, sanitization, privacy behavior, drafts, poster assets and feeds.
+CI uses read-only permissions and no production secrets. PR builds use
+`SITE_NOINDEX=true`; no automatic production deployment is configured.
 
-Use the settings in `.env.example`, set `APP_ENV=production`,
-`APP_DEBUG=false`, and `APP_URL=https://aihope.fyi`, and provide a fresh
-`APP_KEY` generated with `./aihope key:generate --show`. Keep the key outside Git.
-Set `SERVER_HOST` and `SERVER_PORT` for your host. Run `./aihope` under your
-platform's process manager and terminate HTTPS at its reverse proxy.
+## Deploy and roll back
 
-No migrations, queue workers, or external data services are needed. Content
-changes deploy with the repo; restart the server to reload production templates.
+```sh
+SITE_BUILD_DATE=$(date -u +%F) cargo build --release --locked
+```
+
+Deploy `target/release/aihope` with `public/`. Content and templates are already
+in the binary. Use an immutable release directory and start the binary there,
+or point `APP_BASE_PATH` at it. Nothing needs to write campaign content at runtime.
+Logs go to stderr. Keep `.env` and keys outside Git.
+
+Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://aihope.fyi`,
+`SERVER_HOST=0.0.0.0` and the port required by the host. Copy the memory/sync
+driver settings from `.env.example`. Set `APP_KEY` through the host’s secrets
+configuration if needed for future encrypted features. No database or Redis
+endpoint is required. `/up` is the health endpoint. Clordo’s reverse proxy should
+terminate TLS; domain routing and production deployment remain host tasks.
+
+For a staging binary, build with `SITE_NOINDEX=true`. For production, unset that
+variable or set it to false and rebuild. Never promote a noindex staging binary
+without rebuilding. Switch releases atomically, check `/up`, the homepage and a
+poster asset, and retain the previous binary plus matching `public/` directory
+for rollback. No data migration is involved.
+
+## Editorial and reuse status
+
+The source policy and verification limits are in [SOURCE_POLICY.md](SOURCE_POLICY.md).
+Tor Miller permits reuse, adaptation and sharing of the campaign artwork; please
+credit aihope.fyi, with optional artist credit to Tor Miller at tormiller.net.
+See [RIGHTS.md](RIGHTS.md). Other poster variants await approved originals.
+Policy thresholds, jurisdiction and final scope remain open draft decisions;
+the site does not collect support against that unsettled definition.
+
+Developed & Hosted by [Clordo](https://clordo.com/).
