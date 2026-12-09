@@ -84,6 +84,11 @@ without rebuilding. Switch releases atomically, check `/up`, the homepage and a
 poster asset, and retain the previous binary plus matching `public/` directory
 for rollback. No data migration is involved.
 
+Production host validation allows `aihope.fyi`, `www.aihope.fyi`, and the
+deployment address `aihope.laravel.cloud`. This lets the Cloud address work even
+when `APP_URL` uses the preferred public domain. Add any future serving domains
+to the explicit list in `src/app.rs`; unrelated hosts remain rejected with 400.
+
 ## Editorial and reuse status
 
 The source policy and verification limits are in [SOURCE_POLICY.md](SOURCE_POLICY.md).

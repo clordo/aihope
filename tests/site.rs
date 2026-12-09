@@ -1,5 +1,34 @@
 use laravel::testing::prelude::*;
 
+fn production() -> Application {
+    app::testing::configure()
+        .with_env("APP_ENV", "production")
+        .with_env("APP_URL", "https://aihope.fyi")
+        .create()
+}
+
+#[laravel::test(app = production)]
+async fn production_accepts_the_campaign_and_laravel_cloud_hosts(app: Application) {
+    for host in ["aihope.fyi", "www.aihope.fyi", "aihope.laravel.cloud"] {
+        app.get("/")
+            .header("host", host)
+            .await
+            .assert_ok()
+            .assert_see("A proposal from Human Oversight");
+    }
+}
+
+#[laravel::test(app = production)]
+async fn production_rejects_unrelated_and_lookalike_hosts(app: Application) {
+    for host in [
+        "unrelated.example",
+        "aihope.laravel.cloud.attacker.example",
+        "other.laravel.cloud",
+    ] {
+        app.get("/").header("host", host).await.assert_bad_request();
+    }
+}
+
 #[laravel::test]
 async fn the_homepage_renders_without_session_cookies(app: Application) {
     app.get("/")
