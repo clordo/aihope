@@ -1,9 +1,9 @@
 ---
 id: control-explainer
 kind: video
-title: We are no longer in control of the AI situation.
+title: This might be the worst AI warning we get.
 published: true
-checked: '2026-12-09'
+checked: '2026-12-10'
 youtube_id: xFYUo0ZmK-A
 url: https://www.youtube.com/watch?v=xFYUo0ZmK-A
 publisher: AI In Context · Aric Floyd

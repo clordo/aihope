@@ -113,7 +113,13 @@ async fn the_site_renders_native_youtube_embeds_and_the_supplied_links(app: Appl
         .assert_see_html("69lmLakvDdE")
         .assert_see_html("ai-2027.com")
         .assert_see("Lex Fridman Podcast #506")
-        .assert_see_html("https://www.youtube.com/embed/69lmLakvDdE")
+        .assert_see("This might be the worst AI warning we get.")
+        .assert_dont_see("We are no longer in control of the AI situation.")
+        .assert_see_html("https://www.youtube-nocookie.com/embed/69lmLakvDdE")
+        .assert_see_html("https://www.youtube-nocookie.com/embed/xFYUo0ZmK-A")
+        .assert_see_html("https://www.youtube-nocookie.com/embed/NzBelP6Srgo")
+        .assert_see_html("https://www.youtube-nocookie.com/embed/5KVDDfAkRgc")
+        .assert_dont_see_html("https://www.youtube.com/embed/")
         .assert_see_html("<iframe")
         .assert_dont_see_html("i.ytimg.com")
         .assert_dont_see_html("data-play")
@@ -123,7 +129,12 @@ async fn the_site_renders_native_youtube_embeds_and_the_supplied_links(app: Appl
     app.get("/what-is-rsi/")
         .await
         .assert_ok()
-        .assert_see_html("https://www.youtube.com/embed/5KVDDfAkRgc");
+        .assert_see_html("https://www.youtube-nocookie.com/embed/5KVDDfAkRgc")
+        .assert_dont_see_html("https://www.youtube.com/embed/");
+    app.get("/privacy/")
+        .await
+        .assert_ok()
+        .assert_see("youtube-nocookie.com");
     app.get("/posters/")
         .await
         .assert_ok()
