@@ -8,6 +8,7 @@
     </div>
     <h3><a href="{{ record.data.url }}">{{ record.data.title }}</a></h3>
     <p class="small">{{ record.data.publisher }}{% if record.data.published_at|default(false) %} · <time datetime="{{ record.data.published_at }}">{{ record.data.published_at }}</time>{% endif %}</p>
+    {% if record.html %}<div class="video-blurb prose">{{ record.html|safe }}</div>{% endif %}
 </article>
 {% endmacro %}
 {% macro event_link(event) %}
@@ -86,6 +87,7 @@
         <div class="quote-list">{% for statement in statements %}<figure class="quote" id="{{ statement.data.id }}">
             <blockquote><p>{{ statement.data.excerpt }}</p></blockquote>
             <figcaption><strong>{{ statement.data.speaker }}</strong>{% if statement.data.organization != statement.data.speaker %} · {{ statement.data.organization }}{% endif %}<span class="small">{{ statement.data.source_date }} · <a href="{{ statement.data.source_records[0].url }}">{{ site.labels.source }}</a></span></figcaption>
+            {% if statement.html %}<div class="quote-note prose">{{ statement.html|safe }}</div>{% endif %}
         </figure>{% endfor %}</div>
         {% endif %}
         {% if page.data.collection|default('') == 'sources' %}<ul class="reading-list source-catalog">{% for source in sources %}<li id="{{ source.data.id }}"><a href="{{ source.data.url }}">{{ source.data.title }}</a><span class="small">{{ source.data.publisher }}</span></li>{% endfor %}</ul>{% endif %}
