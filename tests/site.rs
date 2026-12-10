@@ -47,6 +47,18 @@ async fn public_assets_are_served(app: Application) {
         .await
         .assert_ok()
         .assert_see("#13299a");
+    let manifest: Vec<serde_json::Value> =
+        serde_json::from_str(include_str!(concat!(env!("OUT_DIR"), "/site.json"))).unwrap();
+    let css = manifest
+        .iter()
+        .find(|item| item["content_type"] == "text/css; charset=utf-8")
+        .unwrap();
+    app.get(css["path"].as_str().unwrap())
+        .await
+        .assert_ok()
+        .assert_header("content-type", "text/css; charset=utf-8")
+        .assert_header("cache-control", "public, max-age=31536000, immutable")
+        .assert_see(".youtube-player iframe");
 }
 
 #[laravel::test]
@@ -77,7 +89,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
 }
 
 #[laravel::test]
-async fn the_site_links_the_supplied_destinations_without_loading_players(app: Application) {
+async fn the_site_renders_native_youtube_embeds_and_the_supplied_links(app: Application) {
     app.get("/updates/")
         .await
         .assert_ok()
@@ -88,11 +100,17 @@ async fn the_site_links_the_supplied_destinations_without_loading_players(app: A
         .assert_see_html("69lmLakvDdE")
         .assert_see_html("ai-2027.com")
         .assert_see("Lex Fridman Podcast #506")
-        .assert_see_html("i.ytimg.com")
+        .assert_see_html("https://www.youtube.com/embed/69lmLakvDdE")
+        .assert_see_html("<iframe")
+        .assert_dont_see_html("i.ytimg.com")
+        .assert_dont_see_html("data-play")
         .assert_dont_see("A video shared by Tor Miller")
         .assert_dont_see("A proposal from Human Oversight")
-        .assert_dont_see_html("data-filter")
-        .assert_dont_see_html("<iframe");
+        .assert_dont_see_html("data-filter");
+    app.get("/what-is-rsi/")
+        .await
+        .assert_ok()
+        .assert_see_html("https://www.youtube.com/embed/5KVDDfAkRgc");
     app.get("/posters/")
         .await
         .assert_ok()

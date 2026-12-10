@@ -1,5 +1,7 @@
+use std::collections::hash_map::DefaultHasher;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
+use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
 
 use chrono::{DateTime, NaiveDate};
@@ -486,6 +488,23 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
     if let Some(signup) = site["signup_url"].as_str().filter(|s| !s.is_empty()) {
         validate_url(&settings.file, signup)?;
     }
+    let mut manifest = Vec::new();
+    for (extension, content_type) in [
+        ("css", "text/css; charset=utf-8"),
+        ("js", "text/javascript; charset=utf-8"),
+    ] {
+        let file = format!("public/assets/site.{extension}");
+        let body = fs::read_to_string(root.join(&file)).map_err(|e| error(&file, e))?;
+        let mut hash = DefaultHasher::new();
+        body.hash(&mut hash);
+        manifest.push(json!({
+            "path":format!("/assets/site-{:016x}.{extension}", hash.finish()),
+            "body":body,
+            "content_type":content_type
+        }));
+    }
+    let stylesheet_url = manifest[0]["path"].as_str().unwrap().to_owned();
+    let script_url = manifest[1]["path"].as_str().unwrap().to_owned();
     let mut environment = Environment::new();
     environment.set_loader(minijinja::path_loader(root.join("resources/views")));
     environment.set_undefined_behavior(minijinja::UndefinedBehavior::Strict);
@@ -520,7 +539,9 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
     for page in &pages {
         routes.insert(required(page, "path")?.to_owned());
     }
-    let mut manifest = Vec::new();
+    for asset in &manifest {
+        routes.insert(asset["path"].as_str().unwrap().to_owned());
+    }
     for page in &pages {
         let path = required(page, "path")?;
         let mut graph = vec![json!({"@type":"WebSite","name":site["name"],"url":origin})];
@@ -552,7 +573,8 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
                 site => site, page => page, records => records, statements => statements,
                 sources => sources, posters => posters, videos => videos, petitions => petitions,
                 events => events, archived_events => archived_events, build_date => date, noindex => noindex, schema => schema,
-                canonical => format!("{origin}{path}"), repository => repo
+                canonical => format!("{origin}{path}"), repository => repo,
+                stylesheet_url => stylesheet_url, script_url => script_url
             ))
             .map_err(|e| error(&page.file, e))?;
         check_links(&page.file, &html, &routes, root)?;

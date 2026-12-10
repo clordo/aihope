@@ -3,11 +3,8 @@
 {% endmacro %}
 {% macro video(record) %}
 <article class="video-card">
-    <div class="video-stage" data-video="{{ record.data.youtube_id }}" data-title="{{ record.data.title }}">
-        <a class="video-preview" data-play href="{{ record.data.url }}" aria-label="{{ site.labels.play }}: {{ record.data.title }}">
-            <img src="https://i.ytimg.com/vi/{{ record.data.youtube_id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" referrerpolicy="no-referrer">
-            <span class="video-play-icon" aria-hidden="true"></span>
-        </a>
+    <div class="youtube-player">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/{{ record.data.youtube_id }}" title="{{ record.data.title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <h3><a href="{{ record.data.url }}">{{ record.data.title }}</a></h3>
     <p class="small">{{ record.data.publisher }}{% if record.data.published_at|default(false) %} · <time datetime="{{ record.data.published_at }}">{{ record.data.published_at }}</time>{% endif %}</p>
@@ -32,7 +29,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/media/emblem-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/media/emblem-180.png">
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
-    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="{{ stylesheet_url }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ page.data.title }}">
     <meta property="og:description" content="{{ page.data.description }}">
@@ -44,7 +41,7 @@
     <meta property="og:image:alt" content="{{ records['prevent-extinction'].data.alt }}">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{{ schema|safe }}</script>
-    <script src="/assets/site.js" defer></script>
+    <script src="{{ script_url }}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">{{ site.labels.skip }}</a>

@@ -61,7 +61,7 @@ labels:
   copy_caption: Suggested caption
   poster_collection: Posters
   poster_note: The original artwork, ready to download as SVG, PNG or PDF.
-  video_privacy: Thumbnails are served by YouTube. Selecting Play loads its video player.
+  video_privacy: Videos are embedded from YouTube.
   record_note: Quotes about AI, human control and slowing down.
   upcoming_empty: No upcoming events listed.
   privacy: Privacy

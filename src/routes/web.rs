@@ -54,6 +54,11 @@ pub fn routes(route: &mut Router) {
         let path = page["path"].as_str().unwrap();
         let body = page["body"].as_str().unwrap().to_owned();
         let content_type = page["content_type"].as_str().unwrap().to_owned();
+        let cache_control = if path.starts_with("/assets/") {
+            "public, max-age=31536000, immutable"
+        } else {
+            "no-cache"
+        };
         if path == "/404/" {
             not_found = body;
             continue;
@@ -61,7 +66,15 @@ pub fn routes(route: &mut Router) {
         route.get(path, move || {
             let body = body.clone();
             let content_type = content_type.clone();
-            async move { ([("content-type", content_type)], body) }
+            async move {
+                (
+                    [
+                        ("content-type", content_type),
+                        ("cache-control", cache_control.to_owned()),
+                    ],
+                    body,
+                )
+            }
         });
     }
     route.fallback(move || {

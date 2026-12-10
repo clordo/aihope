@@ -42,10 +42,13 @@ Events archive according to `SITE_BUILD_DATE` (UTC date at build time by default
 the browser also moves ended events into the archive. Rebuild regularly for
 up-to-date no-JavaScript event categories.
 
-Video cards use official YouTube thumbnails and a click-to-load privacy-enhanced
-player. Thumbnail requests contact YouTube before Play; the privacy page says so.
-Direct watch links work without JavaScript. Search and resource filters have been
-removed. YouTube playback and newsletter subscription flows need live checks.
+Videos use standard YouTube iframe embeds with native controls and responsive
+16:9 sizing. The player loads as the visitor browses to each video. Direct watch
+links remain available. Site JavaScript only archives past events.
+
+CSS and JavaScript are embedded at content-fingerprinted URLs. A change to either
+file produces a new URL, avoiding stale browser or CDN styles after a deployment.
+These assets are immutable; page responses require revalidation.
 
 ## Verify
 

@@ -123,3 +123,42 @@ fn drafts_are_excluded_and_preview_builds_are_noindex() {
         .unwrap();
     assert!(robots.contains("Disallow: /"));
 }
+
+#[test]
+fn stylesheet_changes_get_new_urls_and_matching_embedded_content() {
+    let root = fixture();
+    let original = compile(root.path(), false).unwrap();
+    let asset = original
+        .iter()
+        .find(|item| item["content_type"] == "text/css; charset=utf-8")
+        .unwrap();
+    let original_url = asset["path"].as_str().unwrap().to_owned();
+    let path = root.path().join("public/assets/site.css");
+    fs::write(
+        &path,
+        format!(
+            "{}\n.youtube-cache-regression {{ display: block; }}\n",
+            fs::read_to_string(&path).unwrap()
+        ),
+    )
+    .unwrap();
+    let updated = compile(root.path(), false).unwrap();
+    let asset = updated
+        .iter()
+        .find(|item| item["content_type"] == "text/css; charset=utf-8")
+        .unwrap();
+    let updated_url = asset["path"].as_str().unwrap();
+    assert_ne!(original_url, updated_url);
+    assert!(
+        asset["body"]
+            .as_str()
+            .unwrap()
+            .contains(".youtube-cache-regression")
+    );
+    let home = updated.iter().find(|item| item["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    let decoded = html_escape::decode_html_entities(home);
+    assert!(decoded.contains(updated_url));
+    assert!(!decoded.contains(&original_url));
+}
