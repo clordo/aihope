@@ -14,6 +14,9 @@ signup_url: https://buttondown.com/aihope
 signup_cadence: A monthly digest, plus occasional updates.
 artist_name: Tor Miller
 artist_url: https://tormiller.net/
+campaign_links:
+- label: Human Oversight
+  url: https://humanoversight.com/
 nav:
 - label: What is RSI?
   path: /what-is-rsi/

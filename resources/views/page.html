@@ -71,7 +71,7 @@
     <section class="home-section wrap" id="get-involved" aria-labelledby="involved-title">
         <h2 id="involved-title">{{ site.labels.involved }}</h2>
         <div class="involvement-grid">
-            <div><h3>{{ site.labels.campaigns }}</h3><ul class="action-links">{% for petition in petitions %}<li><a href="{{ petition.data.url }}">{{ petition.data.title }}</a></li>{% endfor %}</ul></div>
+            <div><h3>{{ site.labels.campaigns }}</h3><ul class="action-links">{% for link in site.campaign_links %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}{% for petition in petitions %}<li><a href="{{ petition.data.url }}">{{ petition.data.title }}</a></li>{% endfor %}</ul></div>
             <div><h3>{{ site.labels.events }}</h3><ul class="event-links" data-upcoming>{% for event in events if not event.data.archived %}{{ event_link(event) }}{% endfor %}</ul>
                 <details class="past-events" data-archive{% if not archived_events %} hidden{% endif %}><summary>{{ site.labels.past_events }}</summary><ul class="event-links" data-archived>{% for event in events if event.data.archived %}{{ event_link(event) }}{% endfor %}</ul></details>
             </div>
