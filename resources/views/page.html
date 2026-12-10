@@ -4,7 +4,7 @@
 {% macro video(record) %}
 <article class="video-card">
     <div class="youtube-player">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/{{ record.data.youtube_id }}" title="{{ record.data.title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/{{ record.data.youtube_id }}" title="{{ record.data.title }}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
     </div>
     <h3><a href="{{ record.data.url }}">{{ record.data.title }}</a></h3>
     <p class="small">{{ record.data.publisher }}{% if record.data.published_at|default(false) %} · <time datetime="{{ record.data.published_at }}">{{ record.data.published_at }}</time>{% endif %}</p>

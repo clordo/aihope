@@ -42,9 +42,10 @@ Events archive according to `SITE_BUILD_DATE` (UTC date at build time by default
 the browser also moves ended events into the archive. Rebuild regularly for
 up-to-date no-JavaScript event categories.
 
-Videos use standard YouTube iframe embeds with native controls and responsive
-16:9 sizing. The player loads as the visitor browses to each video. Direct watch
-links remain available. Site JavaScript only archives past events.
+Videos use YouTube’s privacy-enhanced iframe embeds
+(`https://www.youtube-nocookie.com/embed/<id>`) with native controls and
+responsive 16:9 sizing. The player loads as the visitor browses to each video.
+Direct watch links remain available. Site JavaScript only archives past events.
 
 CSS and JavaScript are embedded at content-fingerprinted URLs. A change to either
 file produces a new URL, avoiding stale browser or CDN styles after a deployment.

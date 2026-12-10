@@ -38,3 +38,8 @@ before advertising an accessible video alternative.
 December 10, 2026: simplified the public quote cards and removed the formal policy
 proposal. The Lex Fridman #506 title, channel, date and guest description were
 provided from the YouTube page by Tor; the environment proxy still blocks YouTube.
+
+December 10, 2026: YouTube oEmbed for `https://www.youtube.com/watch?v=xFYUo0ZmK-A`
+returned the title "This might be the worst AI warning we get." The site label
+was updated to match. No content note established the previous wording as an
+intentional paraphrase. Captions were not rechecked.

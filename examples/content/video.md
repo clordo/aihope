@@ -1,7 +1,7 @@
 ---
 id: example-video
 kind: video
-title: We are no longer in control of the AI situation.
+title: This might be the worst AI warning we get.
 published: false
 checked: '2026-12-09'
 youtube_id: xFYUo0ZmK-A
