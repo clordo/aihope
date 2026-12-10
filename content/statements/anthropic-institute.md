@@ -6,13 +6,10 @@ published: true
 checked: '2026-12-09'
 speaker: Anthropic Institute
 organization: Anthropic
-source_date: 2026 · checked December 9
-topic: Research analysis
-scope: AI-assisted development, accelerating feedback loops and pacing options
-duration: Slowing or temporarily pausing is discussed
+source_date: '2026'
 sources:
 - anthropic-loop
-excerpt: ''
+excerpt: We believe it would be good for the world to have the option to slow or temporarily pause frontier
+  AI development to enable societal structures and alignment research to keep up with the advance of the
+  technology.
 ---
-
-Institutional analysis of AI development is distinct from a CEO’s personal words. A source discussing an option has not thereby endorsed the campaign’s draft term.

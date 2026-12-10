@@ -5,11 +5,11 @@ over summaries. Attribute advocacy and opinion. State what a source supports,
 the relevant date and conditions, and what it does not establish.
 
 Each statement records a named speaker or institution, role at the time,
-original date, topic, duration, scope, source IDs, context and review date.
+original date, source IDs, exact excerpt and review date.
 Short exact excerpts belong in `excerpt`; explanatory summaries belong in the
 Markdown body. Never invent a transcript or timestamp. Personal signatures do
 not establish corporate policy; chatbot output does not establish an executive’s
-position. No source here establishes endorsement of the campaign’s century term.
+position. Keep the conditions needed to understand a quote inside its excerpt.
 
 Every factual claim needs a source and date. A reachability check alone does
 not verify a claim. Distinguish forecasts, scenarios, policy arguments and
@@ -34,3 +34,7 @@ are supplied links, not claims of verified playback or a tested subscription.
 The newsletter owner should verify confirmation, unsubscribe and sender
 authentication. Review captions, embedding permission/settings and playback
 before advertising an accessible video alternative.
+
+December 10, 2026: simplified the public quote cards and removed the formal policy
+proposal. The Lex Fridman #506 title, channel, date and guest description were
+provided from the YouTube page by Tor; the environment proxy still blocks YouTube.

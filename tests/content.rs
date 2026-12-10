@@ -36,18 +36,18 @@ fn compile(root: &Path, noindex: bool) -> Result<Vec<serde_json::Value>, String>
 #[test]
 fn duplicate_ids_and_paths_name_the_editorial_problem() {
     let root = fixture();
-    let page = root.path().join("content/pages/proposal.md");
+    let page = root.path().join("content/pages/what-is-rsi.md");
     fs::copy(&page, root.path().join("content/pages/duplicate.md")).unwrap();
     let error = compile(root.path(), false).unwrap_err();
-    assert!(error.contains("duplicate id proposal"), "{error}");
+    assert!(error.contains("duplicate id what-is-rsi"), "{error}");
     fs::remove_file(root.path().join("content/pages/duplicate.md")).unwrap();
     let text = fs::read_to_string(&page)
         .unwrap()
-        .replace("path: /proposal/", "path: /");
+        .replace("path: /what-is-rsi/", "path: /");
     fs::write(&page, text).unwrap();
     let error = compile(root.path(), false).unwrap_err();
     assert!(
-        error.contains("duplicate page path /") && error.contains("proposal.md"),
+        error.contains("duplicate page path /") && error.contains("what-is-rsi.md"),
         "{error}"
     );
 }

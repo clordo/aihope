@@ -1,16 +1,13 @@
 ---
 id: posters
 kind: page
-title: A message worth reading closely.
+title: Posters
 published: true
-checked: '2026-12-09'
+checked: '2026-12-10'
 path: /posters/
-description: Inspect the supplied Prevent Extinction poster and download real SVG, PNG and A4 PDF files with dimensions
-  and reuse terms.
+description: Download the Prevent Extinction poster as SVG, PNG or A4 PDF.
 layout: article
 collection: posters
 ---
 
-The approved Prevent Extinction artwork leads this collection. The other planned variants, Prevent Annihilation and Ban RSI for 100 Years, remain unpublished drafts until their approved originals are supplied. Earlier variants are reserved for later review.
-
-The source SVG is 480 × 680. The 1080 × 1350 PNG fits that artwork onto a warm-paper canvas without cropping. The PDF fits the same artwork to A4. These exports preserve the original fan geometry.
+Use, adapt and share the artwork. Please credit aihope.fyi; credit to [Tor Miller](https://tormiller.net/) is appreciated.

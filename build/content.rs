@@ -211,14 +211,7 @@ pub fn validate(records: &BTreeMap<String, Record>, root: &Path) -> Result<()> {
             }
         }
         if kind == "statement" {
-            for key in [
-                "speaker",
-                "organization",
-                "source_date",
-                "topic",
-                "scope",
-                "duration",
-            ] {
+            for key in ["speaker", "organization", "source_date", "excerpt"] {
                 required(record, key)?;
             }
         }
@@ -509,10 +502,15 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
     let statements = collection("statement");
     let sources = collection("source");
     let posters = collection("poster");
-    let videos = collection("video");
+    let mut videos = collection("video");
+    videos.sort_by_key(|record| record.data["order"].as_u64().unwrap_or(0));
     let petitions = collection("petition");
     let mut events = collection("event");
     events.sort_by_key(|r| r.data["start"].as_str().unwrap_or_default());
+    let archived_events: Vec<_> = events
+        .iter()
+        .filter(|event| event.data["archived"] == true)
+        .collect();
     let mut routes = BTreeSet::from([
         "/sitemap.xml".to_owned(),
         "/feed.xml".to_owned(),
@@ -525,15 +523,12 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
     let mut manifest = Vec::new();
     for page in &pages {
         let path = required(page, "path")?;
-        let mut graph = vec![
-            json!({"@type":"WebSite","name":site["name"],"url":origin}),
-            json!({"@type":"Organization","name":site["name"],"url":origin}),
-        ];
+        let mut graph = vec![json!({"@type":"WebSite","name":site["name"],"url":origin})];
         if path != "/" && path != "/404/" {
-            graph.push(json!({"@type":"Article","headline":page.data["title"],"description":page.data["description"],"dateModified":page.data["checked"],"author":{"@type":"Organization","name":site["name"]},"mainEntityOfPage":format!("{origin}{path}")}));
+            graph.push(json!({"@type":"WebPage","name":page.data["title"],"description":page.data["description"],"dateModified":page.data["checked"],"url":format!("{origin}{path}")}));
             graph.push(json!({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site["name"],"item":format!("{origin}/")},{"@type":"ListItem","position":2,"name":page.data["title"],"item":format!("{origin}{path}")}]}));
         }
-        if path == "/act/" {
+        if path == "/" {
             for event in &events {
                 let data = &event.data;
                 graph.push(json!({
@@ -556,7 +551,7 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
             .render(context!(
                 site => site, page => page, records => records, statements => statements,
                 sources => sources, posters => posters, videos => videos, petitions => petitions,
-                events => events, build_date => date, noindex => noindex, schema => schema,
+                events => events, archived_events => archived_events, build_date => date, noindex => noindex, schema => schema,
                 canonical => format!("{origin}{path}"), repository => repo
             ))
             .map_err(|e| error(&page.file, e))?;

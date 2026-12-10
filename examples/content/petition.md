@@ -13,4 +13,4 @@ sources:
 - pauseai-petition
 ---
 
-A separate advocacy campaign. Its proposed global pause is not identical to the century proposal on this site.
+A petition for a global treaty to pause advanced AI development.

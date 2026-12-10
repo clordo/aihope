@@ -1,14 +1,11 @@
 ---
 id: on-the-record
 kind: page
-title: On the record. In context.
+title: On the record
 published: true
-checked: '2026-12-09'
+checked: '2026-12-10'
 path: /on-the-record/
-description: Read sourced positions on autonomous RSI, pacing and human control without conflating them with a 100-year
-  ban.
+description: What people building AI have said about oversight, control and slowing down.
 layout: article
 collection: statements
 ---
-
-Different people draw different lines. Read each statement with its original date, conditions and scope. Short excerpts below preserve the qualifications described beside them; follow the original passage before drawing conclusions.

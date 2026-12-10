@@ -1,20 +1,20 @@
 ---
 id: home
 kind: page
-title: Prevent extinction. Keep people in control.
+title: Keep humans in control of AI.
 published: true
-checked: '2026-12-09'
+checked: '2026-12-10'
 path: /
-description: A draft proposal for a 100-year ban on autonomous recursive improvement of general-purpose AI capabilities.
+description: What recursive self-improvement could mean for our future, and why humans should stay in
+  control.
 layout: article
-headline_lines:
-- Prevent extinction.
-- Keep people
-- in control.
 hero: true
-claim: rsi-definition
+headline_lines:
+- Keep humans
+- in control of AI.
+feed: true
 ---
 
-When an AI helps build a more capable AI, the next system could do the same. We’re calling for a 100-year ban on letting that cycle run autonomously.
+When an AI helps build a more capable AI, the next system could do the same. That feedback loop could move faster than people can understand or control.
 
-The proposed scope is **autonomous recursive improvement of general-purpose AI capabilities**. Ordinary AI applications and meaningfully human-directed research remain outside this draft’s target. The boundary needs public scrutiny before support is collected.
+We should ban autonomous recursive self-improvement until we’re ready to keep it under meaningful human oversight. For the foreseeable future, people need to be able to say stop.

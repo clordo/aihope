@@ -1,6 +1,15 @@
 use laravel::prelude::*;
 
 pub fn routes(route: &mut Router) {
+    for (old, destination) in [
+        ("/proposal", "/what-is-rsi/"),
+        ("/faq", "/what-is-rsi/"),
+        ("/learn", "/#watch"),
+        ("/act", "/#get-involved"),
+        ("/policy/sanders-casar", "/sources/#senate-text"),
+    ] {
+        route.permanent_redirect(old, destination);
+    }
     route.get("/media/prevent-extinction.svg", async || {
         (
             [

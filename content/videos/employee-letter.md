@@ -9,9 +9,7 @@ url: https://www.youtube.com/watch?v=NzBelP6Srgo
 publisher: AI In Context · Aric Floyd
 sources:
 - employee-letter-source
-medium: watch
-level: introductory
-perspective: argument
+order: 3
 ---
 
 What evidence should cause a builder to reconsider, and who inside a lab could act on it?

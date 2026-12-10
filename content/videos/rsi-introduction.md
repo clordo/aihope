@@ -9,9 +9,7 @@ url: https://www.youtube.com/watch?v=5KVDDfAkRgc
 publisher: AI In Context · Aric Floyd
 sources:
 - rsi-introduction-source
-medium: watch
-level: introductory
-perspective: argument
+order: 1
 ---
 
 A scenario-based introduction. Which steps in the feedback loop depend on forecasts?

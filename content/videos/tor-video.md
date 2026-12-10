@@ -1,17 +1,16 @@
 ---
 id: tor-video
 kind: video
-title: A video shared by Tor Miller
+title: 'Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506'
 published: true
-checked: '2026-12-09'
+checked: '2026-12-10'
 youtube_id: 69lmLakvDdE
 url: https://www.youtube.com/watch?v=69lmLakvDdE
-publisher: YouTube · shared by Tor Miller
+publisher: Lex Fridman
 sources:
 - tor-video-source
-medium: watch
-level: introductory
-perspective: argument
+published_at: '2026-12-01'
+order: 4
 ---
 
-An additional video selected by Tor Miller for the learning shelf. Open the original on YouTube for its title, publisher and context.
+Daniel Kokotajlo joins Lex Fridman to discuss superintelligence, AI forecasting and the future of human civilization.

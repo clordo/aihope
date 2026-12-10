@@ -16,4 +16,4 @@ sources:
 time_display: December 15, 2026 · 2–3 pm New York / 7–8 pm London
 ---
 
-A third-party discussion hosted by PauseAI UK. Attendance does not indicate agreement with this campaign’s proposed term.
+An online discussion hosted by PauseAI UK.

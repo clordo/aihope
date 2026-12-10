@@ -14,6 +14,7 @@ url: https://luma.com/pauseai-april-27
 sources:
 - extinction-march
 time_display: April 10, 2027 · 7–10 am New York / noon–3 pm London
+short_time: Apr 10, 2027 · 7 am New York / noon London
 ---
 
 A third-party march in London. Consult the organizer for the assembly point, accessibility and registration updates.

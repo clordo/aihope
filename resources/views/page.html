@@ -1,314 +1,114 @@
 {% macro source_links(record) %}
-{% if record.data.source_records %}<ul class="source-links">{% for source in record.data.source_records %}<li>
-<a href="{{ source.url }}">{{ source.title }} →</a>
-</li>{% endfor %}</ul>{% endif %}
+{% if record.data.source_records %}<ul class="source-links">{% for source in record.data.source_records %}<li><a href="{{ source.url }}">{{ source.title }}</a></li>{% endfor %}</ul>{% endif %}
 {% endmacro %}
 {% macro video(record) %}
-<article class="resource-card video-card" data-resource data-format="watch" data-level="{{ record.data.level }}" data-perspective="{{ record.data.perspective }}">
+<article class="video-card">
     <div class="video-stage" data-video="{{ record.data.youtube_id }}" data-title="{{ record.data.title }}">
-<img src="/media/emblem.svg" alt="" width="96" height="96" loading="lazy">
-<button type="button" class="video-play" data-play hidden>{{ site.labels.play }} ▶</button>
-</div>
-    <p class="eyebrow">{{ record.data.publisher }} · {{ site.labels.watch }}</p>
-<h3>{{ record.data.title }}</h3>{{ record.html|safe }}
-    <a href="{{ record.data.url }}">{{ site.labels.watch_youtube }} →</a>
-<p class="small">{{ site.labels.video_notice }}</p>
-<p class="small">{{ site.labels.checked }} <time datetime="{{ record.data.checked }}">{{ record.data.checked }}</time>
-</p>
+        <a class="video-preview" data-play href="{{ record.data.url }}" aria-label="{{ site.labels.play }}: {{ record.data.title }}">
+            <img src="https://i.ytimg.com/vi/{{ record.data.youtube_id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" referrerpolicy="no-referrer">
+            <span class="video-play-icon" aria-hidden="true"></span>
+        </a>
+    </div>
+    <h3><a href="{{ record.data.url }}">{{ record.data.title }}</a></h3>
+    <p class="small">{{ record.data.publisher }}{% if record.data.published_at|default(false) %} · <time datetime="{{ record.data.published_at }}">{{ record.data.published_at }}</time>{% endif %}</p>
 </article>
 {% endmacro %}
-{% macro decisions() %}
-<section class="decision-section" aria-labelledby="decision-title">
-<h2 id="decision-title">{{ site.labels.decision_title }}</h2>
-<p>{{ site.labels.decision_intro }}</p>
-    <div class="decision-grid">{% for step in site.labels.decision_steps %}<details class="decision-step">
-<summary>
-<span class="step-number">{{ step.number }}</span>
-<strong>{{ step.title }}</strong>
-<span>{{ step.summary }}</span>
-</summary>
-<p>{{ step.detail }}</p>
-</details>{% endfor %}</div>
-    <div class="outcome-grid">{% for outcome in site.labels.outcomes %}<div>
-<h3>{{ outcome.title }}</h3>
-<p>{{ outcome.text }}</p>
-</div>{% endfor %}</div>
-</section>
+{% macro event_link(event) %}
+<li data-event data-end="{{ event.data.end }}">
+    <a href="{{ event.data.url }}">{{ event.data.title }}</a>{% if event.data.status == 'cancelled' %} <strong>{{ site.labels.cancelled }}</strong>{% endif %}
+    <span class="small"><time datetime="{{ event.data.start }}">{{ event.data.short_time|default(event.data.time_display) }}</time></span>
+</li>
 {% endmacro %}
 <!doctype html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.data.title }} | {{ site.name }}</title>
-<meta name="description" content="{{ page.data.description }}">
+    <meta name="description" content="{{ page.data.description }}">
     {% if noindex or page.data.path == '/404/' %}<meta name="robots" content="noindex, nofollow">{% endif %}
     <link rel="canonical" href="{{ canonical }}">
-<link rel="icon" type="image/svg+xml" href="/media/emblem.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/media/emblem-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/media/emblem-180.png">
+    <link rel="icon" type="image/svg+xml" href="/media/emblem.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/media/emblem-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/media/emblem-180.png">
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
-<link rel="stylesheet" href="/assets/site.css">
-    <meta property="og:type" content="{% if page.data.path == '/' %}website{% else %}article{% endif %}">
-<meta property="og:title" content="{{ page.data.title }}">
-<meta property="og:description" content="{{ page.data.description }}">
-<meta property="og:url" content="{{ canonical }}">
-<meta property="og:site_name" content="{{ site.name }}">
-<meta property="og:image" content="{{ site.url }}/media/prevent-extinction-1080x1350.png">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="1350">
-<meta property="og:image:alt" content="{{ records['prevent-extinction'].data.alt }}">
-<meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/assets/site.css">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page.data.title }}">
+    <meta property="og:description" content="{{ page.data.description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:site_name" content="{{ site.name }}">
+    <meta property="og:image" content="{{ site.url }}/media/prevent-extinction-1080x1350.png">
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="1350">
+    <meta property="og:image:alt" content="{{ records['prevent-extinction'].data.alt }}">
+    <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{{ schema|safe }}</script>
-<script src="/assets/site.js" defer>
-</script>
+    <script src="/assets/site.js" defer></script>
 </head>
-<body{% if page.data.hero|default(false) %} class="home-page"{% endif %}>
+<body>
 <a class="skip-link" href="#main">{{ site.labels.skip }}</a>
 <header class="site-header wrap">
-<a class="brand" href="/" aria-label="{{ site.name }} — {{ site.labels.home }}">
-<img src="/media/emblem.svg" width="44" height="44" alt="">
-<span>{{ site.wordmark }}<small>{{ site.name }}</small>
-</span>
-</a>
-<nav aria-label="{{ site.labels.menu }}">{% for item in site.nav %}<a href="{{ item.path }}"{% if page.data.path == item.path %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+    <a class="brand" href="/" aria-label="{{ site.name }} — {{ site.labels.home }}"><img src="/media/emblem.svg" width="42" height="42" alt=""><span>{{ site.wordmark }}</span></a>
+    <nav aria-label="{{ site.labels.menu }}">{% for item in site.nav %}<a href="{{ item.path }}"{% if page.data.path == item.path %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
 </header>
 <main id="main">
 {% if page.data.hero|default(false) %}
     <section class="home-hero wrap" aria-labelledby="hero-title">
-<div class="hero-copy">
-<p class="eyebrow">{{ site.tagline }}</p>
-<h1 id="hero-title">{% for line in page.data.headline_lines %}<span>{{ line }}</span> {% endfor %}</h1>
-<div class="hero-intro prose">{{ page.html|safe }}</div>
-<div class="button-row">
-<a class="button" href="/proposal/">{{ site.labels.primary }} →</a>
-<a class="text-link" href="/what-is-rsi/">{{ site.labels.secondary }} →</a>
-</div>
-<p class="small campaign-note">{{ site.campaign_note }} · {{ site.proposal_status }}</p>
-</div>
-<a class="hero-art" href="/posters/">
-<img src="/media/prevent-extinction.svg" alt="{{ records['prevent-extinction'].data.alt }}" width="480" height="680" fetchpriority="high">
-</a>
-</section>
-    <section class="action-band">
-<div class="wrap band-inner">
-<h2>{{ site.labels.home_sections.loop_title }}</h2>
-<p>{{ site.labels.home_sections.loop_body }}</p>
-<a href="/what-is-rsi/" aria-label="{{ site.labels.secondary }}">→</a>
-</div>
-</section>
-    <div class="wrap">{{ decisions() }}</div>
-    <section class="home-evidence wrap">
-<div>
-<p class="eyebrow">{{ site.labels.source_list }}</p>
-<h2>{{ site.labels.home_sections.evidence_title }}</h2>
-<p>{{ site.labels.home_sections.evidence_body }}</p>
-<a href="/on-the-record/">{{ site.nav[2].label }} →</a>
-</div>
-<div class="featured-sources">{% for id in ['microsoft-smith', 'openai-window', 'international-report'] %}{% set source = records[id] %}<article>
-<p class="eyebrow">{{ source.data.publisher }}</p>
-<h3>
-<a href="{{ source.data.url }}">{{ source.data.title }} →</a>
-</h3>{{ source.html|safe }}<p class="small">{{ source.data.date_note }}</p>
-</article>{% endfor %}</div>
-</section>
-    <section class="policy-strip wrap">
-<div>
-<p class="eyebrow">{{ site.labels.updated }} {{ build_date }}</p>
-<h2>{{ site.labels.home_sections.policy_title }}</h2>
-<p>{{ site.labels.home_sections.policy_body }}</p>
-<a href="/policy/sanders-casar/">{{ site.labels.home_sections.policy_link }} →</a>
-</div>
-<div class="prose">{{ records['bill-status'].html|safe }}{{ source_links(records['bill-status']) }}</div>
-</section>
-    <section class="closing wrap">
-<img src="/media/emblem.svg" width="80" height="80" alt="" loading="lazy">
-<h2>{{ site.labels.home_sections.action_title }}</h2>
-<p>{{ site.labels.home_sections.action_body }}</p>
-<a class="button" href="/proposal/">{{ site.labels.proposal_review }} →</a>
-<p class="updates-link">
-<a href="/updates/">{{ site.labels.newsletter }} →</a>
-</p>
-</section>
+        <div class="hero-copy">
+            <h1 id="hero-title">{% for line in page.data.headline_lines %}<span>{{ line }}</span> {% endfor %}</h1>
+            <div class="prose hero-intro">{{ page.html|safe }}</div>
+            <div class="button-row"><a class="button" href="/what-is-rsi/">{{ site.labels.primary }} →</a><a href="#watch">{{ site.labels.secondary }} ↓</a></div>
+        </div>
+        <a class="hero-art" href="/posters/"><img src="/media/prevent-extinction.svg" alt="{{ records['prevent-extinction'].data.alt }}" width="480" height="680" fetchpriority="high"></a>
+    </section>
+    <section class="home-section wrap" id="watch" aria-labelledby="watch-title">
+        <h2 id="watch-title">{{ site.labels.watch }}</h2>
+        <div class="video-grid">{% for item in videos %}{{ video(item) }}{% endfor %}</div>
+        <p class="small media-note">{{ site.labels.video_privacy }} <a href="/privacy/">{{ site.labels.privacy }}</a></p>
+    </section>
+    <section class="home-section wrap reading-section" aria-labelledby="reading-title">
+        <div><h2 id="reading-title">{{ site.labels.read }}</h2><ul class="reading-list">{% for source in sources if source.data.home|default(false) %}<li><a href="{{ source.data.url }}">{{ source.data.home_label|default(source.data.title) }}</a></li>{% endfor %}</ul></div>
+        <div class="record-link"><h2>{{ site.labels.record }}</h2><p>{{ site.labels.record_note }}</p><a href="/on-the-record/">{{ site.labels.view_quotes }} →</a></div>
+    </section>
+    <section class="home-section wrap" id="get-involved" aria-labelledby="involved-title">
+        <h2 id="involved-title">{{ site.labels.involved }}</h2>
+        <div class="involvement-grid">
+            <div><h3>{{ site.labels.campaigns }}</h3><ul class="action-links">{% for petition in petitions %}<li><a href="{{ petition.data.url }}">{{ petition.data.title }}</a></li>{% endfor %}</ul></div>
+            <div><h3>{{ site.labels.events }}</h3><ul class="event-links" data-upcoming>{% for event in events if not event.data.archived %}{{ event_link(event) }}{% endfor %}</ul>
+                <details class="past-events" data-archive{% if not archived_events %} hidden{% endif %}><summary>{{ site.labels.past_events }}</summary><ul class="event-links" data-archived>{% for event in events if event.data.archived %}{{ event_link(event) }}{% endfor %}</ul></details>
+            </div>
+        </div>
+    </section>
 {% else %}
     <div class="wrap article-wrap">
-<header class="page-heading">
-<p class="eyebrow">{{ site.campaign_note }}</p>
-<h1>{{ page.data.title }}</h1>
-<p class="page-description">{{ page.data.description }}</p>
-<p class="small">{{ site.labels.updated }} <time datetime="{{ page.data.checked }}">{{ page.data.checked }}</time>{% if page.data.id == 'proposal' %} · {{ site.proposal_status }}{% endif %}</p>
-</header>
-    <article class="prose page-copy">{{ page.html|safe }}</article>
-    {% if page.data.decisions|default(false) %}{{ decisions() }}{% endif %}
-    {% if page.data.claim|default(false) %}<aside class="claim-note">
-<h2>{{ records[page.data.claim].data.title }}</h2>{{ records[page.data.claim].html|safe }}{{ source_links(records[page.data.claim]) }}</aside>{% endif %}
-    {% if page.data.video|default(false) %}<section class="single-video" aria-label="{{ site.labels.watch }}">
-<h2>{{ site.labels.watch }}</h2>{{ video(records[page.data.video]) }}</section>{% endif %}
-    {% if page.data.collection|default('') == 'statements' %}
-    <section aria-label="{{ site.nav[2].label }}" data-filter-section>
-<p class="editorial-note">{{ site.labels.record_note }}</p>
-<div class="filter-controls" data-controls hidden>
-<label for="statement-search">{{ site.labels.search }}</label>
-<input id="statement-search" type="search" data-search>
-<p class="small" aria-live="polite" data-count data-suffix="{{ site.labels.results }}">
-</p>
-</div>
-<noscript>
-<p>{{ site.labels.search_hint }}</p>
-</noscript>
-<p data-empty hidden>{{ site.labels.no_results }}</p>
-<div class="card-grid">
-    {% for statement in statements %}<article class="statement-card" id="{{ statement.data.id }}" data-resource>
-<p class="eyebrow">{{ statement.data.topic }}</p>
-<h2>{{ statement.data.speaker }}</h2>
-<p>{{ statement.data.organization }}</p>
-<p class="small">{{ site.labels.source_date }}: {{ statement.data.source_date }}</p>
-<h3>{{ statement.data.title }}</h3>{% if statement.data.excerpt %}<blockquote>{{ statement.data.excerpt }}</blockquote>{% endif %}<dl>
-<dt>{{ site.labels.scope }}</dt>
-<dd>{{ statement.data.scope }}</dd>
-<dt>{{ site.labels.duration }}</dt>
-<dd>{{ statement.data.duration }}</dd>
-</dl>{{ statement.html|safe }}{{ source_links(statement) }}<p class="small">{{ site.labels.checked }} {{ statement.data.checked }} · <a href="{{ repository }}/issues/new?template=factual-correction.yml&amp;title={{ statement.data.id }}">{{ site.labels.correction }}</a>
-</p>
-</article>{% endfor %}
+        <header class="page-heading"><h1>{{ page.data.title }}</h1>{% if page.data.description %}<p class="page-description">{{ page.data.description }}</p>{% endif %}</header>
+        {% if page.html %}<article class="prose page-copy">{{ page.html|safe }}</article>{% endif %}
+        {% if page.data.video|default(false) %}<section class="single-video" aria-label="{{ site.labels.watch }}">{{ video(records[page.data.video]) }}</section>{% endif %}
+        {% if page.data.collection|default('') == 'statements' %}
+        <div class="quote-list">{% for statement in statements %}<figure class="quote" id="{{ statement.data.id }}">
+            <blockquote><p>{{ statement.data.excerpt }}</p></blockquote>
+            <figcaption><strong>{{ statement.data.speaker }}</strong>{% if statement.data.organization != statement.data.speaker %} · {{ statement.data.organization }}{% endif %}<span class="small">{{ statement.data.source_date }} · <a href="{{ statement.data.source_records[0].url }}">{{ site.labels.source }}</a></span></figcaption>
+        </figure>{% endfor %}</div>
+        {% endif %}
+        {% if page.data.collection|default('') == 'sources' %}<ul class="reading-list source-catalog">{% for source in sources %}<li id="{{ source.data.id }}"><a href="{{ source.data.url }}">{{ source.data.title }}</a><span class="small">{{ source.data.publisher }}</span></li>{% endfor %}</ul>{% endif %}
+        {% if page.data.collection|default('') == 'posters' %}
+        <section class="poster-collection" aria-label="{{ site.labels.poster_collection }}">{% for poster in posters %}<article class="poster-card" id="{{ poster.data.id }}">
+            <img src="{{ poster.data.preview }}" alt="{{ poster.data.alt }}" width="480" height="680">
+            <div><h2>{{ poster.data.title }}</h2><p>{{ site.labels.poster_note }}</p><ul class="downloads">{% for item in poster.data.downloads %}<li><a href="{{ item.url }}" download>{{ site.labels.download }} {{ item.label }} ↓</a><span class="small">{{ item.dimensions }} · {{ item.bytes }} bytes</span></li>{% endfor %}</ul>
+                <h3>{{ site.labels.rights }}</h3><p>{{ poster.data.rights }}</p><p>{{ site.labels.artist }} <a href="{{ site.artist_url }}">{{ site.artist_name }}</a>.</p><h3>{{ site.labels.copy_caption }}</h3><blockquote class="caption">{{ poster.data.caption }}</blockquote>
+            </div>
+        </article>{% endfor %}</section>
+        {% endif %}
+        {% if page.data.signup|default(false) %}<p class="signup-link"><a class="button" href="{{ site.signup_url }}">{{ site.labels.subscribe }} →</a></p>{% endif %}
+        {% if page.data.source_records %}<aside class="page-sources"><h2>{{ site.labels.source_list }}</h2>{{ source_links(page) }}</aside>{% endif %}
+        <div class="editorial-actions"><a href="{{ page.data.edit_url }}">{{ site.labels.edit }}</a><a href="{{ repository }}/issues/new?template=factual-correction.yml">{{ site.labels.correction }}</a></div>
     </div>
-</section>{% endif %}
-    {% if page.data.collection|default('') == 'sources' %}<section class="card-grid" aria-label="{{ site.labels.source_list }}">{% for source in sources %}<article class="source-card" id="{{ source.data.id }}">
-<p class="eyebrow">{{ source.data.publisher }}</p>
-<h2>
-<a href="{{ source.data.url }}">{{ source.data.title }} →</a>
-</h2>
-<p class="small">{{ source.data.date_note }}</p>{{ source.html|safe }}<p class="small">{{ site.labels.checked }} {{ source.data.checked }}</p>
-</article>{% endfor %}</section>{% endif %}
-    {% if page.data.collection|default('') == 'learn' %}
-    <section data-filter-section aria-label="{{ site.nav[3].label }}">
-<h2>{{ site.nav[3].label }}</h2>
-<div class="filter-controls" data-controls hidden>
-<label for="learn-search">{{ site.labels.search }}</label>
-<input type="search" id="learn-search" data-search>
-<div class="filter-row">
-<label>{{ site.labels.format }} <select data-filter="format">
-<option value="">{{ site.labels.all }}</option>
-<option value="watch">{{ site.labels.watch }}</option>
-<option value="read">{{ site.labels.read }}</option>
-</select>
-</label>
-<label>
-<span class="sr-only">{{ site.labels.level }}</span>
-<select data-filter="level">
-<option value="">{{ site.labels.all }}</option>
-<option value="introductory">{{ site.labels.introductory }}</option>
-<option value="technical">{{ site.labels.technical }}</option>
-</select>
-</label>
-<label>
-<span class="sr-only">{{ site.labels.perspective }}</span>
-<select data-filter="perspective">
-<option value="">{{ site.labels.all }}</option>
-<option value="evidence">{{ site.labels.evidence }}</option>
-<option value="argument">{{ site.labels.argument }}</option>
-</select>
-</label>
-</div>
-<p aria-live="polite" class="small" data-count data-suffix="{{ site.labels.results }}">
-</p>
-</div>
-<p data-empty hidden>{{ site.labels.no_results }}</p>
-<div class="card-grid">
-    {% for item in videos %}{{ video(item) }}{% endfor %}{% for source in sources if source.data.learn|default(false) %}<article class="resource-card" data-resource data-format="read" data-level="{{ source.data.level }}" data-perspective="{{ source.data.perspective }}">
-<p class="eyebrow">{{ source.data.publisher }} · {{ source.data.level }} · {{ source.data.perspective }}</p>
-<h3>
-<a href="{{ source.data.url }}">{{ source.data.title }} →</a>
-</h3>{{ source.html|safe }}<p class="small">{{ source.data.date_note }} · {{ site.labels.checked }} {{ source.data.checked }}</p>
-</article>{% endfor %}
-    </div>
-</section>{% endif %}
-    {% if page.data.collection|default('') == 'posters' %}<section class="poster-collection" aria-label="{{ site.labels.poster_collection }}">{% for poster in posters %}<article class="poster-card" id="{{ poster.data.id }}">
-<img src="{{ poster.data.preview }}" alt="{{ poster.data.alt }}" width="480" height="680">
-<div>
-<p class="eyebrow">{{ site.name }} · {{ poster.data.initials }}</p>
-<h2>{{ poster.data.title }}</h2>{{ poster.html|safe }}<p>{{ site.labels.poster_note }}</p>
-<ul class="downloads">{% for item in poster.data.downloads %}<li>
-<a href="{{ item.url }}" download>{{ site.labels.download }} {{ item.label }} ↓</a>
-<span class="small">{{ item.dimensions }} · {{ item.bytes }} bytes</span>
-</li>{% endfor %}</ul>
-<h3>{{ site.labels.rights }}</h3>
-<p>{{ poster.data.rights }}</p>
-<p>{{ site.labels.artist }} <a href="{{ site.artist_url }}">{{ site.artist_name }}</a>.</p>
-<h3>{{ site.labels.copy_caption }}</h3>
-<blockquote class="caption">{{ poster.data.caption }}</blockquote>
-</div>
-</article>{% endfor %}</section>{% endif %}
-    {% if page.data.collection|default('') == 'act' %}
-    <section aria-label="{{ site.labels.external }}">
-<p class="editorial-note">{{ site.labels.petition_notice }}</p>
-<div class="card-grid">{% for petition in petitions %}<article class="action-card">
-<p class="eyebrow">{{ site.labels.external }}</p>
-<h2>{{ petition.data.title }}</h2>
-<dl>
-<dt>{{ site.labels.organizer }}</dt>
-<dd>{{ petition.data.organizer }}</dd>
-<dt>{{ site.labels.scope }}</dt>
-<dd>{{ petition.data.ask }}</dd>
-<dt>{{ site.labels.eligibility }}</dt>
-<dd>{{ petition.data.eligibility }}</dd>
-<dt>{{ site.labels.petition_status }}</dt>
-<dd>{{ petition.data.status }}</dd>
-</dl>{{ petition.html|safe }}<a href="{{ petition.data.url }}">{{ site.labels.visit }} →</a>
-<p class="small">{{ site.labels.checked }} {{ petition.data.checked }}</p>
-</article>{% endfor %}</div>
-</section>
-    <section class="events-section" aria-labelledby="events-title">
-<h2 id="events-title">{{ site.labels.events }}</h2>
-<p>{{ site.labels.event_note }}</p>
-<h3>{{ site.labels.upcoming }}</h3>
-<div class="card-grid" data-upcoming>{% for event in events if not event.data.archived %}{% include 'event.html' %}{% endfor %}</div>
-<h3>{{ site.labels.archived }}</h3>
-<div class="card-grid" data-archived>{% for event in events if event.data.archived %}{% include 'event.html' %}{% endfor %}</div>
-<p class="small">{{ site.labels.updated }} {{ build_date }}</p>
-<h3>{{ site.labels.discovery }}</h3>
-<ul class="source-links">
-<li>
-<a href="https://pauseai.uk/">PauseAI UK →</a>
-</li>
-<li>
-<a href="https://www.pauseai-us.org/events/">PauseAI US →</a>
-</li>
-<li>
-<a href="https://www.meetup.com/pauseainyc/">PauseAI NYC →</a>
-</li>
-</ul>
-</section>{% endif %}
-    {% if page.data.signup|default(false) %}<aside class="signup-note">
-<h2>{{ site.labels.newsletter }}</h2>{% if site.signup_url %}<p>{{ site.signup_cadence }}</p>
-<a class="button" href="{{ site.signup_url }}">{{ site.labels.subscribe }} →</a>{% else %}<p>{{ site.signup_pending }}</p>
-<a href="/feed.xml">{{ site.labels.rss }} →</a>{% endif %}</aside>{% endif %}
-    {% if page.data.source_records %}<aside class="page-sources">
-<h2>{{ site.labels.source_list }}</h2>{{ source_links(page) }}</aside>{% endif %}
-    <div class="editorial-actions">
-<a href="{{ page.data.edit_url }}">{{ site.labels.edit }} →</a>
-<a href="{{ repository }}/issues/new?template=factual-correction.yml">{{ site.labels.correction }} →</a>
-</div>
-</div>
 {% endif %}
 </main>
-<footer class="site-footer">
-<div class="wrap">
-<div class="footer-top">
-<a class="brand" href="/">
-<img src="/media/emblem.svg" width="40" height="40" alt="">
-<span>{{ site.wordmark }}<small>{{ site.tagline }}</small>
-</span>
-</a>
-<nav aria-label="{{ site.labels.related }}">{% for item in site.footer %}<a href="{{ item.path }}">{{ item.label }}</a>{% endfor %}</nav>
-</div>
-<div class="footer-bottom">
-<a href="https://clordo.com/">{{ site.labels.credit }}</a>
-<a href="{{ repository }}/blob/{{ site.branch }}/CONTRIBUTING.md">{{ site.labels.contribute }} →</a>
-<a href="{{ site.artist_url }}">{{ site.labels.artist }} {{ site.artist_name }}</a>
-<a href="/feed.xml">RSS</a>
-</div>
-</div>
-</footer>
+<footer class="site-footer"><div class="wrap">
+    <div class="footer-top"><a class="brand" href="/">{{ site.wordmark }}</a><nav aria-label="{{ site.labels.related }}">{% for item in site.footer %}<a href="{{ item.path }}">{{ item.label }}</a>{% endfor %}</nav></div>
+    <div class="footer-bottom"><a href="https://clordo.com/">{{ site.labels.credit }}</a><a href="{{ repository }}/blob/{{ site.branch }}/CONTRIBUTING.md">{{ site.labels.contribute }}</a><a href="{{ site.artist_url }}">{{ site.labels.artist }} {{ site.artist_name }}</a><a href="/feed.xml">{{ site.labels.rss }}</a></div>
+</div></footer>
 </body>
 </html>

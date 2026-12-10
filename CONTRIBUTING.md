@@ -1,4 +1,4 @@
-# Contribute to AIhope.fyi
+# Contribute to ai hope
 
 Spot an error? Open a [correction issue](https://github.com/clordo/aihope/issues/new?template=factual-correction.yml).
 Quote the passage, link the original source and explain the change. Do not put
@@ -13,7 +13,7 @@ New contributors can use [GitHub’s contribution guide](https://docs.github.com
 
 Every page, source, claim, statement, event, petition, video and poster is a
 separate Markdown file under `content/`. Navigation, labels and signup settings
-live in `content/site/settings.md`. Templates contain layout; campaign copy
+live in `content/site/settings.md`. Templates contain layout; site copy
 belongs in Markdown. Set `published: false` to keep a draft out of site output.
 
 Copy an existing record of the same kind, or an example in `examples/content/`.
@@ -27,7 +27,7 @@ exists. Otherwise add a source record first. Connect records with stable IDs.
 - Pages: unique `path` beginning and ending with `/`, plus `description`.
 - Sources: HTTPS `url`, `publisher`, `date_note`.
 - Claims/statements/events/petitions/videos: a nonempty `sources` list of source IDs.
-- Statements: `speaker`, `organization`, `source_date`, `topic`, `scope`, `duration`.
+- Statements: `speaker`, `organization`, `source_date`, `excerpt`.
 - Events: ISO `start` and `end` with offsets, IANA `timezone`, `organizer`,
   `location`, HTTPS `url`, `status: scheduled` or `cancelled`. Offsets must match
   the named zone. Keep cancelled listings with a label.
@@ -38,7 +38,7 @@ exists. Otherwise add a source record first. Connect records with stable IDs.
 
 Use `[a clear source title](source:source-id)` in Markdown. A correction to
 the source URL updates every reference at the next build. Link pages with
-absolute paths such as `/proposal/`. Use `{{repository}}` for repo links.
+absolute paths such as `/what-is-rsi/`. Use `{{repository}}` for repo links.
 Public artwork belongs in `public/media/`. Raw player/script embeds are rejected;
 use a video record. Rendered Markdown is sanitized before layout rendering.
 
@@ -61,8 +61,7 @@ secrets. A pull request does not publish itself.
 
 Check meaning as carefully as spelling. Provide original sources, surrounding
 quote context, rights for new assets and a screenshot or preview for design
-changes. Explain policy uncertainty and preserve differences between campaign
-proposals, conditional positions, personal statements and corporate policy.
+changes. Explain policy uncertainty and preserve differences between conditional positions, personal statements and corporate policy.
 
 Material factual corrections need a dated entry in `content/pages/corrections.md`
 describing what changed and why. Ordinary copy edits stay in Git history.

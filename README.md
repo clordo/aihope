@@ -1,9 +1,10 @@
-# AIhope.fyi · Human Oversight
+# ai hope
 
-A campaign site served by official [Laravel for Rust](https://laravel.com/rust).
-Warm paper, cobalt typography and the supplied Prevent Extinction artwork lead
-the design. The policy is visibly a draft; the campaign’s proposed century term
-is kept distinct from other organizations’ conditions and introduced US bills.
+A small educational site about recursive self-improvement and keeping humans
+in control of AI, served by official [Laravel for Rust](https://laravel.com/rust).
+Videos, reading links, petitions and events live on the homepage. Quotes, an RSI
+explainer and posters have short dedicated pages. Retired pages redirect to the
+remaining content.
 
 ## Run
 
@@ -41,10 +42,10 @@ Events archive according to `SITE_BUILD_DATE` (UTC date at build time by default
 the browser also moves ended events into the archive. Rebuild regularly for
 up-to-date no-JavaScript event categories.
 
-Filters and video players progressively enhance complete HTML. No third-party
-video request occurs before Play. A direct watch link always works without
-JavaScript. YouTube and Buttondown were blocked from this environment; their
-playback/captions and opt-in/unsubscribe flows still need the owners’ live checks.
+Video cards use official YouTube thumbnails and a click-to-load privacy-enhanced
+player. Thumbnail requests contact YouTube before Play; the privacy page says so.
+Direct watch links work without JavaScript. Search and resource filters have been
+removed. YouTube playback and newsletter subscription flows need live checks.
 
 ## Verify
 
@@ -58,7 +59,8 @@ cargo build --release --locked
 The tests cover generated routes, content and metadata failure cases, source
 resolution, sanitization, privacy behavior, drafts, poster assets and feeds.
 CI uses read-only permissions and no production secrets. PR builds use
-`SITE_NOINDEX=true`; no automatic production deployment is configured.
+`SITE_NOINDEX=true`. Laravel Cloud deploys `main` through its GitHub connection;
+GitHub Actions performs checks without deploying.
 
 ## Deploy and roll back
 
@@ -95,7 +97,7 @@ The source policy and verification limits are in [SOURCE_POLICY.md](SOURCE_POLIC
 Tor Miller permits reuse, adaptation and sharing of the campaign artwork; please
 credit aihope.fyi, with optional artist credit to Tor Miller at tormiller.net.
 See [RIGHTS.md](RIGHTS.md). Other poster variants await approved originals.
-Policy thresholds, jurisdiction and final scope remain open draft decisions;
-the site does not collect support against that unsettled definition.
+The site expresses a preference for human oversight and links to independent
+resources, petitions and events. It has no formal legislative proposal.
 
 Developed & Hosted by [Clordo](https://clordo.com/).

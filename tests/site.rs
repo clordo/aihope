@@ -14,7 +14,7 @@ async fn production_accepts_the_campaign_and_laravel_cloud_hosts(app: Applicatio
             .header("host", host)
             .await
             .assert_ok()
-            .assert_see("A proposal from Human Oversight");
+            .assert_see("Keep humans");
     }
 }
 
@@ -34,8 +34,8 @@ async fn the_homepage_renders_without_session_cookies(app: Application) {
     app.get("/")
         .await
         .assert_ok()
-        .assert_see("AIhope.fyi")
-        .assert_see("A proposal from Human Oversight")
+        .assert_see("ai hope")
+        .assert_see("Keep humans")
         .assert_see("Developed & Hosted by Clordo")
         .assert_header("content-type", "text/html; charset=utf-8")
         .assert_header_missing("set-cookie");
@@ -50,31 +50,26 @@ async fn public_assets_are_served(app: Application) {
 }
 
 #[laravel::test]
-async fn the_planned_pages_are_real_html_routes(app: Application) {
+async fn the_remaining_pages_are_real_html_routes(app: Application) {
     for path in [
-        "/proposal/",
         "/what-is-rsi/",
         "/human-oversight/",
         "/prevent-extinction/",
-        "/policy/sanders-casar/",
         "/on-the-record/",
         "/posters/",
-        "/learn/",
-        "/act/",
         "/updates/",
         "/about/",
         "/contribute/",
         "/privacy/",
         "/corrections/",
         "/sources/",
-        "/faq/",
     ] {
         app.get(path)
             .await
             .assert_ok()
             .assert_header_missing("set-cookie");
     }
-    app.get("/proposal").await.assert_ok();
+    app.get("/what-is-rsi").await.assert_ok();
     app.get("/does-not-exist")
         .await
         .assert_not_found()
@@ -86,18 +81,48 @@ async fn the_site_links_the_supplied_destinations_without_loading_players(app: A
     app.get("/updates/")
         .await
         .assert_ok()
-        .assert_see_html("href=\"https://buttondown.com/aihope\"");
-    app.get("/learn/")
+        .assert_see_html("buttondown.com");
+    app.get("/")
         .await
         .assert_ok()
         .assert_see_html("69lmLakvDdE")
         .assert_see_html("ai-2027.com")
+        .assert_see("Lex Fridman Podcast #506")
+        .assert_see_html("i.ytimg.com")
+        .assert_dont_see("A video shared by Tor Miller")
+        .assert_dont_see("A proposal from Human Oversight")
+        .assert_dont_see_html("data-filter")
         .assert_dont_see_html("<iframe");
     app.get("/posters/")
         .await
         .assert_ok()
         .assert_see("Anyone may reuse")
         .assert_see_html("tormiller.net");
+}
+
+#[laravel::test]
+async fn old_pages_redirect_to_the_simplified_content(app: Application) {
+    for (path, destination) in [
+        ("/proposal/", "/what-is-rsi/"),
+        ("/faq/", "/what-is-rsi/"),
+        ("/learn/", "/#watch"),
+        ("/act/", "/#get-involved"),
+    ] {
+        app.get(path).await.assert_redirect_to(destination);
+    }
+    app.get("/sitemap.xml")
+        .await
+        .assert_ok()
+        .assert_dont_see("/proposal/")
+        .assert_dont_see("/faq/")
+        .assert_dont_see("/learn/")
+        .assert_dont_see("/act/");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("Brad Smith")
+        .assert_dont_see_html("<input")
+        .assert_dont_see("Search by speaker");
 }
 
 #[laravel::test]

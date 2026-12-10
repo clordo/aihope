@@ -7,12 +7,8 @@ checked: '2026-12-09'
 speaker: Mustafa Suleyman
 organization: Microsoft AI
 source_date: November 6, 2025
-topic: Design philosophy
-scope: Problem-oriented systems in service of people, within limits
-duration: No RSI ban duration stated
 sources:
 - suleyman-humanist
-excerpt: ''
+excerpt: We want to both explore and prioritize how the most advanced forms of AI can keep humanity in
+  control while at the same time accelerating our path towards tackling our most pressing global challenges.
 ---
-
-This essay makes a humanist design argument. It is background on the philosophy, not a substitute for Brad Smith’s more specific RSI position.

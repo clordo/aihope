@@ -7,12 +7,9 @@ checked: '2026-12-09'
 speaker: Sam Altman and Greg Brockman
 organization: OpenAI
 source_date: November 30, 2026
-topic: Human control
-scope: Limits on capability relative to people, alongside continued AI development
-duration: No 100-year term endorsed
 sources:
 - openai-control
-excerpt: ''
+excerpt: Our core belief is that AI should maximize human empowerment and ensure that people remain in
+  control of the future. This is both the reason to keep building AI and the reason to place limits on
+  how capable superintelligence becomes relative to people.
 ---
-
-This signed essay is about control. For the organization’s precise fully autonomous RSI wording, use the separate September policy essay.

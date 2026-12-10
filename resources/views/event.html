@@ -1,5 +1,0 @@
-<article class="event-card" id="{{ event.data.id }}" data-event data-end="{{ event.data.end }}">
-    <p class="eyebrow">{{ site.labels.external }} · {{ event.data.organizer }}</p><h4><a href="{{ event.data.url }}">{{ event.data.title }} →</a></h4>
-    {% if event.data.status == 'cancelled' %}<p class="status-label">{{ site.labels.cancelled }}</p>{% endif %}
-    <p><time datetime="{{ event.data.start }}">{{ event.data.time_display }}</time></p><p class="small">{{ event.data.location }} · {{ event.data.timezone }}</p>{{ event.html|safe }}<p class="small">{{ site.labels.checked }} {{ event.data.checked }}</p>
-</article>
