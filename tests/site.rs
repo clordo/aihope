@@ -30,6 +30,19 @@ async fn production_rejects_unrelated_and_lookalike_hosts(app: Application) {
 }
 
 #[laravel::test]
+async fn the_footer_links_the_code_and_text_licenses(app: Application) {
+    for path in ["/", "/about/", "/privacy/"] {
+        app.get(path)
+            .await
+            .assert_ok()
+            .assert_see("Code MIT")
+            .assert_see("Text CC BY 4.0")
+            .assert_see_html("blob/main/LICENSE\"")
+            .assert_see_html("blob/main/LICENSE-CONTENT.md");
+    }
+}
+
+#[laravel::test]
 async fn the_homepage_renders_without_session_cookies(app: Application) {
     app.get("/")
         .await

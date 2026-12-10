@@ -104,3 +104,16 @@ The site expresses a preference for human oversight and links to independent
 resources, petitions and events. It has no formal legislative proposal.
 
 Developed & Hosted by [Clordo](https://clordo.com/).
+
+## License
+
+Code is under the [MIT License](LICENSE), copyright (c) 2026 Tor Miller.
+
+Site prose and content — everything under `content/`, plus written docs that
+are site copy — is under [Creative Commons Attribution 4.0 International
+(CC BY 4.0)](LICENSE-CONTENT.md)
+(<https://creativecommons.org/licenses/by/4.0/>).
+
+Third-party material (quotes, embedded videos, linked sources, and third-party
+images) stays under its owners' rights. Campaign artwork stays governed by
+[RIGHTS.md](RIGHTS.md).
