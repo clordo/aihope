@@ -43,3 +43,17 @@ December 10, 2026: YouTube oEmbed for `https://www.youtube.com/watch?v=xFYUo0ZmK
 returned the title "This might be the worst AI warning we get." The site label
 was updated to match. No content note established the previous wording as an
 intentional paraphrase. Captions were not rechecked.
+
+December 10, 2026: the same video’s YouTube description was read. It says the
+video is a production of 80,000 Hours and describes the July 2026
+OpenAI–Hugging Face incident. The public note was corrected the same day.
+Christiano’s Hinton Lectures passages used here were compared with the official
+YouTube captions (Night 1 at 14:26, Night 2 at 23:49, 28:34, and 46:02, Night 3
+at 39:42 and 41:42) and with 80,000 Hours’ November 24 transcript, which is a
+secondary record. His September 9 Substack post, the OpenAI, Hugging Face, and
+METR incident pages, the cited state and EU pages, and Sen. Slotkin’s December 7
+and December 10 pages were read. The New York chapter-amendment signing date
+after December 19, 2025, was not confirmed on an official page and is not
+stated. The newsletter paraphrase about each model building its own successor,
+bill names attributed to Christiano, an “admin access to the cluster” claim,
+the December 4 California advocacy video, and BlueDot were not added.

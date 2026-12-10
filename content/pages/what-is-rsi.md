@@ -12,6 +12,8 @@ sources:
 - anthropic-loop
 - openai-window
 - international-report
+- christiano-substack
+- hinton-lectures-night-2-feedback
 feed: true
 ---
 
@@ -28,6 +30,10 @@ It doesn’t have to mean a model literally rewriting itself. Improvements could
 ## Why worry about it?
 
 More capable systems could accelerate the work of making even more capable systems. That could make it harder for people to evaluate changes, set limits or stop a dangerous run. How fast this could happen—and how controllable it would be—remains uncertain.
+
+Paul Christiano wrote, in a personal statement on September 9, 2026: “Full automation of AI R&D means that improvements in training and algorithms can directly increase the quality and quantity of automated AI researchers available to do additional research. Existing evidence is very uncertain but suggests that this positive feedback loop might be strong enough to overcome diminishing returns and compute bottlenecks, leading to a rapid intelligence explosion.” He also wrote that his own forecast is extremely uncertain, and that a 4% risk over the next year and 15% over three years would be his subjective beliefs, not a precise model. [His statement](source:christiano-substack).
+
+In a November 10 lecture, speaking only for himself, he described a simplified picture in which faster progress could make the next step faster still, and began with “Things are not really going to be this simple.” He said the data behind that picture is extremely low confidence. [The lecture](/on-the-record/#christiano-feedback-loop).
 
 The point of [human oversight](/human-oversight/) is that people can understand, challenge and stop what happens next. Autonomous successor-building should stay off limits until we can do that reliably. [OpenAI’s policy essay](source:openai-window) distinguishes fully autonomous RSI from human-supervised research.
 

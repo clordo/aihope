@@ -200,6 +200,17 @@ h3 {
 .video-card .small {
   margin-bottom: 0;
 }
+.video-blurb {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.video-blurb p {
+  margin-bottom: 10px;
+}
+.video-blurb p:last-child {
+  margin-bottom: 0;
+}
 .media-note {
   margin-top: 24px;
   margin-bottom: 0;
@@ -307,6 +318,18 @@ h3 {
   font-size: 21px;
   line-height: 1.55;
   margin: 0;
+  white-space: pre-line;
+}
+.quote-note {
+  margin: 14px 0 0 27px;
+  max-width: 680px;
+  font-size: 15px;
+}
+.quote-note p {
+  margin-bottom: 12px;
+}
+.quote-note p:last-child {
+  margin-bottom: 0;
 }
 .quote figcaption {
   padding-left: 27px;
@@ -482,6 +505,9 @@ h3 {
   }
   .quote figcaption {
     padding-left: 21px;
+  }
+  .quote-note {
+    margin-left: 21px;
   }
   .poster-card {
     grid-template-columns: 1fr;

@@ -168,6 +168,54 @@ async fn old_pages_redirect_to_the_simplified_content(app: Application) {
 }
 
 #[laravel::test]
+async fn new_sourced_material_stays_attributed_and_limited(app: Application) {
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_see("produced by 80,000 Hours")
+        .assert_see_html("https://www.youtube-nocookie.com/embed/xFYUo0ZmK-A")
+        .assert_dont_see_html("youtube-nocookie.com/embed/-Ef0ocEoBCs")
+        .assert_dont_see_html("youtube-nocookie.com/embed/QQUfMHx5Aug")
+        .assert_dont_see_html("youtube-nocookie.com/embed/s0qUNvgFgHg");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("high risk of an AI takeover")
+        .assert_see("subjective opinion")
+        .assert_see("extremely low confidence")
+        .assert_see("speaking only for himself")
+        .assert_see("incoming Senate Democratic caucus voted")
+        .assert_see("A caucus vote is not enactment")
+        .assert_see_html("watch?v=-Ef0ocEoBCs&amp;t=14m26s")
+        .assert_dont_see("CAISSI")
+        .assert_dont_see("build its own successor");
+    app.get("/human-oversight/")
+        .await
+        .assert_ok()
+        .assert_see("January 1, 2027")
+        .assert_see("not confirmed on an official page")
+        .assert_see("does not require a pause");
+    app.get("/prevent-extinction/")
+        .await
+        .assert_ok()
+        .assert_see("does not establish a path to extinction")
+        .assert_see("rather than stealing answer keys");
+    app.get("/what-is-rsi/")
+        .await
+        .assert_ok()
+        .assert_see("Existing evidence is very uncertain");
+    app.get("/corrections/")
+        .await
+        .assert_ok()
+        .assert_see("production of 80,000 Hours");
+    app.get("/contribute/")
+        .await
+        .assert_ok()
+        .assert_see("senate.gov")
+        .assert_see("not a law");
+}
+
+#[laravel::test]
 async fn the_feed_and_poster_downloads_have_the_right_response_types(app: Application) {
     app.get("/sitemap.xml")
         .await
