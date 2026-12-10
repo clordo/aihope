@@ -15,10 +15,16 @@ This is the artist’s plain-language reuse permission. Requested credit is not
 a claim that Tor endorses every adaptation. Keep third-party artwork and footage
 out of this permission; only the supplied campaign artwork is covered.
 
-## Text, code and third-party material
+## License
 
-A project-wide text/code license has not been selected. No additional license
-for those materials is granted by this artwork permission. Framework and
-dependency licenses remain their own. Brief quotations are attributed to their
-original sources. Videos remain with their publishers; this site links and
+Site code is under the [MIT License](LICENSE), copyright (c) 2026 Tor Miller.
+Site prose and content — everything under `content/`, plus written docs that
+are site copy — is under [Creative Commons Attribution 4.0 International
+(CC BY 4.0)](LICENSE-CONTENT.md).
+
+The campaign artwork permission above is unchanged. It does not relicense the
+code or the prose, and those licenses do not replace this artwork permission.
+Framework and dependency licenses remain their own. Third-party material
+(quotes, embedded videos, linked sources, and third-party images) stays under
+its owners' rights. Videos remain with their publishers; this site links and
 optionally embeds them instead of rehosting footage.
