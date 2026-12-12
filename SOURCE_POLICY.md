@@ -58,6 +58,43 @@ stated. The newsletter paraphrase about each model building its own successor,
 bill names attributed to Christiano, an “admin access to the cluster” claim,
 the December 4 California advocacy video, and BlueDot were not added.
 
+December 11, 2026: four external campaign pages were read before listing them. The
+Change.org petition “Petition the UN to Impose AI Safety Regulations” (created
+September 8, 2026) asks for a UN treaty creating a UN AGI Regulatory Body, with
+mandatory registration, audits, and UN Human Rights Safety Plans that prevent
+autonomous updating or generation that could result in recursive self-improvement,
+require explicit human-developer and UN authorization before updates, and prevent
+self-preserving resistance to shutdown. The page’s decision-maker list includes an
+outdated office label; that label is not repeated.
+“Humanity First: The Human–AI Constitution Proposal” (created December 4, 2026) is
+a nine-article proposal from an individual starter. The internationally coordinated
+pause, on advanced AI that crosses independently defined high-risk capability
+thresholds until it is independently evaluated, is Article II. Article V is
+separate: it bans uncontrolled self-replication or self-modification and requires
+independently enforced security boundaries and meaningful human oversight. Article V
+is not the pause, and it does not ban every self-modification.
+“Build a World Where AI Serves the Good” (created June 1, 2025) frames a shift from
+human-guided training to autonomous self-learning. It asks for humane training,
+control mechanisms to prevent abuse in that training, moral-decision oversight
+ideally with third-party agents, and soft regulation such as industry guidelines.
+“Control mechanisms to prevent abuse” means preventing cruel or aggressive training,
+not a limit on human misuse. The petition is not a ban on recursive self-improvement.
+Its technical examples are the petitioner’s citations and are not restated as facts.
+The Humans in Control page “Don’t let AI build smarter AI on its own” is a letter
+campaign by Humans in Control Incorporated asking U.S. residents to contact members
+of Congress for a focused, bipartisan federal law. Its “one in every four” sentence
+links to Chris Painter’s September 30, 2026 Senate HSGAC testimony, not to Anthropic.
+The primary measurement is Anthropic’s post “Measurements for understanding the pace
+of AI development inside frontier labs”: as of August 2026, Claude “leads” 26% of
+Anthropic’s AI R&D work, where “leads” means completing most of a task end-to-end
+from a high-level prompt while a human supervises. The figure is Anthropic’s
+self-measurement. Painter’s testimony quotes that figure; his footnote is not a
+substitute for Anthropic’s definition. “Right now, no federal law stops a company
+from pursuing RSI” is Humans in Control’s statement, not an exhaustive legal audit.
+Signature counts are not copied into site copy. A link is not campaign affiliation.
+The same four URLs, the Anthropic post, and the Painter testimony PDF were opened
+again on December 12, 2026, and these points still matched.
+
 December 12, 2026: the CNN video “Water, food, or electrical cyber disruption
 possible in next 60 days: Microsoft” (SX5bS9kyXn0) was checked. YouTube oEmbed
 returned that title, author name CNN, and an embed iframe. CNN’s December 11
