@@ -57,3 +57,24 @@ after December 19, 2025, was not confirmed on an official page and is not
 stated. The newsletter paraphrase about each model building its own successor,
 bill names attributed to Christiano, an “admin access to the cluster” claim,
 the December 4 California advocacy video, and BlueDot were not added.
+
+December 12, 2026: the CNN video “Water, food, or electrical cyber disruption
+possible in next 60 days: Microsoft” (SX5bS9kyXn0) was checked. YouTube oEmbed
+returned that title, author name CNN, and an embed iframe. CNN’s December 11
+Anderson Cooper 360 rush transcript, aired 8–9 PM ET, uses the “next 60 days”
+wording once, in Anderson Cooper’s question to Brad Smith. Smith does not repeat
+the figure. In that transcript he says the labs are “running a risk that they
+are creating technology that no one fully understands and that no one can
+completely control.” Fortune’s December 10, 2026 report paraphrases Smith as
+saying a cyber disruption of the water supply, food chain, or electrical grid
+could happen in the next 60 days; the article does not quote him saying “60
+days.” Microsoft’s December 8 blog post and the December 2026 white paper “AI
+Safety Can’t Wait” (65 pages) do not state a 60-day timeline. The blog mentions
+electrical grids, water supplies and food supply chains in its discussion of
+encryption. The only “60” in the white paper text extracted on this date is a
+page number. YouTube captions were not used. The watch-page player response was
+not available in this environment, so the upload clock time, exact duration and
+playableInEmbed flag were not re-read from it. The privacy-enhanced embed at
+youtube-nocookie.com/embed/SX5bS9kyXn0 returned HTTP 200 in a local browser and
+showed the poster and a Play control. Starting playback was not confirmed: the
+video element stayed at the beginning.
