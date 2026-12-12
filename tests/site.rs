@@ -119,6 +119,19 @@ async fn the_site_renders_native_youtube_embeds_and_the_supplied_links(app: Appl
         .assert_see_html("https://www.youtube-nocookie.com/embed/xFYUo0ZmK-A")
         .assert_see_html("https://www.youtube-nocookie.com/embed/NzBelP6Srgo")
         .assert_see_html("https://www.youtube-nocookie.com/embed/5KVDDfAkRgc")
+        .assert_see_html("https://www.youtube-nocookie.com/embed/SX5bS9kyXn0")
+        .assert_see(
+            "Water, food, or electrical cyber disruption possible in next 60 days: Microsoft",
+        )
+        .assert_see("CNN · Anderson Cooper 360")
+        .assert_see("Cooper’s question")
+        .assert_see("give no 60-day timeline")
+        .assert_see_html("https://transcripts.cnn.com/show/acd/date/2026-12-11/segment/01")
+        .assert_see_html(
+            "https://fortune.com/2026/12/10/microsoft-brad-smith-interview-ai-safety-accident-risk/",
+        )
+        .assert_see_html("https://aka.ms/AISafetyPolicyPaper")
+        .assert_dont_see("Microsoft warns that a cyber disruption could happen in the next 60 days")
         .assert_dont_see_html("https://www.youtube.com/embed/")
         .assert_see_html("<iframe")
         .assert_dont_see_html("i.ytimg.com")
@@ -140,6 +153,12 @@ async fn the_site_renders_native_youtube_embeds_and_the_supplied_links(app: Appl
         .assert_ok()
         .assert_see("Anyone may reuse")
         .assert_see_html("tormiller.net");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Anderson Cooper 360 transcript, December 11, 2026")
+        .assert_see("within 60 days")
+        .assert_see("AI Safety Can’t Wait");
 }
 
 #[laravel::test]
