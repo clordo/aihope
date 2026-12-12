@@ -235,6 +235,43 @@ async fn new_sourced_material_stays_attributed_and_limited(app: Application) {
 }
 
 #[laravel::test]
+async fn verified_petitions_are_linked_without_stale_or_draft_claims(app: Application) {
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_see("Campaigns & letters")
+        .assert_see("Petition the UN to Impose AI Safety Regulations")
+        .assert_see("Humanity First: The Human–AI Constitution Proposal")
+        .assert_see("Build a World Where AI Serves the Good")
+        .assert_see("Don’t let AI build smarter AI on its own (Humans in Control)")
+        .assert_see_html("petition-the-un-to-impose-ai-safety-regulations")
+        .assert_see_html("humanity-first-the-human-ai-constitution-proposal")
+        .assert_see_html("build-a-world-where-ai-serves-the-good")
+        .assert_see_html("humansincontrol.org")
+        .assert_dont_see("Ban Ki-moon")
+        .assert_dont_see("Absolute Zero")
+        .assert_dont_see("AlphaTensor")
+        .assert_dont_see("AlphaEvolve")
+        .assert_dont_see("one in every four")
+        .assert_dont_see("Ban RSI for 100 Years")
+        .assert_dont_see("Prevent Annihilation");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see(
+            "Measurements for understanding the pace of AI development inside frontier labs",
+        )
+        .assert_see("Testimony of Chris Painter (METR), Rogue AI hearing")
+        .assert_see("Humans in Control Incorporated");
+    app.get("/posters/")
+        .await
+        .assert_ok()
+        .assert_see("Prevent Extinction")
+        .assert_dont_see("Ban RSI for 100 Years")
+        .assert_dont_see("Prevent Annihilation");
+}
+
+#[laravel::test]
 async fn the_feed_and_poster_downloads_have_the_right_response_types(app: Application) {
     app.get("/sitemap.xml")
         .await
