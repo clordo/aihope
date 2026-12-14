@@ -115,3 +115,21 @@ playableInEmbed flag were not re-read from it. The privacy-enhanced embed at
 youtube-nocookie.com/embed/SX5bS9kyXn0 returned HTTP 200 in a local browser and
 showed the poster and a Play control. Starting playback was not confirmed: the
 video element stayed at the beginning.
+
+December 13, 2026: the hunger strike outside Anthropic’s San Francisco headquarters was
+checked. Elliot Callender’s own November 23 post on X says “Today is day 1 of my hunger
+strike outside of Anthropic” and asks Anthropic to “stop doing RSI,” lobby for a
+bilateral AI treaty, and warn its users. It lists eight conditions for ending the
+strike, including a California or federal executive halt of domestic recursive
+self-improvement and a product message headed “AI might kill everyone.” Later daily
+posts describe the demand mainly as a warning or “catastrophic risk disclaimer” on
+Claude. Gizmodo’s November 27 report and KRON4’s December 11–12 report say Anthropic
+did not respond to requests for comment; no Anthropic statement on the strike was
+found. Anthropic’s November 30 announcement of delays is not treated as a response to
+the strike. Callender’s December 13 day 21 post reported the strike continuing. The
+500 Howard Street address is from Mission Local only. Health details are not used.
+
+December 13, 2026: Jacob Coxon’s September 8, 2026 resignation post on X
+(@hilbertspaess) was read on X on December 13, 2026; the excerpt is verbatim. No
+evidence was found that he took part in the hunger strike, so the two are kept
+separate.

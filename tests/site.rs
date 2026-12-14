@@ -272,6 +272,62 @@ async fn verified_petitions_are_linked_without_stale_or_draft_claims(app: Applic
 }
 
 #[laravel::test]
+async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("A hunger strike outside Anthropic")
+        .assert_see("On November 23, 2026, Elliot Callender began a hunger strike")
+        .assert_see("As of December 13, 2026")
+        .assert_see("the strike was continuing")
+        .assert_see("This is one person’s protest")
+        .assert_see("not a petition, an event listing, or a statement by Anthropic")
+        .assert_see("a link is not an endorsement of the protest or its methods")
+        .assert_see("catastrophic risk disclaimer")
+        .assert_see("Jacob Coxon")
+        .assert_see("I resigned from Anthropic today")
+        .assert_see("Former pretraining researcher, OpenAI and Anthropic")
+        .assert_see("September 8, 2026")
+        .assert_see("Coxon’s own view, not a statement by Anthropic or OpenAI")
+        .assert_see_html("id=\"jacob-coxon\"")
+        .assert_see_html("https://x.com/ElliotC1/status/2124974551838974403")
+        .assert_see_html("https://x.com/ElliotC1/status/2131845509770006824")
+        .assert_see_html("https://x.com/ElliotC1/status/2132268406888153315")
+        .assert_see_html("https://gizmodo.com/a-hunger-strike-against-self-improving-ai-is-happening-outside-of-anthropics-san-francisco-headquarters-2000846188")
+        .assert_see_html("https://www.kron4.com/news/technology-ai/teen-hits-almost-20-days-without-food-amid-protest-against-sf-based-ai-giant/")
+        .assert_see_html(
+            "https://missionlocal.org/2026/12/ai-safety-civil-disobedience-anthropic-effective-altruism/",
+        )
+        .assert_see_html(
+            "https:&#x2f;&#x2f;x.com&#x2f;hilbertspaess&#x2f;status&#x2f;2097476196791709843",
+        )
+        .assert_dont_see("iampod")
+        .assert_dont_see("22-year-old")
+        .assert_dont_see("Teen hits")
+        .assert_dont_see("wheelchair")
+        .assert_dont_see("response to the strike");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Day 1 of my hunger strike outside of Anthropic (X post)")
+        .assert_see("Day 20 hunger strike update (X post)")
+        .assert_see("Day 21 hunger strike update (X post)")
+        .assert_see("Resignation from Anthropic (X post)")
+        .assert_see("Elliot Callender (@ElliotC1) · X")
+        .assert_see("Jacob Coxon (@hilbertspaess) · X")
+        .assert_see("From hunger strikes to human barricades")
+        .assert_see("Gizmodo · Wes Davis")
+        .assert_see("Mission Local · Brandon Pho")
+        .assert_see("KRON4 · Anne Armstrong");
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_dont_see("hunger strike")
+        .assert_dont_see("Jacob Coxon")
+        .assert_dont_see("Elliot Callender");
+}
+
+#[laravel::test]
 async fn the_feed_and_poster_downloads_have_the_right_response_types(app: Application) {
     app.get("/sitemap.xml")
         .await
