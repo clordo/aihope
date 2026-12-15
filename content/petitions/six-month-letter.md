@@ -1,6 +1,7 @@
 ---
 id: six-month-letter
 kind: petition
+historical: true
 title: Pause Giant AI Experiments — March 2023
 published: true
 checked: '2026-12-09'

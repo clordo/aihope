@@ -28,9 +28,77 @@ fn fixture() -> tempfile::TempDir {
 }
 
 fn compile(root: &Path, noindex: bool) -> Result<Vec<serde_json::Value>, String> {
+    compile_on(root, noindex, "2026-12-09")
+}
+
+fn compile_on(root: &Path, noindex: bool, date: &str) -> Result<Vec<serde_json::Value>, String> {
     let output = root.join("output");
-    content::build(root, &output, "2026-12-09", noindex)?;
+    content::build(root, &output, date, noindex)?;
     Ok(serde_json::from_str(&fs::read_to_string(output.join("site.json")).unwrap()).unwrap())
+}
+
+#[test]
+fn event_downloads_handle_summer_time_and_calendar_escaping() {
+    let root = fixture();
+    let path = root.path().join("content/events/london-march.md");
+    let location = format!("London, UK; {}", "é".repeat(60));
+    let event = fs::read_to_string(&path).unwrap().replace(
+        "London, UK · confirm assembly point with organizer",
+        &location,
+    );
+    fs::write(path, event).unwrap();
+    let pages = compile(root.path(), false).unwrap();
+    let download = pages
+        .iter()
+        .find(|r| r["path"] == "/events/london-march.ics")
+        .unwrap();
+    assert_eq!(download["content_type"], "text/calendar; charset=utf-8");
+    let body = download["body"].as_str().unwrap();
+    assert!(body.contains("DTSTART:20270410T110000Z\r\nDTEND:20270410T140000Z\r\n"));
+    assert!(body.split("\r\n").all(|line| line.len() <= 75));
+    assert!(
+        body.replace("\r\n ", "")
+            .contains(&format!("LOCATION:London\\, UK\\; {}", "é".repeat(60)))
+    );
+    let home = pages.iter().find(|r| r["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    assert!(html_escape::decode_html_entities(home).contains("/events/london-march.ics"));
+    assert!(home.contains("180 min"));
+    assert!(home.contains("data-no-events hidden"));
+}
+
+#[test]
+fn cancelled_and_past_events_have_no_calendar_downloads() {
+    let root = fixture();
+    let path = root.path().join("content/events/london-march.md");
+    let event = fs::read_to_string(&path)
+        .unwrap()
+        .replace("status: scheduled", "status: cancelled");
+    fs::write(path, event).unwrap();
+    let pages = compile_on(root.path(), false, "2026-12-16").unwrap();
+    assert!(
+        !pages
+            .iter()
+            .any(|page| page["path"].as_str().unwrap().ends_with(".ics"))
+    );
+    let home = pages.iter().find(|r| r["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    assert!(home.contains("Cancelled"));
+    assert!(!home.contains("Add to calendar"));
+    let later = compile_on(root.path(), false, "2027-04-11").unwrap();
+    let home = later.iter().find(|r| r["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    assert!(home.contains("data-no-events>No upcoming events listed."));
+    assert!(!home.contains("data-archive hidden"));
+    assert!(
+        home.split_once("data-archived")
+            .unwrap()
+            .1
+            .contains("London")
+    );
 }
 
 #[test]

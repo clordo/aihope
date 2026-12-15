@@ -9,6 +9,7 @@ description: What recursive self-improvement could mean for our future, and why 
   control.
 layout: article
 hero: true
+video: rsi-introduction
 headline_lines:
 - Keep humans
 - in control of AI.

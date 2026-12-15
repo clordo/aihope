@@ -78,6 +78,8 @@ async fn public_assets_are_served(app: Application) {
 async fn the_remaining_pages_are_real_html_routes(app: Application) {
     for path in [
         "/what-is-rsi/",
+        "/videos/",
+        "/updates/anthropic-hunger-strike/",
         "/human-oversight/",
         "/prevent-extinction/",
         "/on-the-record/",
@@ -102,7 +104,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
 }
 
 #[laravel::test]
-async fn the_site_renders_native_youtube_embeds_and_the_supplied_links(app: Application) {
+async fn the_site_offers_watch_links_without_loading_youtube(app: Application) {
     app.get("/updates/")
         .await
         .assert_ok()
@@ -110,16 +112,25 @@ async fn the_site_renders_native_youtube_embeds_and_the_supplied_links(app: Appl
     app.get("/")
         .await
         .assert_ok()
+        .assert_see_html("href=\"#get-involved\"")
+        .assert_see_html("buttondown.com")
+        .assert_see("Browse all videos")
+        .assert_see_html("watch?v=5KVDDfAkRgc")
+        .assert_dont_see_html("69lmLakvDdE")
+        .assert_dont_see_html("<iframe")
+        .assert_see_html("ai-2027.com");
+    app.get("/videos/")
+        .await
+        .assert_ok()
         .assert_see_html("69lmLakvDdE")
-        .assert_see_html("ai-2027.com")
         .assert_see("Lex Fridman Podcast #506")
         .assert_see("This might be the worst AI warning we get.")
         .assert_dont_see("We are no longer in control of the AI situation.")
-        .assert_see_html("https://www.youtube-nocookie.com/embed/69lmLakvDdE")
-        .assert_see_html("https://www.youtube-nocookie.com/embed/xFYUo0ZmK-A")
-        .assert_see_html("https://www.youtube-nocookie.com/embed/NzBelP6Srgo")
-        .assert_see_html("https://www.youtube-nocookie.com/embed/5KVDDfAkRgc")
-        .assert_see_html("https://www.youtube-nocookie.com/embed/SX5bS9kyXn0")
+        .assert_see_html("watch?v=69lmLakvDdE")
+        .assert_see_html("watch?v=xFYUo0ZmK-A")
+        .assert_see_html("watch?v=NzBelP6Srgo")
+        .assert_see_html("watch?v=5KVDDfAkRgc")
+        .assert_see_html("watch?v=SX5bS9kyXn0")
         .assert_see(
             "Water, food, or electrical cyber disruption possible in next 60 days: Microsoft",
         )
@@ -133,17 +144,17 @@ async fn the_site_renders_native_youtube_embeds_and_the_supplied_links(app: Appl
         .assert_see_html("https://aka.ms/AISafetyPolicyPaper")
         .assert_dont_see("Microsoft warns that a cyber disruption could happen in the next 60 days")
         .assert_dont_see_html("https://www.youtube.com/embed/")
-        .assert_see_html("<iframe")
+        .assert_dont_see_html("<iframe")
         .assert_dont_see_html("i.ytimg.com")
-        .assert_dont_see_html("data-play")
         .assert_dont_see("A video shared by Tor Miller")
         .assert_dont_see("A proposal from Human Oversight")
         .assert_dont_see_html("data-filter");
     app.get("/what-is-rsi/")
         .await
         .assert_ok()
-        .assert_see_html("https://www.youtube-nocookie.com/embed/5KVDDfAkRgc")
-        .assert_dont_see_html("https://www.youtube.com/embed/");
+        .assert_see_html("watch?v=5KVDDfAkRgc")
+        .assert_see("Last reviewed")
+        .assert_dont_see_html("<iframe");
     app.get("/privacy/")
         .await
         .assert_ok()
@@ -156,6 +167,10 @@ async fn the_site_renders_native_youtube_embeds_and_the_supplied_links(app: Appl
     app.get("/sources/")
         .await
         .assert_ok()
+        .assert_see("Forecast scenario")
+        .assert_see("Company statement")
+        .assert_see("Reporting")
+        .assert_see_html("id=\"senate-text\"")
         .assert_see("Anderson Cooper 360 transcript, December 11, 2026")
         .assert_see("within 60 days")
         .assert_see("AI Safety Can’t Wait");
@@ -188,14 +203,14 @@ async fn old_pages_redirect_to_the_simplified_content(app: Application) {
 
 #[laravel::test]
 async fn new_sourced_material_stays_attributed_and_limited(app: Application) {
-    app.get("/")
+    app.get("/videos/")
         .await
         .assert_ok()
         .assert_see("produced by 80,000 Hours")
-        .assert_see_html("https://www.youtube-nocookie.com/embed/xFYUo0ZmK-A")
-        .assert_dont_see_html("youtube-nocookie.com/embed/-Ef0ocEoBCs")
-        .assert_dont_see_html("youtube-nocookie.com/embed/QQUfMHx5Aug")
-        .assert_dont_see_html("youtube-nocookie.com/embed/s0qUNvgFgHg");
+        .assert_see_html("watch?v=xFYUo0ZmK-A")
+        .assert_dont_see_html("watch?v=-Ef0ocEoBCs")
+        .assert_dont_see_html("watch?v=QQUfMHx5Aug")
+        .assert_dont_see_html("watch?v=s0qUNvgFgHg");
     app.get("/on-the-record/")
         .await
         .assert_ok()
@@ -249,6 +264,10 @@ async fn verified_petitions_are_linked_without_stale_or_draft_claims(app: Applic
         .await
         .assert_ok()
         .assert_see("Campaigns & letters")
+        .assert_see("Historical letters")
+        .assert_see("U.S. residents (requires a U.S. home address")
+        .assert_see("A global treaty to pause advanced AI development.")
+        .assert_see("Historical open letter")
         .assert_see("Petition the UN to Impose AI Safety Regulations")
         .assert_see("Humanity First: The Human–AI Constitution Proposal")
         .assert_see("Build a World Where AI Serves the Good")
@@ -281,8 +300,17 @@ async fn verified_petitions_are_linked_without_stale_or_draft_claims(app: Applic
 }
 
 #[laravel::test]
-async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
+async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Application) {
     app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("Browse by speaker")
+        .assert_see_html("href=\"#jacob-coxon\"")
+        .assert_see_html("href=\"#topic-human-control\"")
+        .assert_see_html("id=\"topic-human-control\"")
+        .assert_see("A hunger strike outside Anthropic")
+        .assert_dont_see("the strike was continuing");
+    app.get("/updates/anthropic-hunger-strike/")
         .await
         .assert_ok()
         .assert_see("A hunger strike outside Anthropic")
@@ -294,12 +322,7 @@ async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
         .assert_see("not a petition, an event listing, or a statement by Anthropic")
         .assert_see("a link is not an endorsement of the protest or its methods")
         .assert_see("catastrophic risk disclaimer")
-        .assert_see("Jacob Coxon")
-        .assert_see("I resigned from Anthropic today")
-        .assert_see("Former pretraining researcher, OpenAI and Anthropic")
-        .assert_see("September 8, 2026")
-        .assert_see("Coxon’s own view, not a statement by Anthropic or OpenAI")
-        .assert_see_html("id=\"jacob-coxon\"")
+        .assert_dont_see("Jacob Coxon")
         .assert_see_html("https://x.com/ElliotC1/status/2124974551838974403")
         .assert_see_html("https://x.com/ElliotC1/status/2131845509770006824")
         .assert_see_html("https://x.com/ElliotC1/status/2132577032668401793")
@@ -309,6 +332,23 @@ async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
         .assert_see_html(
             "https://missionlocal.org/2026/12/ai-safety-civil-disobedience-anthropic-effective-altruism/",
         )
+        .assert_dont_see("22-year-old")
+        .assert_dont_see("Teen hits")
+        .assert_dont_see("wheelchair")
+        .assert_dont_see("mental stamina")
+        .assert_dont_see("26lbs")
+        .assert_dont_see("pass out")
+        .assert_dont_see("Surgeon General")
+        .assert_dont_see("response to the strike");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("Jacob Coxon")
+        .assert_see("I resigned from Anthropic today")
+        .assert_see("Former pretraining researcher, OpenAI and Anthropic")
+        .assert_see("September 8, 2026")
+        .assert_see("Coxon’s own view, not a statement by Anthropic or OpenAI")
+        .assert_see_html("id=\"jacob-coxon\"")
         .assert_see_html(
             "https:&#x2f;&#x2f;x.com&#x2f;hilbertspaess&#x2f;status&#x2f;2097476196791709843",
         )

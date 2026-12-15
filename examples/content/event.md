@@ -13,7 +13,6 @@ status: scheduled
 url: https://luma.com/s3ytr8dd
 sources:
 - rsi-meetup
-time_display: December 15, 2026 · 2–3 pm New York / 7–8 pm London
 ---
 
 An online discussion hosted by PauseAI UK.

@@ -11,7 +11,7 @@ repository: https://github.com/clordo/aihope
 branch: main
 tagline: Keeping humans in control of AI.
 signup_url: https://buttondown.com/aihope
-signup_cadence: A monthly digest, plus occasional updates.
+signup_cadence: A monthly digest of reading, videos and news about AI and human control, plus occasional updates.
 artist_name: Tor Miller
 artist_url: https://tormiller.net/
 campaign_links:
@@ -20,16 +20,20 @@ campaign_links:
 nav:
 - label: What is RSI?
   path: /what-is-rsi/
+- label: Videos
+  path: /videos/
 - label: On the record
   path: /on-the-record/
 - label: Posters
   path: /posters/
+- label: Newsletter
+  path: /updates/
 footer:
 - label: About
   path: /about/
 - label: Sources
   path: /sources/
-- label: Updates
+- label: Newsletter
   path: /updates/
 - label: Privacy
   path: /privacy/
@@ -37,8 +41,8 @@ labels:
   skip: Skip to content
   menu: Navigation
   primary: What is RSI?
-  secondary: Watch the videos
-  watch: Watch
+  watch: Featured video
+  all_videos: Browse all videos
   watch_youtube: Watch on YouTube
   play: Play
   read: Read more
@@ -52,11 +56,18 @@ labels:
   contribute: Contribute on GitHub
   credit: Developed & Hosted by Clordo
   artist: Artwork by
-  newsletter: Updates
+  newsletter: Get the newsletter
   subscribe: Subscribe on Buttondown
   rss: RSS
   involved: Get involved
   events: Events
+  calendar: Add to calendar
+  minutes: min
+  reviewed: Last reviewed
+  topics: Browse by topic
+  speakers: Browse by speaker
+  back_to_topics: Back to topics
+  related_update: Related update
   past_events: Past events
   cancelled: Cancelled
   download: Download
@@ -64,10 +75,17 @@ labels:
   copy_caption: Suggested caption
   poster_collection: Posters
   poster_note: The original artwork, ready to download as SVG, PNG or PDF.
-  video_privacy: Videos are embedded from YouTube’s privacy-enhanced player.
+  video_privacy: YouTube connects only when you choose to play a video.
   record_note: Quotes about AI, human control and slowing down.
   upcoming_empty: No upcoming events listed.
   privacy: Privacy
   view_quotes: Read the quotes
   campaigns: Campaigns & letters
+  campaign_note: Independent organizers run these campaigns. Check the terms on each site before signing.
+  historical: Historical letters
+  campaign_details: Signing details
+  letter_details: Letter details
+  organizer: Organizer
+  eligibility: Who can sign
+  status: Status
 ---

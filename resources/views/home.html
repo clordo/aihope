@@ -1,0 +1,59 @@
+    <section class="home-hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <h1 id="hero-title">{% for line in page.data.headline_lines %}<span>{{ line }}</span> {% endfor %}</h1>
+            <div class="prose hero-intro">{{ page.html|safe }}</div>
+            <div class="button-row"><a class="button" href="/what-is-rsi/">{{ site.labels.primary }} →</a><a href="#get-involved">{{ site.labels.involved }} ↓</a></div>
+        </div>
+        <a class="hero-art" href="/posters/"><img src="/media/prevent-extinction.svg" alt="{{ records['prevent-extinction'].data.alt }}" width="480" height="680" fetchpriority="high"></a>
+    </section>
+    <section class="home-section wrap featured" id="watch" aria-labelledby="watch-title">
+        {{ video(records[page.data.video], true) }}
+        {{ video_privacy() }}
+    </section>
+    <section class="home-section wrap" id="get-involved" aria-labelledby="involved-title">
+        <h2 id="involved-title">{{ site.labels.involved }}</h2>
+        <nav class="involvement-links" aria-labelledby="involved-title">
+            <a href="#campaigns">{{ site.labels.campaigns }}</a>
+            <a href="#events">{{ site.labels.events }}</a>
+            <a href="#newsletter-title">{{ site.labels.newsletter }}</a>
+        </nav>
+        <div class="involvement-grid">
+            <div>
+                <h3 id="campaigns">{{ site.labels.campaigns }}</h3>
+                <p>{{ site.labels.campaign_note }}</p>
+                <ul class="action-links">
+                    {% for petition in petitions if not petition.data.historical|default(false) %}
+                    {{ campaign(petition) }}
+                    {% endfor %}
+                    {% for link in site.campaign_links %}<li><a href="{{ link.url }}">{{ link.label }}</a></li>{% endfor %}
+                </ul>
+            </div>
+            <div>
+                <h3 id="events">{{ site.labels.events }}</h3>
+                <p data-no-events{% if events|length > archived_events|length %} hidden{% endif %}>{{ site.labels.upcoming_empty }}</p>
+                <ul class="event-links" data-upcoming>
+                    {% for event in events if not event.data.archived %}{{ event_link(event) }}{% endfor %}
+                </ul>
+                <details class="past-events" data-archive{% if not archived_events %} hidden{% endif %}>
+                    <summary>{{ site.labels.past_events }}</summary>
+                    <ul class="event-links" data-archived>
+                        {% for event in archived_events %}{{ event_link(event) }}{% endfor %}
+                    </ul>
+                </details>
+                <section class="newsletter" aria-labelledby="newsletter-title">
+                    <h3 id="newsletter-title">{{ site.labels.newsletter }}</h3>
+                    <p>{{ site.signup_cadence }}</p>
+                    <a class="button" href="{{ site.signup_url }}">{{ site.labels.subscribe }} →</a>
+                </section>
+                {% for petition in petitions if petition.data.historical|default(false) %}
+                {% if loop.first %}<h3>{{ site.labels.historical }}</h3><ul class="action-links">{% endif %}
+                {{ campaign(petition) }}
+                {% if loop.last %}</ul>{% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    <section class="home-section wrap reading-section" aria-labelledby="reading-title">
+        <div><h2 id="reading-title">{{ site.labels.read }}</h2><ul class="reading-list">{% for source in sources if source.data.home|default(false) %}<li><a href="{{ source.data.url }}">{{ source.data.home_label|default(source.data.title) }}</a></li>{% endfor %}</ul></div>
+        <div class="record-link"><h2>{{ site.labels.record }}</h2><p>{{ site.labels.record_note }}</p><a href="/on-the-record/">{{ site.labels.view_quotes }} →</a></div>
+    </section>

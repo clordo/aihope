@@ -2,9 +2,9 @@
 
 A small educational site about recursive self-improvement and keeping humans
 in control of AI, served by official [Laravel for Rust](https://laravel.com/rust).
-Videos, reading links, petitions and events live on the homepage. Quotes, an RSI
-explainer and posters have short dedicated pages. Retired pages redirect to the
-remaining content.
+The homepage features one video, reading links, campaigns, events and a
+newsletter signup link. The full library lives at `/videos/`. Readers can
+browse quotes by topic and speaker, or explore sources by topic and type.
 
 ## Run
 
@@ -38,14 +38,15 @@ Laravel accepts either trailing-slash form; canonical URLs use the slash. Public
 The build rejects duplicate IDs/paths, missing fields/sources/assets, unsafe raw
 embeds, invalid video IDs, event offsets inconsistent with IANA zones and broken
 internal page/asset links. Drafts remain in Git but are omitted from output.
-Events archive according to `SITE_BUILD_DATE` (UTC date at build time by default);
-the browser also moves ended events into the archive. Rebuild regularly for
-up-to-date no-JavaScript event categories.
+Events archive according to `SITE_BUILD_DATE` (UTC date at build time by default).
+Scheduled upcoming events get downloadable iCalendar files at `/events/<id>.ics`.
+The browser moves ended events into the archive and removes their calendar links.
+Rebuild regularly to refresh the downloads and no-JavaScript listings.
 
-Videos use YouTube’s privacy-enhanced iframe embeds
-(`https://www.youtube-nocookie.com/embed/<id>`) with native controls and
-responsive 16:9 sizing. The player loads as the visitor browses to each video.
-Direct watch links remain available. Site JavaScript only archives past events.
+Video previews use inline SVG. JavaScript turns each preview link into a
+button that loads YouTube’s privacy-enhanced player on activation. Direct
+watch links work with or without JavaScript. The homepage and RSI article
+choose their video using the `video` field in the page record.
 
 CSS and JavaScript are embedded at content-fingerprinted URLs. A change to either
 file produces a new URL, avoiding stale browser or CDN styles after a deployment.

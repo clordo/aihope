@@ -1,13 +1,14 @@
 ---
 id: updates
 kind: page
-title: Updates
+title: Newsletter
 published: true
-checked: '2026-12-10'
+checked: '2026-12-15'
 path: /updates/
-description: Occasional reading, videos and news about AI and human control.
+description: Reading, videos and news about AI and human control.
 layout: article
 signup: true
+update: strike-update
 ---
 
 Subscribe through Buttondown for a monthly digest and occasional updates. You can unsubscribe through the newsletter at any time.
