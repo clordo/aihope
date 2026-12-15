@@ -133,3 +133,58 @@ December 13, 2026: Jacob Coxon’s September 8, 2026 resignation post on X
 (@hilbertspaess) was read on X on December 13, 2026; the excerpt is verbatim. No
 evidence was found that he took part in the hunger strike, so the two are kept
 separate.
+
+December 15, 2026: the CBS News transcript of the December 13, 2026 60 Minutes
+interview, Ross Douthat with Dario Amodei, was read. The page dates it
+“December 13, 2026 / 7:00 PM EST.” Three excerpts are his words from that
+transcript: the snowball passage with 5%, 10%, and “20 or 30%”; the “ten
+generations” sentence; and the full sentence beginning “If we can't build the
+next generation of AI systems,” including “instead of you know, taking away our
+free will.” A shortened form that skips the free-will clause is not used. The
+line “If you were to ban RSI, you would ban writing code with AI” is not in the
+transcript and is not used. The percentages are his description in the
+interview, not an independent measurement. The existing September 2026 pacing
+excerpt stays in its own statement. The interview is separate statement records
+so the December 13 date stays on those excerpts. The interview was not added to
+the homepage Watch grid.
+
+Executive Order N-16-26, signed December 11, 2026, was read from the signed PDF.
+It orders “immediate preparations to implement recently proposed legislation
+promptly upon enactment,” includes “the capacity to enforce a cap on the
+development and use of RSI” in that preparatory work, and directs draft metrics
+“that it could implement quickly with authorizing legislation” and that are
+“selected to inform deliberations to cap the development and use of RSI.” It
+“does not create any rights or benefits, substantive or procedural, enforceable
+at law or in equity.” It directs agencies to prepare. It is not a cap in force.
+The Governor’s announcement the same day says “the ability to enforce a cap on
+the development and use of RSI.” That is the announcement’s wording. The order
+says “capacity.”
+
+California SB 11 and SB 13 in the 2027–2028 session, both introduced by Sen.
+McNerney on December 7, 2026, were read on leginfo.legislature.ca.gov. Each
+status page says “Introduced. Read first time. To Com. on RLS. for assignment.
+To print,” then “From printer. May be acted upon on or after January 7,” with
+“31st Day in Print: 01/07/27” and “Active Bill - Pending Referral.” Neither is
+enacted. The 2025–2026 SB 11 is a different bill and is not described here. Sen.
+McNerney’s December 7 page says SB 11 “would temporarily halt self-improving
+AI” and that SB 13 would “require developers to create emergency shutdown
+protocols for RSI.” The introduced text is narrower, and the site quotes that
+text. SB 27 is not included. No bill number for Sen. Becker was confirmed, and
+none is stated.
+
+Sen. Andy Kim’s December 14, 2026 press release says he and Sen. Jim Banks
+introduced the Frontier Model Visibility Act and that it “gives the Department
+of Commerce a narrowly tailored authority to temporarily halt actions that pose
+an imminent or substantial threat to U.S. national security.” The site describes
+it as a federal oversight bill, not an RSI ban, and not as enacted. A
+Congress.gov search for that title did not return a bill number on December 15,
+2026. The search page returned HTTP 403 from this environment, and indexed
+results for the exact title were not found. No bill number is stated.
+
+Elliot Callender’s December 14, 2026 post on X was read through the fxtwitter
+API. It opens with “Day 22.” The timestamp is 20:42 UTC, 3:42 PM ET. The
+on-the-record status date moved from December 13 to December 14 and says only
+that the strike was continuing. Health details, the disclaimer demand, other
+people named in the post, and age are not used. The status-date change is not a
+material correction. Jacob Coxon’s resignation stays separate. Anthropic’s
+November 30 announcement is not described as a response to the strike.
