@@ -3,6 +3,8 @@ id: callender-day-20-post
 kind: source
 title: Day 20 hunger strike update (X post)
 published: true
+topic: Protest outside Anthropic
+source_type: Personal statement
 checked: '2026-12-13'
 url: https://x.com/ElliotC1/status/2131845509770006824
 publisher: Elliot Callender (@ElliotC1) · X

@@ -3,6 +3,8 @@ id: fortune-smith-60-days
 kind: source
 title: '‘Living on borrowed time’: Microsoft president Brad Smith says an AI accident could hit critical infrastructure within 60 days'
 published: true
+topic: Human control and safety
+source_type: Reporting
 checked: '2026-12-12'
 url: https://fortune.com/2026/12/10/microsoft-brad-smith-interview-ai-safety-accident-risk/
 publisher: Fortune · Sebastian Herrera

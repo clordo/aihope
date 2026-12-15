@@ -3,6 +3,7 @@ id: dario-amodei-2026-12-13b-generations
 kind: statement
 title: Ten generations of systems people do not understand
 published: true
+topic: Human control
 checked: '2026-12-15'
 speaker: Dario Amodei
 organization: Anthropic

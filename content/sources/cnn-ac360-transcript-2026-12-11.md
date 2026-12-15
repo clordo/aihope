@@ -3,6 +3,8 @@ id: cnn-ac360-transcript-2026-12-11
 kind: source
 title: 'Anderson Cooper 360 transcript, December 11, 2026: Microsoft President Warns About Near-Term A.I. “Crisis”'
 published: true
+topic: Human control and safety
+source_type: Interview
 checked: '2026-12-12'
 url: https://transcripts.cnn.com/show/acd/date/2026-12-11/segment/01
 publisher: CNN

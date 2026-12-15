@@ -3,6 +3,7 @@ id: christiano-uncertainty
 kind: statement
 title: The evidence for acceleration is low confidence
 published: true
+topic: Risk and uncertainty
 checked: '2026-12-10'
 speaker: Paul Christiano
 organization: Alignment Research Center

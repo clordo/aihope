@@ -1,0 +1,16 @@
+{% set groups = sources|groupby("data.topic") %}
+{{ topic_index(groups) }}
+{% for topic, entries in groups %}
+<section class="topic-group source-catalog" id="topic-{{ topic|lower|replace(' ', '-') }}">
+    <h2>{{ topic }}</h2>
+    <ul class="reading-list">
+        {% for source in entries %}
+        <li id="{{ source.data.id }}">
+            <a href="{{ source.data.url }}">{{ source.data.title }}</a>
+            <span class="small"><strong>{{ source.data.source_type }}</strong> · {{ source.data.publisher }} · {{ reviewed(source) }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    <a class="back-link" href="#topics">{{ site.labels.back_to_topics }} ↑</a>
+</section>
+{% endfor %}

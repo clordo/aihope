@@ -3,6 +3,8 @@ id: hinton-lectures-80k-transcript
 kind: source
 title: 80,000 Hours transcript of the Hinton Lectures
 published: true
+topic: Hinton Lectures
+source_type: Transcript
 checked: '2026-12-10'
 url: https://80000hours.org/podcast/episodes/paul-christiano-hinton-lectures/
 publisher: 80,000 Hours

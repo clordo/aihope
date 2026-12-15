@@ -1,6 +1,7 @@
 ---
 id: human-ai-constitution
 kind: petition
+summary: Proposes a pause above high-risk capability thresholds pending independent evaluation, and a ban on uncontrolled self-replication or self-modification.
 title: 'Humanity First: The Human–AI Constitution Proposal'
 published: true
 checked: '2026-12-11'

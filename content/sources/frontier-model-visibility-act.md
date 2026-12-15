@@ -3,6 +3,8 @@ id: frontier-model-visibility-act
 kind: source
 title: Senators Kim and Banks introduce the Frontier Model Visibility Act
 published: true
+topic: US federal policy
+source_type: Official announcement
 checked: '2026-12-15'
 url: https://www.kim.senate.gov/press_release/senators-kim-and-banks-introduce-bill-to-improve-visibility-into-frontier-models/
 publisher: Office of Sen. Andy Kim

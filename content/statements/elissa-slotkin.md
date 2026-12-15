@@ -3,6 +3,7 @@ id: elissa-slotkin
 kind: statement
 title: A proposed pause, and a caucus vote that is not a law
 published: true
+topic: Slowing down
 checked: '2026-12-10'
 speaker: Sen. Elissa Slotkin
 organization: U.S. Senate

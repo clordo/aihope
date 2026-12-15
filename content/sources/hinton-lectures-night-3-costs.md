@@ -3,6 +3,8 @@ id: hinton-lectures-night-3-costs
 kind: source
 title: 'Night 3 video, from 39:42'
 published: true
+topic: Hinton Lectures
+source_type: Lecture recording
 checked: '2026-12-10'
 url: https://www.youtube.com/watch?v=s0qUNvgFgHg&t=39m42s
 publisher: The Hinton Lectures

@@ -3,6 +3,8 @@ id: anthropic-pace-measurements
 kind: source
 title: Measurements for understanding the pace of AI development inside frontier labs
 published: true
+topic: AI development and forecasts
+source_type: Research
 checked: '2026-12-11'
 url: https://www.anthropic.com/institute/measuring-pace-of-ai-development
 publisher: Anthropic Institute

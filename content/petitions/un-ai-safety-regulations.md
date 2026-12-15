@@ -1,6 +1,7 @@
 ---
 id: un-ai-safety-regulations
 kind: petition
+summary: Calls for a UN treaty requiring registration, audits and human and UN approval for AI updates.
 title: Petition the UN to Impose AI Safety Regulations
 published: true
 checked: '2026-12-11'

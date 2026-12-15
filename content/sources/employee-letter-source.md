@@ -3,6 +3,8 @@ id: employee-letter-source
 kind: source
 title: Dear OpenAI, Anthropic and Google Employees
 published: true
+topic: Human control and safety
+source_type: Advocacy
 checked: '2026-12-09'
 url: https://www.youtube.com/watch?v=NzBelP6Srgo
 publisher: AI In Context · Aric Floyd

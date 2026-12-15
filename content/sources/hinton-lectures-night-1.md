@@ -3,6 +3,8 @@ id: hinton-lectures-night-1
 kind: source
 title: 'Night 1 video, from 14:26'
 published: true
+topic: Hinton Lectures
+source_type: Lecture recording
 checked: '2026-12-10'
 url: https://www.youtube.com/watch?v=-Ef0ocEoBCs&t=14m26s
 publisher: The Hinton Lectures

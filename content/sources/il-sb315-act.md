@@ -3,6 +3,8 @@ id: il-sb315-act
 kind: source
 title: Illinois Public Act 104-0538
 published: true
+topic: State and EU policy
+source_type: Statute
 checked: '2026-12-10'
 url: https://www.ilga.gov/documents/legislation/PublicActs/104/104-0538.htm
 publisher: Illinois General Assembly

@@ -3,6 +3,8 @@ id: metr-hf-investigation
 kind: source
 title: METR’s independent review of the OpenAI / Hugging Face incident
 published: true
+topic: Hugging Face incident
+source_type: Independent review
 checked: '2026-12-10'
 url: https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/
 publisher: METR

@@ -1,6 +1,7 @@
 ---
 id: ai-serves-the-good
 kind: petition
+summary: Asks for humane AI training, oversight of moral decisions and voluntary industry guidelines. It does not seek an RSI ban.
 title: Build a World Where AI Serves the Good
 published: true
 checked: '2026-12-11'

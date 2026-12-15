@@ -3,6 +3,7 @@ id: openai-organization
 kind: statement
 title: A conditional position on fully autonomous RSI
 published: true
+topic: Recursive self-improvement
 checked: '2026-12-09'
 speaker: OpenAI
 organization: OpenAI

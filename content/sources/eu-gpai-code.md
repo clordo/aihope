@@ -3,6 +3,8 @@ id: eu-gpai-code
 kind: source
 title: The General-Purpose AI Code of Practice
 published: true
+topic: State and EU policy
+source_type: Code of practice
 checked: '2026-12-10'
 url: https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai
 publisher: European Commission

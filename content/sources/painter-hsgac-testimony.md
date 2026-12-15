@@ -3,6 +3,8 @@ id: painter-hsgac-testimony
 kind: source
 title: Testimony of Chris Painter (METR), Rogue AI hearing
 published: true
+topic: AI development and forecasts
+source_type: Testimony
 checked: '2026-12-11'
 url: https://www.hsgac.senate.gov/subcommittees/dmdcc/hearings/rogue-ai-securing-the-homeland-against-ai-agent-attacks/chris-painter-testimony/
 publisher: U.S. Senate Homeland Security and Governmental Affairs Committee

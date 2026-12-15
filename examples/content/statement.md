@@ -1,6 +1,7 @@
 ---
 id: example-statement
 kind: statement
+topic: Human control
 title: Keeping people in control of the future
 published: false
 checked: '2026-12-09'

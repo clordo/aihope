@@ -3,6 +3,8 @@ id: tor-video-source
 kind: source
 title: 'Threat of Superintelligent AI and the Future of Human Civilization | Lex Fridman Podcast #506'
 published: true
+topic: AI development and forecasts
+source_type: Interview
 checked: '2026-12-10'
 url: https://www.youtube.com/watch?v=69lmLakvDdE
 publisher: Lex Fridman

@@ -3,6 +3,8 @@ id: change-ai-serves-the-good
 kind: source
 title: Build a World Where AI Serves the Good
 published: true
+topic: Campaigns and events
+source_type: Advocacy
 checked: '2026-12-11'
 url: https://www.change.org/p/build-a-world-where-ai-serves-the-good
 publisher: Change.org

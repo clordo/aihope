@@ -179,6 +179,8 @@ pub fn validate(records: &BTreeMap<String, Record>, root: &Path) -> Result<()> {
             validate_url(&record.file, required(record, "url")?)?;
             required(record, "publisher")?;
             required(record, "date_note")?;
+            required(record, "topic")?;
+            required(record, "source_type")?;
         } else if ["claim", "statement", "event", "petition", "video"].contains(&kind)
             && strings(record, "sources")?.is_empty()
         {
@@ -200,11 +202,14 @@ pub fn validate(records: &BTreeMap<String, Record>, root: &Path) -> Result<()> {
                 }
             }
         }
-        for key in ["video", "claim"] {
-            if let Some(id) = record.data[key].as_str()
-                && !records
-                    .get(id)
-                    .is_some_and(|r| published(r) && r.data["kind"] == key)
+        for (key, target) in [("video", "video"), ("claim", "claim"), ("update", "page")] {
+            if record.data.get(key).is_none() {
+                continue;
+            }
+            let id = required(record, key)?;
+            if !records
+                .get(id)
+                .is_some_and(|r| published(r) && r.data["kind"] == target)
             {
                 return Err(error(
                     &record.file,
@@ -213,7 +218,7 @@ pub fn validate(records: &BTreeMap<String, Record>, root: &Path) -> Result<()> {
             }
         }
         if kind == "statement" {
-            for key in ["speaker", "organization", "source_date", "excerpt"] {
+            for key in ["speaker", "organization", "source_date", "excerpt", "topic"] {
                 required(record, key)?;
             }
         }
@@ -282,6 +287,11 @@ pub fn validate(records: &BTreeMap<String, Record>, root: &Path) -> Result<()> {
                 required(record, key)?;
             }
             validate_url(&record.file, required(record, "url")?)?;
+            if let Some(value) = record.data.get("historical")
+                && !value.is_boolean()
+            {
+                return Err(error(&record.file, "set historical: true or false"));
+            }
         }
         if kind == "poster" {
             for key in ["initials", "alt", "rights", "caption"] {
@@ -371,6 +381,57 @@ fn escape(text: &str) -> String {
         .replace('\'', "&apos;")
 }
 
+// RFC 5545 uses CRLF and folds long lines at 75 octets, between UTF-8 characters.
+fn calendar(event: &Value) -> String {
+    let text = |key: &str| {
+        event[key]
+            .as_str()
+            .unwrap()
+            .replace('\\', "\\\\")
+            .replace(',', "\\,")
+            .replace(';', "\\;")
+            .replace("\r\n", "\n")
+            .replace(['\r', '\n'], "\\n")
+    };
+    let utc = |key: &str| {
+        DateTime::parse_from_rfc3339(event[key].as_str().unwrap())
+            .unwrap()
+            .to_utc()
+            .format("%Y%m%dT%H%M%SZ")
+            .to_string()
+    };
+    let url = event["url"].as_str().unwrap();
+    let mut result = String::new();
+    for line in [
+        "BEGIN:VCALENDAR".to_owned(),
+        "VERSION:2.0".to_owned(),
+        "PRODID:-//aihope.fyi//Events//EN".to_owned(),
+        "BEGIN:VEVENT".to_owned(),
+        format!("UID:{}@aihope.fyi", text("id")),
+        format!("DTSTAMP:{}T000000Z", text("checked").replace('-', "")),
+        format!("DTSTART:{}", utc("start")),
+        format!("DTEND:{}", utc("end")),
+        format!("SUMMARY:{}", text("title")),
+        format!("LOCATION:{}", text("location")),
+        format!("DESCRIPTION:{}\\n{}", text("organizer"), text("url")),
+        format!("URL:{url}"),
+        "END:VEVENT".to_owned(),
+        "END:VCALENDAR".to_owned(),
+    ] {
+        let mut width = 0;
+        for ch in line.chars() {
+            if width + ch.len_utf8() > 75 {
+                result.push_str("\r\n ");
+                width = 1;
+            }
+            width += ch.len_utf8();
+            result.push(ch);
+        }
+        result.push_str("\r\n");
+    }
+    result
+}
+
 fn check_links(file: &str, text: &str, routes: &BTreeSet<String>, root: &Path) -> Result<()> {
     for attribute in ["href=\"", "src=\""] {
         for part in text.split(attribute).skip(1) {
@@ -430,6 +491,11 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
     let original = records.clone();
     for record in records.values_mut().filter(|r| published(r)) {
         record.html = render_markdown(record, &original)?;
+        if record.data["kind"] != "settings" {
+            let reviewed =
+                NaiveDate::parse_from_str(required(record, "checked")?, "%Y-%m-%d").unwrap();
+            record.data["review_date"] = json!(reviewed.format("%b %-d, %Y").to_string());
+        }
         let source_ids = record.data["sources"]
             .as_array()
             .cloned()
@@ -452,19 +518,30 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
             let start =
                 DateTime::parse_from_rfc3339(record.data["start"].as_str().unwrap()).unwrap();
             let end = DateTime::parse_from_rfc3339(record.data["end"].as_str().unwrap()).unwrap();
-            record.data["archived"] = json!(end.date_naive() < today);
+            record.data["archived"] = json!(end.to_utc().date_naive() < today);
+            record.data["minutes"] = json!((end - start).num_minutes());
+            record.data["calendar"] =
+                if record.data["status"] == "scheduled" && record.data["archived"] == false {
+                    json!(format!("/events/{}.ics", required(record, "id")?))
+                } else {
+                    Value::Null
+                };
             let zone: chrono_tz::Tz = record.data["timezone"].as_str().unwrap().parse().unwrap();
-            record.data["time_display"] = json!(format!(
-                "{}–{} New York / {}–{} {}",
-                start
-                    .with_timezone(&chrono_tz::America::New_York)
-                    .format("%b %-d, %Y · %-I:%M %P"),
-                end.with_timezone(&chrono_tz::America::New_York)
-                    .format("%-I:%M %P"),
-                start.with_timezone(&zone).format("%b %-d · %H:%M"),
-                end.with_timezone(&zone).format("%H:%M"),
-                record.data["timezone"].as_str().unwrap()
-            ));
+            let new_york = start.with_timezone(&chrono_tz::America::New_York);
+            let local = start.with_timezone(&zone);
+            let mut display = new_york
+                .format("%b %-d, %Y · %-I:%M %P New York")
+                .to_string();
+            if zone != chrono_tz::America::New_York {
+                let format = if new_york.date_naive() == local.date_naive() {
+                    "%H:%M"
+                } else {
+                    "%b %-d, %Y · %H:%M"
+                };
+                let city = zone.name().rsplit('/').next().unwrap().replace('_', " ");
+                display.push_str(&format!(" / {} {city}", local.format(format)));
+            }
+            record.data["time_display"] = json!(display);
         }
         let site = &original.get("settings").ok_or("add settings record")?.data;
         record.data["edit_url"] = json!(format!(
@@ -530,6 +607,12 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
         .iter()
         .filter(|event| event.data["archived"] == true)
         .collect();
+    for event in &events {
+        if let Some(path) = event.data["calendar"].as_str() {
+            manifest.push(json!({"path":path, "body":calendar(&event.data),
+                "content_type":"text/calendar; charset=utf-8"}));
+        }
+    }
     let mut routes = BTreeSet::from([
         "/sitemap.xml".to_owned(),
         "/feed.xml".to_owned(),

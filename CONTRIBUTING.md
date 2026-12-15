@@ -25,13 +25,22 @@ exists. Otherwise add a source record first. Connect records with stable IDs.
 - All records: unique lowercase `id`, `kind`, `title`, `published` boolean.
 - Published records: `checked` in YYYY-MM-DD format.
 - Pages: unique `path` beginning and ending with `/`, plus `description`.
-- Sources: HTTPS `url`, `publisher`, `date_note`.
+  Optional `video`, `claim` and `update` fields reference a published video,
+  claim body or related page by ID. Keep the review date on an update page
+  in sync with the claim it displays.
+- Sources: HTTPS `url`, `publisher`, `date_note`, `topic` and `source_type`.
+  Use an existing topic when it fits. Identify the kind of evidence, such
+  as research, reporting, a forecast scenario or a company statement.
 - Claims/statements/events/petitions/videos: a nonempty `sources` list of source IDs.
-- Statements: `speaker`, `organization`, `source_date`, `excerpt`.
+- Statements: `speaker`, `organization`, `source_date`, `excerpt`, `topic`.
+  Matching topic and speaker names are grouped automatically.
 - Events: ISO `start` and `end` with offsets, IANA `timezone`, `organizer`,
   `location`, HTTPS `url`, `status: scheduled` or `cancelled`. Offsets must match
-  the named zone. Keep cancelled listings with a label.
+  the named zone. The build calculates display times, duration and calendar
+  files from these dates. Keep cancelled listings with a label.
 - Petitions: actual `ask`, `organizer`, `eligibility`, `status`, HTTPS `url`.
+  Add a concise `summary` for a long ask. Use `historical: true` to move an
+  old letter out of the campaign list.
 - Videos: 11-character `youtube_id`, matching watch `url`, `publisher`.
 - Posters: `initials`, `alt`, `rights`, local `preview`, and a `downloads` list
   containing each file’s `url`, `label`, and `dimensions`.

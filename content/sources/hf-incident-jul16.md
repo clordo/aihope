@@ -3,6 +3,8 @@ id: hf-incident-jul16
 kind: source
 title: Hugging Face security incident disclosure, July 2026
 published: true
+topic: Hugging Face incident
+source_type: Company statement
 checked: '2026-12-10'
 url: https://huggingface.co/blog/security-incident-july-2026
 publisher: Hugging Face

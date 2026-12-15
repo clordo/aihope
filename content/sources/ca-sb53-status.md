@@ -3,6 +3,8 @@ id: ca-sb53-status
 kind: source
 title: California SB 53 bill status
 published: true
+topic: State and EU policy
+source_type: Legislative record
 checked: '2026-12-10'
 url: https://leginfo.legislature.ca.gov/faces/billStatusClient.xhtml?bill_id=202520260SB53
 publisher: California Legislative Information

@@ -3,6 +3,8 @@ id: humans-in-control-campaign
 kind: source
 title: Don’t let AI build smarter AI on its own
 published: true
+topic: Campaigns and events
+source_type: Advocacy
 checked: '2026-12-11'
 url: https://humansincontrol.org/campaigns/stop-rsi/
 publisher: Humans in Control Incorporated

@@ -3,6 +3,8 @@ id: ca-mcnerney-sb11-sb13
 kind: source
 title: McNerney announces SB 11 and SB 13
 published: true
+topic: State and EU policy
+source_type: Official announcement
 checked: '2026-12-15'
 url: https://sd05.senate.ca.gov/news/mcnerney-introduce-bills-pause-self-improving-ai-strengthen-human-oversight-ai-development
 publisher: Office of Sen. Jerry McNerney

@@ -3,6 +3,7 @@ id: altman-brockman
 kind: statement
 title: Keeping people in control of the future
 published: true
+topic: Human control
 checked: '2026-12-09'
 speaker: Sam Altman and Greg Brockman
 organization: OpenAI

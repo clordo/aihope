@@ -3,6 +3,7 @@ id: christiano-oversight
 kind: statement
 title: Oversight thins as AI research is automated
 published: true
+topic: Human control
 checked: '2026-12-10'
 speaker: Paul Christiano
 organization: Alignment Research Center

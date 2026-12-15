@@ -1,0 +1,31 @@
+{% set groups = statements|groupby("data.topic") %}
+{{ topic_index(groups) }}
+<details class="speaker-index">
+    <summary>{{ site.labels.speakers }}</summary>
+    <dl>
+        {% for speaker, quotes in statements|groupby("data.speaker") %}
+        <div>
+            <dt>{{ speaker }}</dt>
+            {% for quote in quotes %}<dd><a href="#{{ quote.data.id }}">{{ quote.data.title }}</a></dd>{% endfor %}
+        </div>
+        {% endfor %}
+    </dl>
+</details>
+<div class="quote-list">
+    {% for topic, quotes in groups %}
+    <section class="topic-group" id="topic-{{ topic|lower|replace(' ', '-') }}">
+        <h2>{{ topic }}</h2>
+        {% for statement in quotes %}
+        <figure class="quote" id="{{ statement.data.id }}">
+            <blockquote><p>{{ statement.data.excerpt }}</p></blockquote>
+            <figcaption>
+                <strong>{{ statement.data.speaker }}</strong>{% if statement.data.organization != statement.data.speaker %} · {{ statement.data.organization }}{% endif %}
+                <span class="small">{{ statement.data.source_date }} · <a href="{{ statement.data.source_records[0].url }}">{{ site.labels.source }}</a> · {{ reviewed(statement) }}</span>
+            </figcaption>
+            {% if statement.html %}<div class="quote-note prose">{{ statement.html|safe }}</div>{% endif %}
+        </figure>
+        {% endfor %}
+        <a class="back-link" href="#topics">{{ site.labels.back_to_topics }} ↑</a>
+    </section>
+    {% endfor %}
+</div>

@@ -3,11 +3,9 @@ id: sources
 kind: page
 title: Sources
 published: true
-checked: '2026-12-10'
+checked: '2026-12-15'
 path: /sources/
-description: The original essays, reports, statements and recordings.
+description: Browse original documents, research and commentary by topic. Each link opens the source in context.
 layout: article
 collection: sources
 ---
-
-Follow a link to read or watch the original in context.

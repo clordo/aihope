@@ -3,6 +3,8 @@ id: ca-newsom-eo-n-16-26-release
 kind: source
 title: Governor Newsom’s announcement of Executive Order N-16-26
 published: true
+topic: State and EU policy
+source_type: Official announcement
 checked: '2026-12-15'
 url: https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/
 publisher: Office of the Governor of California

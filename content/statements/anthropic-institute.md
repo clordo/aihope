@@ -3,6 +3,7 @@ id: anthropic-institute
 kind: statement
 title: When AI builds itself
 published: true
+topic: Slowing down
 checked: '2026-12-09'
 speaker: Anthropic Institute
 organization: Anthropic

@@ -1,6 +1,7 @@
 ---
 id: humans-in-control-stop-rsi
 kind: petition
+summary: Helps U.S. residents write to Congress for a law stopping AI companies from letting AI build its own successor autonomously.
 title: Don’t let AI build smarter AI on its own (Humans in Control)
 published: true
 checked: '2026-12-11'

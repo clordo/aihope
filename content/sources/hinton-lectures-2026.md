@@ -3,6 +3,8 @@ id: hinton-lectures-2026
 kind: source
 title: The Hinton Lectures 2026
 published: true
+topic: Hinton Lectures
+source_type: Lecture series
 checked: '2026-12-10'
 url: https://aisfoundation.ai/hinton-lectures-2026
 publisher: The AI Safety Foundation

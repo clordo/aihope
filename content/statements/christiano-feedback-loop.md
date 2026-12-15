@@ -3,6 +3,7 @@ id: christiano-feedback-loop
 kind: statement
 title: A simplified picture of progress feeding on itself
 published: true
+topic: Recursive self-improvement
 checked: '2026-12-10'
 speaker: Paul Christiano
 organization: Alignment Research Center

@@ -3,6 +3,8 @@ id: kron4-hunger-strike
 kind: source
 title: Teen hits almost 20 days without food amid protest against SF-based AI giant
 published: true
+topic: Protest outside Anthropic
+source_type: Reporting
 checked: '2026-12-13'
 url: https://www.kron4.com/news/technology-ai/teen-hits-almost-20-days-without-food-amid-protest-against-sf-based-ai-giant/
 publisher: KRON4 · Anne Armstrong
