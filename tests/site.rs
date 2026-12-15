@@ -355,6 +355,49 @@ async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
         .assert_dont_see("Frontier Model Visibility");
 }
 
+#[test]
+fn the_social_card_png_is_a_landscape_1200_by_630() {
+    let bytes = include_bytes!("../public/media/social-card-1200x630.png");
+    assert!(bytes.starts_with(b"\x89PNG\r\n\x1a\n"));
+    assert_eq!(&bytes[12..16], b"IHDR");
+    let width = u32::from_be_bytes([bytes[16], bytes[17], bytes[18], bytes[19]]);
+    let height = u32::from_be_bytes([bytes[20], bytes[21], bytes[22], bytes[23]]);
+    assert_eq!((width, height), (1200, 630));
+}
+
+#[laravel::test]
+async fn the_social_card_is_an_inline_png_on_every_page(app: Application) {
+    app.get("/media/social-card-1200x630.png")
+        .await
+        .assert_ok()
+        .assert_header("content-type", "image/png")
+        .assert_header(
+            "content-disposition",
+            "inline; filename=\"social-card-1200x630.png\"",
+        );
+    for path in ["/", "/what-is-rsi/", "/posters/", "/about/"] {
+        app.get(path)
+            .await
+            .assert_ok()
+            .assert_see_html(
+                "https:&#x2f;&#x2f;aihope.fyi/media/social-card-1200x630.png",
+            )
+            .assert_see_html("property=\"og:image:width\" content=\"1200\"")
+            .assert_see_html("property=\"og:image:height\" content=\"630\"")
+            .assert_see_html(
+                "property=\"og:image:alt\" content=\"Warm paper card with the cobalt fan emblem and the line Keep humans in control of AI.\"",
+            )
+            .assert_see_html(
+                "name=\"twitter:image\" content=\"https:&#x2f;&#x2f;aihope.fyi/media/social-card-1200x630.png\"",
+            )
+            .assert_see_html("name=\"twitter:card\" content=\"summary_large_image\"");
+    }
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_dont_see("prevent-extinction-1080x1350.png");
+}
+
 #[laravel::test]
 async fn the_feed_and_poster_downloads_have_the_right_response_types(app: Application) {
     app.get("/sitemap.xml")

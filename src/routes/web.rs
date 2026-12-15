@@ -34,6 +34,18 @@ pub fn routes(route: &mut Router) {
             include_bytes!("../../public/media/prevent-extinction-1080x1350.png").as_slice(),
         )
     });
+    route.get("/media/social-card-1200x630.png", async || {
+        (
+            [
+                ("content-type", "image/png"),
+                (
+                    "content-disposition",
+                    "inline; filename=\"social-card-1200x630.png\"",
+                ),
+            ],
+            include_bytes!("../../public/media/social-card-1200x630.png").as_slice(),
+        )
+    });
     route.get("/media/prevent-extinction-a4.pdf", async || {
         (
             [
