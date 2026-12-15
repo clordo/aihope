@@ -3,7 +3,7 @@ id: human-oversight
 kind: page
 title: What does human oversight mean?
 published: true
-checked: '2026-12-10'
+checked: '2026-12-15'
 path: /human-oversight/
 description: People need the information, time and authority to stop an AI system.
 layout: article
@@ -18,6 +18,16 @@ sources:
 - ny-raise-governor
 - eu-gpai-code
 - eu-gpai-enforcement
+- ca-eo-n-16-26
+- ca-newsom-eo-n-16-26-release
+- senate-actions
+- house-record
+- ca-sb11-2027-status
+- ca-sb11-2027-text
+- ca-sb13-2027-status
+- ca-sb13-2027-text
+- ca-mcnerney-sb11-sb13
+- frontier-model-visibility-act
 ---
 
 Having a person somewhere in the process is not enough. Meaningful oversight means people can understand what is proposed, question the evidence, and stop the next step.
@@ -41,5 +51,17 @@ As checked on December 10, 2026, several frontier-AI laws require disclosure, in
 [New York’s RAISE Act](source:ny-raise-statute) shows an effective date of January 1, 2027. The [Governor’s December 19, 2025 announcement](source:ny-raise-governor) says she signed it, describes agreed-upon chapter amendments, and says large developers must publish safety protocols and report incidents within 72 hours. This page does not state a later date for a chapter-amendment signature, because that date was not confirmed on an official page.
 
 The European Commission’s [General-Purpose AI Code of Practice](source:eu-gpai-code) is a voluntary tool, published July 10, 2025. Signing it is not, by itself, proof of compliance. [Commission enforcement powers](source:eu-gpai-enforcement) for providers of the most advanced models entered application on August 2, 2026. The code does not require a pause.
+
+## An order to prepare, not a cap
+
+On December 11, 2026, Governor Newsom signed [Executive Order N-16-26](source:ca-eo-n-16-26). The order says the state shall “undertake immediate preparations to implement recently proposed legislation promptly upon enactment,” and that this preparatory work includes “the capacity to enforce a cap on the development and use of RSI.” It directs the Government Operations Agency to draft metrics “that it could implement quickly with authorizing legislation requiring disclosure of such metrics by developers.” The order then says “These metrics shall be selected to inform deliberations to cap the development and use of RSI.” The order “does not create any rights or benefits, substantive or procedural, enforceable at law or in equity.” It directs agencies to prepare. It is not a cap in force. The [Governor’s announcement](source:ca-newsom-eo-n-16-26-release) describes that preparatory step as “the ability to enforce a cap on the development and use of RSI.” That sentence is the announcement’s wording. The order’s wording is “capacity,” and the order still requires authorizing legislation before a cap.
+
+## Introduced bills are not law
+
+As checked on December 9, 2026, the latest Senate action on [S. 5493](source:senate-actions) is September 23: it was read twice and referred to Commerce, Science, and Transportation. The House companion is [H.R. 10538](source:house-record), introduced September 24. Neither introduction establishes enactment.
+
+On December 7, 2026, Sen. Jerry McNerney introduced [SB 11](source:ca-sb11-2027-status) and [SB 13](source:ca-sb13-2027-status) in the 2027–2028 session. The status page for each lists the December 7 action “Introduced. Read first time. To Com. on RLS. for assignment. To print.” and the December 8 action “From printer. May be acted upon on or after January 7.” Each page lists “31st Day in Print: 01/07/27” and “Active Bill - Pending Referral.” Neither is enacted. These are the 2027–2028 bills. [Sen. McNerney’s announcement](source:ca-mcnerney-sb11-sb13) says SB 11 “would temporarily halt self-improving AI” and that SB 13 would “require developers to create emergency shutdown protocols for RSI.” The [introduced text of SB 11](source:ca-sb11-2027-text) is narrower than that sentence: a California-domiciled frontier developer would have to “immediately pause and refrain from” specified training, fine-tuning, or commercial deployment that uses an automated process by which a frontier model “iteratively modifies its own source code, model weights, or architecture, or trains a successor frontier model, without documented human evaluation and explicit authorization prior to executing each subsequent training iteration.” That moratorium would last until the Government Operations Agency certifies that the developer can monitor and control those systems. The text states exceptions for contained safety research and for specified federal defense and intelligence contracts. The bill says it is to take effect immediately as an urgency statute. It has not been enacted, so it is not in effect. The [introduced text of SB 13](source:ca-sb13-2027-text), the AI Safety Act, says a frontier developer “shall create and maintain a risk containment protocol that enables it to shut down and contain its frontier models in an emergency, including any frontier model or other artificial intelligence system involved in recursive self-improvement.” Introduction is not enactment.
+
+On December 14, 2026, Sen. Andy Kim’s office said he and Sen. Jim Banks introduced the Frontier Model Visibility Act. [The announcement](source:frontier-model-visibility-act) says the bill “gives the Department of Commerce a narrowly tailored authority to temporarily halt actions that pose an imminent or substantial threat to U.S. national security.” It describes a temporary cease-and-desist order “when a specific action creates an imminent or substantial national security risk,” subject to judicial review, with written findings, “narrowly tailored,” and lasting “no more than 30 days at a time.” It “applies only to frontier model developers that meet specified thresholds, such as at least $500 million in annual revenue or $1 billion in annual expenditures on frontier model development.” This is a federal oversight and visibility bill. It is not an RSI ban. No bill number was confirmed on Congress.gov on December 15, 2026, so none is stated here. A press release is not enactment.
 
 [What is RSI?](/what-is-rsi/) · [Read the independent safety assessment](source:international-report)

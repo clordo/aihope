@@ -3,7 +3,7 @@ id: on-the-record
 kind: page
 title: On the record
 published: true
-checked: '2026-12-13'
+checked: '2026-12-15'
 path: /on-the-record/
 description: What people building AI have said about oversight, control and slowing down, and a dated note on one protest outside Anthropic.
 layout: article
@@ -18,4 +18,4 @@ The stated demand has shifted in emphasis over time. On [December 12](source:cal
 
 [Gizmodo reported on November 27](source:gizmodo-hunger-strike) that Anthropic did not immediately respond to a request for comment. [KRON4 reported on December 11–12](source:kron4-hunger-strike) that it had not received a response either. [Mission Local reported](source:mission-local-hunger-strike) that Callender said Anthropic’s announced 14-day waiting period before using a new advanced model to improve future ones fell well short of the stop conditions.
 
-As of December 13, 2026, Callender’s [day 21 update](source:callender-day-21-post) reported that the strike was continuing. This is one person’s protest. It is not a petition, an event listing, or a statement by Anthropic, and a link is not an endorsement of the protest or its methods.
+As of December 14, 2026, Callender’s [day 22 update](source:callender-day-22-post) reported that the strike was continuing. This is one person’s protest. It is not a petition, an event listing, or a statement by Anthropic, and a link is not an endorsement of the protest or its methods.

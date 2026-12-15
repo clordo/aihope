@@ -213,7 +213,16 @@ async fn new_sourced_material_stays_attributed_and_limited(app: Application) {
         .assert_ok()
         .assert_see("January 1, 2027")
         .assert_see("not confirmed on an official page")
-        .assert_see("does not require a pause");
+        .assert_see("does not require a pause")
+        .assert_see("It is not a cap in force")
+        .assert_see("the capacity to enforce a cap on the development and use of RSI")
+        .assert_see("the ability to enforce a cap on the development and use of RSI")
+        .assert_see("would temporarily halt self-improving AI")
+        .assert_see("require developers to create emergency shutdown protocols for RSI")
+        .assert_see("It is not an RSI ban")
+        .assert_see("Neither is enacted")
+        .assert_see("Introduced bills are not law")
+        .assert_dont_see("SB 27");
     app.get("/prevent-extinction/")
         .await
         .assert_ok()
@@ -278,8 +287,9 @@ async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
         .assert_ok()
         .assert_see("A hunger strike outside Anthropic")
         .assert_see("On November 23, 2026, Elliot Callender began a hunger strike")
-        .assert_see("As of December 13, 2026")
+        .assert_see("As of December 14, 2026")
         .assert_see("the strike was continuing")
+        .assert_dont_see("As of December 13, 2026")
         .assert_see("This is one person’s protest")
         .assert_see("not a petition, an event listing, or a statement by Anthropic")
         .assert_see("a link is not an endorsement of the protest or its methods")
@@ -292,7 +302,8 @@ async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
         .assert_see_html("id=\"jacob-coxon\"")
         .assert_see_html("https://x.com/ElliotC1/status/2124974551838974403")
         .assert_see_html("https://x.com/ElliotC1/status/2131845509770006824")
-        .assert_see_html("https://x.com/ElliotC1/status/2132268406888153315")
+        .assert_see_html("https://x.com/ElliotC1/status/2132577032668401793")
+        .assert_dont_see_html("https://x.com/ElliotC1/status/2132268406888153315")
         .assert_see_html("https://gizmodo.com/a-hunger-strike-against-self-improving-ai-is-happening-outside-of-anthropics-san-francisco-headquarters-2000846188")
         .assert_see_html("https://www.kron4.com/news/technology-ai/teen-hits-almost-20-days-without-food-amid-protest-against-sf-based-ai-giant/")
         .assert_see_html(
@@ -301,10 +312,22 @@ async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
         .assert_see_html(
             "https:&#x2f;&#x2f;x.com&#x2f;hilbertspaess&#x2f;status&#x2f;2097476196791709843",
         )
+        .assert_see("snowball effect")
+        .assert_see("ten generations of things you don&#x27;t understand")
+        .assert_see("ennobles and uplifts humanity")
+        .assert_see("taking away our free will")
+        .assert_see_html(
+            "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+        )
+        .assert_dont_see("If you were to ban RSI")
         .assert_dont_see("iampod")
         .assert_dont_see("22-year-old")
         .assert_dont_see("Teen hits")
         .assert_dont_see("wheelchair")
+        .assert_dont_see("mental stamina")
+        .assert_dont_see("26lbs")
+        .assert_dont_see("pass out")
+        .assert_dont_see("Surgeon General")
         .assert_dont_see("response to the strike");
     app.get("/sources/")
         .await
@@ -312,6 +335,9 @@ async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
         .assert_see("Day 1 of my hunger strike outside of Anthropic (X post)")
         .assert_see("Day 20 hunger strike update (X post)")
         .assert_see("Day 21 hunger strike update (X post)")
+        .assert_see("Day 22 hunger strike update (X post)")
+        .assert_see("Executive Order N-16-26")
+        .assert_see("60 Minutes transcript: Dario Amodei on the promises and perils of AI")
         .assert_see("Resignation from Anthropic (X post)")
         .assert_see("Elliot Callender (@ElliotC1) · X")
         .assert_see("Jacob Coxon (@hilbertspaess) · X")
@@ -324,7 +350,9 @@ async fn the_hunger_strike_note_and_coxon_resignation_render(app: Application) {
         .assert_ok()
         .assert_dont_see("hunger strike")
         .assert_dont_see("Jacob Coxon")
-        .assert_dont_see("Elliot Callender");
+        .assert_dont_see("Elliot Callender")
+        .assert_dont_see("60 Minutes")
+        .assert_dont_see("Frontier Model Visibility");
 }
 
 #[laravel::test]
