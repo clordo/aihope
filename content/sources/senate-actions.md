@@ -3,6 +3,8 @@ id: senate-actions
 kind: source
 title: S. 5493 — official actions
 published: true
+topic: US federal policy
+source_type: Legislative record
 checked: '2026-12-09'
 url: https://www.congress.gov/bill/119th-congress/senate-bill/5493/all-actions
 publisher: Congress.gov

@@ -3,6 +3,8 @@ id: cnd-symbol
 kind: source
 title: History of the Symbol
 published: true
+topic: Campaigns and events
+source_type: Background
 checked: '2026-12-09'
 url: https://cnduk.org/the-symbol/
 publisher: Campaign for Nuclear Disarmament

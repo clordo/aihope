@@ -3,6 +3,8 @@ id: cbs-60-minutes-amodei
 kind: source
 title: "60 Minutes transcript: Dario Amodei on the promises and perils of AI"
 published: true
+topic: AI development and forecasts
+source_type: Interview
 checked: '2026-12-15'
 url: https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/
 publisher: CBS News

@@ -3,6 +3,8 @@ id: 80000-careers
 kind: source
 title: How to use your career to reduce AI risk
 published: true
+topic: Human control and safety
+source_type: Career guidance
 checked: '2026-12-09'
 url: https://80000hours.org/ai/
 publisher: 80,000 Hours

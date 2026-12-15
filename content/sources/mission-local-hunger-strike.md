@@ -3,6 +3,8 @@ id: mission-local-hunger-strike
 kind: source
 title: 'From hunger strikes to human barricades: Is the AI-safety movement ready for drastic measures?'
 published: true
+topic: Protest outside Anthropic
+source_type: Reporting
 checked: '2026-12-13'
 url: https://missionlocal.org/2026/12/ai-safety-civil-disobedience-anthropic-effective-altruism/
 publisher: Mission Local · Brandon Pho

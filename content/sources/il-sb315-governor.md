@@ -3,6 +3,8 @@ id: il-sb315-governor
 kind: source
 title: Governor Pritzker signs the AI Safety Measures Act
 published: true
+topic: State and EU policy
+source_type: Official announcement
 checked: '2026-12-10'
 url: https://gov-pritzker-newsroom.prezly.com/gov-pritzker-signs-nation-leading-artificial-intelligence-safety-law
 publisher: Office of the Governor of Illinois

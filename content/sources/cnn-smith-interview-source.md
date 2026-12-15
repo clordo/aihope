@@ -3,6 +3,8 @@ id: cnn-smith-interview-source
 kind: source
 title: 'Water, food, or electrical cyber disruption possible in next 60 days: Microsoft'
 published: true
+topic: Human control and safety
+source_type: Interview
 checked: '2026-12-12'
 url: https://www.youtube.com/watch?v=SX5bS9kyXn0
 publisher: CNN

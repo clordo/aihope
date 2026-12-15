@@ -3,6 +3,7 @@ id: christiano-board-statement
 kind: statement
 title: A written view of an intelligence explosion
 published: true
+topic: Risk and uncertainty
 checked: '2026-12-10'
 speaker: Paul Christiano
 organization: Alignment Research Center

@@ -3,6 +3,8 @@ id: change-un-ai-safety-regulations
 kind: source
 title: Petition the UN to Impose AI Safety Regulations
 published: true
+topic: Campaigns and events
+source_type: Advocacy
 checked: '2026-12-11'
 url: https://www.change.org/p/petition-the-un-to-impose-ai-safety-regulations
 publisher: Change.org

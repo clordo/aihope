@@ -3,6 +3,7 @@ id: dario-amodei
 kind: statement
 title: International pacing and its obstacles
 published: true
+topic: Slowing down
 checked: '2026-12-09'
 speaker: Dario Amodei
 organization: Anthropic

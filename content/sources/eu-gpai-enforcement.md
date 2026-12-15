@@ -3,6 +3,8 @@ id: eu-gpai-enforcement
 kind: source
 title: Commission enforcement powers for the most advanced models
 published: true
+topic: State and EU policy
+source_type: Official announcement
 checked: '2026-12-10'
 url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/commissions-enforcement-powers-related-ai-act-obligations-providers-most-advanced-models
 publisher: European Commission

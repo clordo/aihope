@@ -1,6 +1,8 @@
 ---
 id: example-source
 kind: source
+topic: Human control and safety
+source_type: Career guidance
 title: How to use your career to reduce AI risk
 published: false
 checked: '2026-12-09'

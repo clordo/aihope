@@ -3,6 +3,8 @@ id: rsi-introduction-source
 kind: source
 title: We’re Not Ready for Superintelligence
 published: true
+topic: AI development and forecasts
+source_type: Video explainer
 checked: '2026-12-09'
 url: https://www.youtube.com/watch?v=5KVDDfAkRgc
 publisher: AI In Context · Aric Floyd

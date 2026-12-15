@@ -3,6 +3,8 @@ id: openai-hf-jul21
 kind: source
 title: OpenAI and Hugging Face partner to address the security incident
 published: true
+topic: Hugging Face incident
+source_type: Company statement
 checked: '2026-12-10'
 url: https://openai.com/index/hugging-face-model-evaluation-security-incident/
 publisher: OpenAI

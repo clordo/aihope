@@ -3,6 +3,8 @@ id: ny-raise-governor
 kind: source
 title: Governor Hochul signs the RAISE Act
 published: true
+topic: State and EU policy
+source_type: Official announcement
 checked: '2026-12-10'
 url: https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models
 publisher: Office of the Governor of New York

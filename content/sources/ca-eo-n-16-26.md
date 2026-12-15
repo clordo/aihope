@@ -3,6 +3,8 @@ id: ca-eo-n-16-26
 kind: source
 title: Executive Order N-16-26
 published: true
+topic: State and EU policy
+source_type: Executive order
 checked: '2026-12-15'
 url: https://www.gov.ca.gov/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf
 publisher: Office of the Governor of California

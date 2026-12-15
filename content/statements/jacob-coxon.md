@@ -3,6 +3,7 @@ id: jacob-coxon
 kind: statement
 title: A resignation over self-improving superintelligence
 published: true
+topic: Risk and uncertainty
 checked: '2026-12-13'
 speaker: Jacob Coxon
 organization: Former pretraining researcher, OpenAI and Anthropic

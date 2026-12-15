@@ -3,6 +3,7 @@ id: christiano-takeover-risk
 kind: statement
 title: A high risk of AI takeover, as his own view
 published: true
+topic: Risk and uncertainty
 checked: '2026-12-10'
 speaker: Paul Christiano
 organization: Alignment Research Center

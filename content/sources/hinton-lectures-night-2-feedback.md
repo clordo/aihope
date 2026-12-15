@@ -3,6 +3,8 @@ id: hinton-lectures-night-2-feedback
 kind: source
 title: 'Night 2 video, from 23:49'
 published: true
+topic: Hinton Lectures
+source_type: Lecture recording
 checked: '2026-12-10'
 url: https://www.youtube.com/watch?v=QQUfMHx5Aug&t=23m49s
 publisher: The Hinton Lectures

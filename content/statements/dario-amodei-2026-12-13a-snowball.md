@@ -3,6 +3,7 @@ id: dario-amodei-2026-12-13a-snowball
 kind: statement
 title: A snowball effect in making the next model
 published: true
+topic: Recursive self-improvement
 checked: '2026-12-15'
 speaker: Dario Amodei
 organization: Anthropic

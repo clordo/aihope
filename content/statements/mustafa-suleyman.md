@@ -3,6 +3,7 @@ id: mustafa-suleyman
 kind: statement
 title: Humanist superintelligence
 published: true
+topic: Human control
 checked: '2026-12-09'
 speaker: Mustafa Suleyman
 organization: Microsoft AI

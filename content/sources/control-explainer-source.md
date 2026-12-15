@@ -3,6 +3,8 @@ id: control-explainer-source
 kind: source
 title: This might be the worst AI warning we get.
 published: true
+topic: Hugging Face incident
+source_type: Video explainer
 checked: '2026-12-10'
 url: https://www.youtube.com/watch?v=xFYUo0ZmK-A
 publisher: AI In Context · Aric Floyd

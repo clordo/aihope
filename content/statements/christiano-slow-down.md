@@ -3,6 +3,7 @@ id: christiano-slow-down
 kind: statement
 title: Slow down until slowing down is actually possible
 published: true
+topic: Slowing down
 checked: '2026-12-10'
 speaker: Paul Christiano
 organization: Alignment Research Center

@@ -3,6 +3,8 @@ id: anthropic-loop
 kind: source
 title: When AI builds itself
 published: true
+topic: AI development and forecasts
+source_type: Company statement
 checked: '2026-12-09'
 url: https://www.anthropic.com/institute/recursive-self-improvement
 publisher: Anthropic Institute

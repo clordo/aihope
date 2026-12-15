@@ -3,6 +3,8 @@ id: change-human-ai-constitution
 kind: source
 title: 'Humanity First: The Human–AI Constitution Proposal'
 published: true
+topic: Campaigns and events
+source_type: Advocacy
 checked: '2026-12-11'
 url: https://www.change.org/p/humanity-first-the-human-ai-constitution-proposal
 publisher: Change.org

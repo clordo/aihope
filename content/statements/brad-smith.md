@@ -3,6 +3,7 @@ id: brad-smith
 kind: statement
 title: Microsoft on autonomous frontier RSI
 published: true
+topic: Recursive self-improvement
 checked: '2026-12-09'
 speaker: Brad Smith
 organization: Microsoft

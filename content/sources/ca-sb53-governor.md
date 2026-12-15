@@ -3,6 +3,8 @@ id: ca-sb53-governor
 kind: source
 title: Governor Newsom signs SB 53
 published: true
+topic: State and EU policy
+source_type: Official announcement
 checked: '2026-12-10'
 url: https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/
 publisher: Office of the Governor of California

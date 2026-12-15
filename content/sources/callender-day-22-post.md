@@ -3,6 +3,8 @@ id: callender-day-22-post
 kind: source
 title: Day 22 hunger strike update (X post)
 published: true
+topic: Protest outside Anthropic
+source_type: Personal statement
 checked: '2026-12-15'
 url: https://x.com/ElliotC1/status/2132577032668401793
 publisher: Elliot Callender (@ElliotC1) · X

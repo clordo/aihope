@@ -3,6 +3,8 @@ id: microsoft-ai-safety-paper
 kind: source
 title: 'AI Safety Can’t Wait: A framework for bold action to protect the public'
 published: true
+topic: Human control and safety
+source_type: Company statement
 checked: '2026-12-12'
 url: https://aka.ms/AISafetyPolicyPaper
 publisher: Microsoft

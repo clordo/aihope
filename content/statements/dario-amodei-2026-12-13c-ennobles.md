@@ -3,6 +3,7 @@ id: dario-amodei-2026-12-13c-ennobles
 kind: statement
 title: If the next generation does not uplift humanity
 published: true
+topic: Human control
 checked: '2026-12-15'
 speaker: Dario Amodei
 organization: Anthropic
