@@ -80,6 +80,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/what-is-rsi/",
         "/videos/",
         "/updates/anthropic-hunger-strike/",
+        "/updates/four-states-ai-lawsuit/",
         "/human-oversight/",
         "/prevent-extinction/",
         "/on-the-record/",
@@ -420,6 +421,69 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_dont_see("Elliot Callender")
         .assert_dont_see("60 Minutes")
         .assert_dont_see("Frontier Model Visibility");
+}
+
+#[laravel::test]
+async fn the_four_states_lawsuit_update_is_a_request_and_is_in_the_feed(app: Application) {
+    app.get("/updates/four-states-ai-lawsuit/")
+        .await
+        .assert_ok()
+        .assert_see("Four states sue AI companies over high-risk models")
+        .assert_see("Case 1:26-cv-00944")
+        .assert_see("111 pages")
+        .assert_see("They are not findings, and no court has ruled")
+        .assert_see("A request is not an order")
+        .assert_see("a process by which existing AI models autonomously build the next generation of AI models")
+        .assert_see("dramatically multiplies the likelihood that humans will not be able to understand or control future AI systems")
+        .assert_see("These are the states’ allegations, not findings.")
+        .assert_see("no more than 10% of their computing power for research and development on capability advancement")
+        .assert_see("given the risks they create")
+        .assert_see("(i.e., RSI)")
+        .assert_see("That is the complaint’s account.")
+        .assert_see_html("href=\"/prevent-extinction/\"")
+        .assert_see("This is a lawsuit, not a law or a court order")
+        .assert_see("The filing does not establish that any defendant broke the law in this case.")
+        .assert_see("did not immediately respond to CNBC")
+        .assert_see("according to CNBC")
+        .assert_see_html("https://riag.ri.gov/media/9586/download")
+        .assert_see_html("https://riag.ri.gov/media/9591/download")
+        .assert_see_html("https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent")
+        .assert_see_html("https://riag.ri.gov/ai")
+        .assert_see_html("https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/")
+        .assert_see_html("https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html")
+        .assert_see_html("https://qz.com/states-sue-openai-anthropic-halt-ai-training-121626")
+        .assert_dont_see("the court found")
+        .assert_dont_see("the court held")
+        .assert_dont_see("the court ordered")
+        .assert_dont_see("the injunction is in effect");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/four-states-ai-lawsuit/")
+        .assert_see("Four states sue AI companies over high-risk models")
+        .assert_see("https://aihope.fyi/updates/anthropic-hunger-strike/");
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see_html("href=\"/updates/four-states-ai-lawsuit/\"")
+        .assert_see_html("href=\"/updates/anthropic-hunger-strike/\"")
+        .assert_see("Related update")
+        .assert_see(
+            "What Elliot Callender asked for and what was reported through December 15, 2026.",
+        );
+    app.get("/human-oversight/")
+        .await
+        .assert_ok()
+        .assert_see("A lawsuit is not an order")
+        .assert_see("A lawsuit is a request to a court, not a law or an order.")
+        .assert_see_html("href=\"/updates/four-states-ai-lawsuit/\"")
+        .assert_see("It is not a cap in force");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Court filing")
+        .assert_see("Complaint for Declaratory and Injunctive Relief, No. 1:26-cv-00944 (D.R.I.)")
+        .assert_see("Official page");
 }
 
 #[test]

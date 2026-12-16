@@ -30,6 +30,7 @@ sources:
 - frontier-model-visibility-act
 - hr11157-status
 - hr11157-text
+- ri-ag-ai-lawsuit-complaint
 ---
 
 Having a person somewhere in the process is not enough. Meaningful oversight means people can understand what is proposed, question the evidence, and stop the next step.
@@ -68,4 +69,8 @@ On December 14, 2026, Sen. Andy Kim’s office said he and Sen. Jim Banks introd
 
 On November 24, 2026, Rep. Josh Gottheimer [D-NJ-5] introduced [H.R. 11157](source:hr11157-status) in the House, and it was referred the same day to the House Committee on Science, Space, and Technology. As checked on December 16, 2026, the latest action is that referral. The [introduced text](source:hr11157-text) gives the short title “RSI Safety Act of 2026” and the official title “To establish a program for the disclosure of research and development programs in the automation of frontier artificial intelligence research.” The Secretary of Commerce would carry out the “Automation of Frontier AI Research and Development Disclosure Program” through an office established in the Department of Commerce. This is a disclosure bill. It is not a ban, and it is not enacted.
 
-[What is RSI?](/what-is-rsi/) · [Read the independent safety assessment](source:international-report)
+## A lawsuit is not an order
+
+On December 16, 2026, four state attorneys general sued several AI companies in federal court in Rhode Island. Among other relief, the complaint asks the court to “Preliminarily and permanently enjoin Defendants from relying on AI to lead or fully replace humans in developing High-Risk AI unless and until Defendants establish that such practices do not pose a meaningful risk to public safety.” A lawsuit is a request to a court, not a law or an order. [Read the update](/updates/four-states-ai-lawsuit/).
+
+[What is RSI?](/what-is-rsi/) · [Read the independent safety assessment](source:international-report)
