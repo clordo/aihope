@@ -241,3 +241,47 @@ recursive self-improvement was found. The bill is not enacted. Cosponsors are
 not named. The status file contains a Congress.gov link; this check used the
 GovInfo files. Remarks by the G20, President Stubb, and Sen. Sanders, along
 with SB 27 and signature counts, were not added.
+
+December 16, 2026: the lawsuit filed that day by the attorneys general of Rhode Island,
+Kentucky, New Mexico and New Hampshire was read from the Rhode Island Attorney
+General’s announcement, the office’s document page at https://riag.ri.gov/ai, the filed
+complaint and preliminary-injunction motion linked there, and the New Mexico Department
+of Justice announcement. The complaint is Document 1. Its header states Case
+1:26-cv-00944, Filed 12/16/26, and Page 1 of 111. The caption’s civil-action-number line
+is blank; the case number used on the site is the header. The motion is Document 2, Page
+1 of 77, filed the same day. Section IV.E is headed “Recursive self-improvement
+accelerates the pace of High-Risk AI development while diminishing Defendants’
+understanding and control of their own systems.” Paragraph 159 describes RSI as “a
+process by which existing AI models autonomously build the next generation of AI models”
+and says the use of AI to develop AI “dramatically multiplies the likelihood that humans
+will not be able to understand or control future AI systems.” Prayer item 4 asks the
+court to “Preliminarily and permanently enjoin Defendants from relying on AI to lead or
+fully replace humans in developing High-Risk AI unless and until Defendants establish
+that such practices do not pose a meaningful risk to public safety.” The motion’s second
+request uses that wording and inserts “(i.e., RSI)” after “humans.” Paragraph 13 says
+the lawsuit seeks to “cease the development and release of High-Risk AI systems unless
+and until a system of independent, unconflicted third-party monitoring verifies that they
+are reasonably safe, given the risks they create.” Prayer item 3 instead asks to enjoin
+“unsafe or unreasonably dangerous practices,” including “refraining from developing and
+deploying unsafe models.” Item 3(e) asks for “at least 10% of their computing power for
+safety research and no more than 10% of their computing power for research and
+development on capability advancement.” Paragraph 15 says the lawsuit “seeks no
+financial penalties nor any restraint of non-High-Risk AI.” The Rhode Island
+announcement’s parallel sentence says “commonly used commercial AI.” The prayer also
+asks to “Award attorneys’ fees and costs.” The Rhode Island announcement says the motion
+“seeks to bar training and release of new high-risk AI unless and until the companies
+show through independent third-party assessment that it is reasonably safe.” Footnote 10
+of the motion says it “is brought to preliminarily restrain Defendants OpenAI, Anthropic,
+Google, SpaceX, and Meta” and “is not brought against the foreign Defendants, which
+Plaintiffs are proceeding to serve.” The New Mexico announcement says the defendants
+“are racing toward recursive self-improvement, in which AI systems design and train the
+next generation of AI with little or no human involvement,” and says the coalition was
+“led by New Mexico Attorney General Raúl Torrez.” The Rhode Island announcement leads
+with Attorney General Neronha. Paragraph 1’s account of the July Hugging Face incident
+is an allegation and is attributed to the complaint. The document page lists the
+complaint, the motion, and exhibits, each dated December 16, 2026, and does not list a
+ruling. The exhibits link to a Google Drive folder, which was not opened. CNBC reported
+that “Representatives for the AI companies did not immediately respond to CNBC's
+requests for comment.” Quartz wrote that “The companies had yet to respond to requests
+for comment, according to CNBC.” No company response was found beyond that report.
+Quartz’s party labels and claims credited there to Axios or NPR are not used.
