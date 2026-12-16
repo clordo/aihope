@@ -68,6 +68,67 @@ fn event_downloads_handle_summer_time_and_calendar_escaping() {
     assert!(home.contains("data-no-events hidden"));
 }
 
+fn homepage_jsonld_events(html: &str) -> Vec<serde_json::Value> {
+    let marker = "<script type=\"application/ld+json\">";
+    let start = html.find(marker).expect("homepage should include JSON-LD");
+    let rest = &html[start + marker.len()..];
+    let end = rest.find("</script>").expect("JSON-LD script should close");
+    let document: serde_json::Value = serde_json::from_str(&rest[..end]).unwrap();
+    document["@graph"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|node| node["@type"] == "Event")
+        .cloned()
+        .collect()
+}
+
+#[test]
+fn archived_events_are_left_out_of_homepage_jsonld() {
+    let root = fixture();
+    let pages = compile_on(root.path(), false, "2026-12-16").unwrap();
+    let home = pages.iter().find(|page| page["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    let events = homepage_jsonld_events(home);
+    assert!(
+        events
+            .iter()
+            .all(|event| event["name"] != "Ban RSI? — online meetup"),
+        "{events:?}"
+    );
+    let london = events
+        .iter()
+        .find(|event| event["name"] == "March Against AI Extinction 2027")
+        .expect("future event should stay in homepage JSON-LD");
+    assert_eq!(london["eventStatus"], "https://schema.org/EventScheduled");
+    let archived = home.split_once("data-archived").unwrap().1;
+    assert!(archived.contains("Ban RSI? — online meetup"));
+    assert!(!archived.contains("Add to calendar"));
+
+    let path = root.path().join("content/events/london-march.md");
+    let event = fs::read_to_string(&path)
+        .unwrap()
+        .replace("status: scheduled", "status: cancelled");
+    fs::write(path, event).unwrap();
+    let pages = compile_on(root.path(), false, "2026-12-16").unwrap();
+    let home = pages.iter().find(|page| page["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    let events = homepage_jsonld_events(home);
+    assert!(
+        events
+            .iter()
+            .all(|event| event["name"] != "Ban RSI? — online meetup"),
+        "{events:?}"
+    );
+    let london = events
+        .iter()
+        .find(|event| event["name"] == "March Against AI Extinction 2027")
+        .expect("cancelled upcoming event should stay in homepage JSON-LD");
+    assert_eq!(london["eventStatus"], "https://schema.org/EventCancelled");
+}
+
 #[test]
 fn cancelled_and_past_events_have_no_calendar_downloads() {
     let root = fixture();
