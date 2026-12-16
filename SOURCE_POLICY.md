@@ -188,3 +188,56 @@ that the strike was continuing. Health details, the disclaimer demand, other
 people named in the post, and age are not used. The status-date change is not a
 material correction. Jacob Coxon’s resignation stays separate. Anthropic’s
 November 30 announcement is not described as a response to the strike.
+
+December 16, 2026: pull request #9, merged December 15, changed navigation and
+page structure and did not add an entry here.
+
+The OpenAI essay “Preserving human understanding in the age of
+superintelligence”
+(https://openai.com/index/preserving-human-understanding/), dated December 14,
+2026, by Kai Chen (Head of Alignment) and OpenAI, was read on December 16, 2026.
+It says “We are not pursuing full recursive self-improvement.” A footnote
+marker follows that sentence on the page and is not part of the excerpt. The
+same section says: “Full recursive self-improvement is a closed development
+loop in which AI systems design, train, and use successive generations of
+models, without humans assessing the research and deciding which results to
+adopt or scale.” The essay also says “We should be willing to accept slower
+progress with less efficient systems if that allows us to preserve our capacity
+to understand and shape the world we inhabit.” Footnote 2 says: “Naming one of
+our research teams “RSI” has created confusion about whether we intend for AI
+systems to build their successors without human direction or oversight. To
+clarify our focus, we are renaming that team Research Intelligence.” The new
+statement uses only “We are not pursuing full recursive self-improvement.” The
+September 9, 2026 conditional statement stays in its own record, and its quote
+was not rewritten.
+
+Elliot Callender’s December 15, 2026 post on X
+(https://x.com/ElliotC1/status/2132966877613961398) was read through the
+fxtwitter API on December 16, 2026. It opens with “Day 23”. The timestamp is
+22:31 UTC, 5:31 PM ET. The status sentence moved from December 14 to December
+15 and says only that the strike was continuing. Health details, age, pronouns,
+and the warning demand in the post are not used. The status-date change is not
+a material correction. Jacob Coxon’s resignation stays separate. Anthropic’s
+November 30 announcement is not described as a response to the strike. The
+strike is not listed as an event or a petition.
+
+H.R. 11157 was read on December 16, 2026 from the GovInfo BILLSTATUS file
+(https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr11157.xml)
+and the introduced text
+(https://www.govinfo.gov/content/pkg/BILLS-119hr11157ih/html/BILLS-119hr11157ih.htm).
+The short title is “RSI Safety Act of 2026.” The official title is “To
+establish a program for the disclosure of research and development programs in
+the automation of frontier artificial intelligence research.” The status file
+lists introduction in the House on November 24, 2026, by Rep. Josh Gottheimer
+[D-NJ-5], and referral the same day to the House Committee on Science, Space,
+and Technology. That referral is the latest action in the file. The file’s
+update timestamp is December 9, 2026. The introduced text says the Secretary of
+Commerce shall carry out a program to be known as the “Automation of Frontier
+AI Research and Development Disclosure Program,” and it establishes an office
+in the Department of Commerce through which the Secretary carries out that
+section. The text includes civil penalties for failure to register, report, or
+maintain records, and a prohibition against retaliation. No provision banning
+recursive self-improvement was found. The bill is not enacted. Cosponsors are
+not named. The status file contains a Congress.gov link; this check used the
+GovInfo files. Remarks by the G20, President Stubb, and Sen. Sanders, along
+with SB 27 and signature counts, were not added.

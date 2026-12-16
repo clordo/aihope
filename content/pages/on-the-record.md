@@ -3,7 +3,7 @@ id: on-the-record
 kind: page
 title: On the record
 published: true
-checked: '2026-12-15'
+checked: '2026-12-16'
 path: /on-the-record/
 description: What people building and regulating AI have said about human control, risk and slowing down.
 layout: article
