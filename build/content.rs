@@ -635,6 +635,9 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
         if path == "/" {
             for event in &events {
                 let data = &event.data;
+                if data["archived"] == true {
+                    continue;
+                }
                 graph.push(json!({
                     "@type":"Event", "name":data["title"], "url":data["url"],
                     "startDate":data["start"], "endDate":data["end"],
