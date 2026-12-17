@@ -3,7 +3,7 @@ id: human-oversight
 kind: page
 title: What does human oversight mean?
 published: true
-checked: '2026-12-16'
+checked: '2026-12-17'
 path: /human-oversight/
 description: People need the information, time and authority to stop an AI system.
 layout: article
@@ -30,6 +30,8 @@ sources:
 - frontier-model-visibility-act
 - hr11157-status
 - hr11157-text
+- trahan-frontier-2-draft
+- trahan-frontier-2-text
 - ri-ag-ai-lawsuit-complaint
 ---
 
@@ -68,6 +70,8 @@ On December 7, 2026, Sen. Jerry McNerney introduced [SB 11](source:ca-sb11-2027-
 On December 14, 2026, Sen. Andy Kim’s office said he and Sen. Jim Banks introduced the Frontier Model Visibility Act. [The announcement](source:frontier-model-visibility-act) says the bill “gives the Department of Commerce a narrowly tailored authority to temporarily halt actions that pose an imminent or substantial threat to U.S. national security.” It describes a temporary cease-and-desist order “when a specific action creates an imminent or substantial national security risk,” subject to judicial review, with written findings, “narrowly tailored,” and lasting “no more than 30 days at a time.” It “applies only to frontier model developers that meet specified thresholds, such as at least $500 million in annual revenue or $1 billion in annual expenditures on frontier model development.” This is a federal oversight and visibility bill. It is not an RSI ban. No bill number was confirmed on Congress.gov on December 15, 2026, so none is stated here. A press release is not enactment.
 
 On November 24, 2026, Rep. Josh Gottheimer [D-NJ-5] introduced [H.R. 11157](source:hr11157-status) in the House, and it was referred the same day to the House Committee on Science, Space, and Technology. As checked on December 16, 2026, the latest action is that referral. The [introduced text](source:hr11157-text) gives the short title “RSI Safety Act of 2026” and the official title “To establish a program for the disclosure of research and development programs in the automation of frontier artificial intelligence research.” The Secretary of Commerce would carry out the “Automation of Frontier AI Research and Development Disclosure Program” through an office established in the Department of Commerce. This is a disclosure bill. It is not a ban, and it is not enacted.
+
+On December 16, 2026, Rep. Lori Trahan released a discussion draft that [her office](source:trahan-frontier-2-draft) calls the FRONTIER Act 2.0. The release says: “Automated AI research and development, including recursive self-improvement, is its own category of catastrophic risk.” Trahan said: “This bill puts strong guardrails in place, including on new risks like recursive self-improvement.” The release says that when a model poses an imminent risk, Commerce can restrict or suspend it, and that “Any order lasting longer than 45 days requires court approval.” It says: “Nothing in the bill preempts state laws that are at least as protective.” It says Trahan and Rep. Jay Obernolte introduced the original FRONTIER Act (H.R. 9925) in July. This is a discussion draft. It is not an introduced bill, it is not a ban, and a press release is not enactment. The [linked draft text](source:trahan-frontier-2-text) is an unnumbered bill with the short title “FRONTIER Act of 2027.” The file’s printed timestamp is December 3, 2026, 12:05 p.m. That text does not use the phrase “recursive self-improvement.” Its definition of catastrophic risk includes “engaging in automated research and development of artificial intelligence in a manner that would substantially accelerate or amplify the risks of conduct described in clause (i), (ii), (iii), or (iv).” The release’s sentences above are the office’s summary of the draft.
 
 ## A lawsuit is not an order
 

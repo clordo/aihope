@@ -242,6 +242,12 @@ async fn new_sourced_material_stays_attributed_and_limited(app: Application) {
         .assert_see("H.R. 11157")
         .assert_see("Automation of Frontier AI Research and Development Disclosure Program")
         .assert_see("This is a disclosure bill. It is not a ban, and it is not enacted.")
+        .assert_see("FRONTIER Act 2.0")
+        .assert_see("This is a discussion draft. It is not an introduced bill, it is not a ban, and a press release is not enactment.")
+        .assert_see("Automated AI research and development, including recursive self-improvement, is its own category of catastrophic risk.")
+        .assert_see("does not use the phrase “recursive self-improvement.”")
+        .assert_see_html("https://trahan.house.gov/news/documentsingle.aspx?DocumentID=3886")
+        .assert_see_html("https://trahan.house.gov/uploadedfiles/frontier_2.0.pdf")
         .assert_dont_see("SB 27")
         .assert_dont_see("Moran")
         .assert_dont_see("Fitzpatrick");
@@ -271,6 +277,8 @@ async fn verified_petitions_are_linked_without_stale_or_draft_claims(app: Applic
         .await
         .assert_ok()
         .assert_see("Campaigns & letters")
+        .assert_see_html("https:&#x2f;&#x2f;humanoversight.com&#x2f;")
+        .assert_see("Human Oversight")
         .assert_see("Historical letters")
         .assert_see("U.S. residents (requires a U.S. home address")
         .assert_see("A global treaty to pause advanced AI development.")
@@ -322,9 +330,10 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_ok()
         .assert_see("A hunger strike outside Anthropic")
         .assert_see("On November 23, 2026, Elliot Callender began a hunger strike")
-        .assert_see("As of December 15, 2026")
-        .assert_see("through December 15, 2026")
+        .assert_see("As of December 16, 2026")
+        .assert_see("through December 16, 2026")
         .assert_see("the strike was continuing")
+        .assert_dont_see("As of December 15, 2026")
         .assert_dont_see("As of December 14, 2026")
         .assert_dont_see("As of December 13, 2026")
         .assert_see("This is one person’s protest")
@@ -334,9 +343,14 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_dont_see("Jacob Coxon")
         .assert_see_html("https://x.com/ElliotC1/status/2124974551838974403")
         .assert_see_html("https://x.com/ElliotC1/status/2131845509770006824")
-        .assert_see_html("https://x.com/ElliotC1/status/2132966877613961398")
+        .assert_see_html("https://x.com/ElliotC1/status/2133349639743307963")
+        .assert_dont_see_html("https://x.com/ElliotC1/status/2132966877613961398")
         .assert_dont_see_html("https://x.com/ElliotC1/status/2132577032668401793")
         .assert_dont_see_html("https://x.com/ElliotC1/status/2132268406888153315")
+        .assert_dont_see("oligarch")
+        .assert_dont_see("EKG")
+        .assert_dont_see("hospital")
+        .assert_dont_see("Connor")
         .assert_see_html("https://gizmodo.com/a-hunger-strike-against-self-improving-ai-is-happening-outside-of-anthropics-san-francisco-headquarters-2000846188")
         .assert_see_html("https://www.kron4.com/news/technology-ai/teen-hits-almost-20-days-without-food-amid-protest-against-sf-based-ai-giant/")
         .assert_see_html(
@@ -393,7 +407,18 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_see("We are not pursuing full recursive self-improvement")
         .assert_see("A later statement by OpenAI")
         .assert_see("unless and until it can be done safely")
-        .assert_dont_see("response to the strike");
+        .assert_see("Building towards recursive self-improvement")
+        .assert_see("DeepSeek-V4.1-Flash-1214")
+        .assert_see(
+            "V4.1-Flash-1214 strengthens key capabilities needed for its own training, including kernel development and framework design.",
+        )
+        .assert_see("This bill puts strong guardrails in place, including on new risks like recursive self-improvement.")
+        .assert_see("It is not an introduced bill, and it is not a ban.")
+        .assert_see("Those sentences are DeepSeek’s description of its own model.")
+        .assert_dont_see("response to the strike")
+        .assert_dont_see("oligarch")
+        .assert_dont_see("EKG")
+        .assert_dont_see("hospital");
     app.get("/sources/")
         .await
         .assert_ok()
@@ -402,6 +427,11 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_see("Day 21 hunger strike update (X post)")
         .assert_see("Day 22 hunger strike update (X post)")
         .assert_see("Day 23 hunger strike update (X post)")
+        .assert_see("Day 24 hunger strike update (X post)")
+        .assert_see("Trahan releases FRONTIER Act 2.0 discussion draft")
+        .assert_see("FRONTIER Act 2.0 discussion draft text")
+        .assert_see("DeepSeek on building towards recursive self-improvement (X post)")
+        .assert_see("DeepSeek-V4.1-Flash-1214 launch post (X post)")
         .assert_see("H.R. 11157 — official status")
         .assert_see("Preserving human understanding in the age of superintelligence")
         .assert_see("Executive Order N-16-26")
@@ -469,7 +499,7 @@ async fn the_four_states_lawsuit_update_is_a_request_and_is_in_the_feed(app: App
         .assert_see_html("href=\"/updates/anthropic-hunger-strike/\"")
         .assert_see("Related update")
         .assert_see(
-            "What Elliot Callender asked for and what was reported through December 15, 2026.",
+            "What Elliot Callender asked for and what was reported through December 16, 2026.",
         );
     app.get("/human-oversight/")
         .await
