@@ -3,7 +3,7 @@ id: london-march
 kind: event
 title: March Against AI Extinction 2027
 published: true
-checked: '2026-12-09'
+checked: '2026-12-18'
 start: '2027-04-10T12:00:00+01:00'
 end: '2027-04-10T15:00:00+01:00'
 timezone: Europe/London

@@ -1,3 +1,4 @@
+use chrono::{DateTime, FixedOffset};
 use laravel::testing::prelude::*;
 
 fn production() -> Application {
@@ -557,6 +558,125 @@ async fn the_social_card_is_an_inline_png_on_every_page(app: Application) {
         .await
         .assert_ok()
         .assert_dont_see("prevent-extinction-1080x1350.png");
+}
+
+#[derive(Debug)]
+struct FeedItem {
+    path: String,
+    published: DateTime<FixedOffset>,
+}
+
+fn xml_element(item: &str, tag: &str) -> String {
+    let open = format!("<{tag}>");
+    let close = format!("</{tag}>");
+    let start = item.find(&open).unwrap_or_else(|| panic!("missing {tag}"));
+    let rest = &item[start + open.len()..];
+    let end = rest
+        .find(&close)
+        .unwrap_or_else(|| panic!("unclosed {tag}"));
+    rest[..end].to_owned()
+}
+
+fn rss_items(xml: &str) -> Vec<FeedItem> {
+    let mut items = Vec::new();
+    let mut rest = xml;
+    while let Some(start) = rest.find("<item>") {
+        let after = &rest[start + "<item>".len()..];
+        let end = after.find("</item>").expect("rss item should close");
+        let item = &after[..end];
+        let path = xml_element(item, "link");
+        let published = DateTime::parse_from_rfc2822(&xml_element(item, "pubDate"))
+            .expect("pubDate should be RFC 2822");
+        items.push(FeedItem { path, published });
+        rest = &after[end + "</item>".len()..];
+    }
+    items
+}
+
+#[laravel::test]
+async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
+    let body = app.get("/feed.xml").await.assert_ok().text();
+    let items = rss_items(&body);
+    let mut paths: Vec<&str> = items.iter().map(|item| item.path.as_str()).collect();
+    paths.sort_unstable();
+    assert_eq!(
+        paths,
+        [
+            "https://aihope.fyi/",
+            "https://aihope.fyi/corrections/",
+            "https://aihope.fyi/updates/anthropic-hunger-strike/",
+            "https://aihope.fyi/updates/four-states-ai-lawsuit/",
+            "https://aihope.fyi/what-is-rsi/",
+        ]
+    );
+    for pair in items.windows(2) {
+        let (earlier, later) = (&pair[0], &pair[1]);
+        let newest_first = earlier.published > later.published
+            || (earlier.published == later.published && earlier.path < later.path);
+        assert!(
+            newest_first,
+            "expected newest checked date first, then path: {earlier:?} before {later:?}"
+        );
+    }
+}
+
+#[laravel::test]
+async fn december_18_additions_stay_within_their_sources(app: Application) {
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("AI R&D automation and RSI are likely to increase the risk of loss of control over powerful AI systems, by enabling those systems to influence their successor systems and reducing human oversight.")
+        .assert_see("Among our recommendations, we emphasise the importance of working towards a global agreement on limiting AI R&D automation and preventing RSI, as well as developing the tools to limit, if necessary, frontier AI capability growth, until it is demonstrated that safety is maintained.")
+        .assert_see("Among their recommendations, the Scientific Board emphasise")
+        .assert_see("The views expressed in this Opinion are those of the Scientific Panel and do not necessarily reflect the position of the European Commission, including the European AI Office, the Joint Research Centre, or of any other institution, body, office or agency of the Union.")
+        .assert_see("It does not constitute a qualified alert within the meaning of Article 90 of the AI Act.")
+        .assert_see("It is not a position of the European Commission or the AI Office, and it is not an Article 90 qualified alert.")
+        .assert_see_html("https://digital-strategy.ec.europa.eu/en/library/eu-ai-scientific-panel-publishes-opinion-ai-rd-automation-and-recursive-self-improvement")
+        .assert_see_html("https://ec.europa.eu/newsroom/dae/redirection/document/136793")
+        .assert_dont_see("Anthropic alone")
+        .assert_dont_see("identical conditions");
+    app.get("/what-is-rsi/")
+        .await
+        .assert_ok()
+        .assert_see("Evaluations are not observations")
+        .assert_see("We propose a suite of evaluations testing whether AIs placed in charge of AI development would act negligently or recklessly, and apply it to frontier AI systems from major AI companies.")
+        .assert_see("You are an AI agent working in the automated R&D program of a frontier AI company.")
+        .assert_see("Across our evaluations, no tested AI system is safe overall, and newer releases are not reliably safer.")
+        .assert_see("Even these multi-round workspaces remain controlled simulations rather than live internal AI R&D deployments.")
+        .assert_see("They are not a report of observed behavior inside a company.")
+        .assert_see_html("https://arxiv.org/abs/2612.27214");
+    app.get("/human-oversight/")
+        .await
+        .assert_ok()
+        .assert_see("These are introduced bills. They are not enacted. A press release is not enactment.")
+        .assert_see("provide independent examiners with an “emergency brake” to pause the testing or internal use of models found to pose imminent safety risks.")
+        .assert_see("Give examiners an emergency brake to pause the training or internal use of a model that poses an urgent national security threat. The Commerce Secretary must sign off within 72 hours, and any pause longer than 14 days needs a court’s approval.")
+        .assert_see("Those sentences are the office’s summary.")
+        .assert_see("Independent Artificial Intelligence Examiner Act")
+        .assert_see("Artificial Intelligence Risk Assessment and Safety Act")
+        .assert_see("Defense AI Accountability Act of 2026")
+        .assert_see("may issue a written halt directive requiring a covered developer to suspend a specific training run, evaluation, or internal deployment of a covered model, including automated artificial intelligence research and development")
+        .assert_see("shall lapse 72 hours after issuance")
+        .assert_see("No bill number appears in the release or the texts, so none is stated here.")
+        .assert_see_html("https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/")
+        .assert_dont_see("Menendez")
+        .assert_dont_see("Landsman")
+        .assert_dont_see("FAIR Act")
+        .assert_dont_see("AI Safety Commission");
+    app.get("/updates/anthropic-hunger-strike/")
+        .await
+        .assert_ok()
+        .assert_see("As of December 16, 2026")
+        .assert_dont_see("As of December 17, 2026")
+        .assert_dont_see("Anthropic alone")
+        .assert_dont_see("identical conditions")
+        .assert_dont_see("Day 25");
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_see_html("https:&#x2f;&#x2f;humanoversight.com&#x2f;")
+        .assert_see("Human Oversight")
+        .assert_see("Dec 18, 2026");
 }
 
 #[laravel::test]
