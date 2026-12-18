@@ -688,7 +688,24 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
         escape(origin),
         escape(site["tagline"].as_str().unwrap())
     );
-    for page in pages.iter().filter(|p| p.data["feed"] == true) {
+    let mut feed_pages: Vec<&Record> = pages
+        .iter()
+        .copied()
+        .filter(|page| page.data["feed"] == true)
+        .collect();
+    feed_pages.sort_by(|a, b| {
+        b.data["checked"]
+            .as_str()
+            .unwrap()
+            .cmp(a.data["checked"].as_str().unwrap())
+            .then_with(|| {
+                a.data["path"]
+                    .as_str()
+                    .unwrap()
+                    .cmp(b.data["path"].as_str().unwrap())
+            })
+    });
+    for page in feed_pages {
         let url = format!("{origin}{}", page.data["path"].as_str().unwrap());
         let date = NaiveDate::parse_from_str(page.data["checked"].as_str().unwrap(), "%Y-%m-%d")
             .unwrap()
