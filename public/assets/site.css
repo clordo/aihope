@@ -555,8 +555,14 @@ dd {
 .update-article-list li:last-child {
   margin-bottom: 0;
 }
+.update-article-list a {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+}
 .update-article-list p {
   margin: 6px 0 0;
+  text-wrap: balance;
 }
 .source-links {
   font-size: 14px;

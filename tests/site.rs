@@ -737,6 +737,22 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         "expected newer checked date first: strike {strike_at} before lawsuit {lawsuit_at}"
     );
     assert!(!body.contains("Related update"));
+    assert!(body.contains("Recent updates"));
+    let signup_at = body
+        .find("Subscribe on Buttondown")
+        .expect("newsletter signup should be on the page");
+    let heading_at = body
+        .find("Recent updates")
+        .expect("recent updates heading should be on the page");
+    assert!(
+        signup_at < heading_at,
+        "expected the signup button before the recent updates list"
+    );
+    assert!(
+        heading_at < strike_at,
+        "expected the recent updates heading before the article links"
+    );
+    assert_eq!(body.matches("Subscribe on Buttondown").count(), 1);
     app.get("/on-the-record/")
         .await
         .assert_ok()
