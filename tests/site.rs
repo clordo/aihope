@@ -332,25 +332,31 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_see("A hunger strike outside Anthropic")
         .assert_see("On November 23, 2026, Elliot Callender began a hunger strike")
         .assert_see("As of December 16, 2026")
-        .assert_see("through December 16, 2026")
+        .assert_see("through December 18, 2026")
         .assert_see("the strike was continuing")
+        .assert_see("posted that the strike had ended")
+        .assert_see("On December 18, 2026, Callender")
         .assert_dont_see("As of December 15, 2026")
         .assert_dont_see("As of December 14, 2026")
         .assert_dont_see("As of December 13, 2026")
         .assert_see("This is one person’s protest")
         .assert_see("not a petition, an event listing, or a statement by Anthropic")
-        .assert_see("a link is not an endorsement of the protest or its methods")
+        .assert_see("A link is not an endorsement of the protest or its methods")
         .assert_see("catastrophic risk disclaimer")
         .assert_dont_see("Jacob Coxon")
         .assert_see_html("https://x.com/ElliotC1/status/2124974551838974403")
         .assert_see_html("https://x.com/ElliotC1/status/2131845509770006824")
         .assert_see_html("https://x.com/ElliotC1/status/2133349639743307963")
+        .assert_see_html("https://x.com/ElliotC1/status/2134110642835689846")
         .assert_dont_see_html("https://x.com/ElliotC1/status/2132966877613961398")
         .assert_dont_see_html("https://x.com/ElliotC1/status/2132577032668401793")
         .assert_dont_see_html("https://x.com/ElliotC1/status/2132268406888153315")
         .assert_dont_see("oligarch")
         .assert_dont_see("EKG")
         .assert_dont_see("hospital")
+        .assert_dont_see("refeeding")
+        .assert_dont_see("infection")
+        .assert_dont_see("immune")
         .assert_dont_see("Connor")
         .assert_see_html("https://gizmodo.com/a-hunger-strike-against-self-improving-ai-is-happening-outside-of-anthropics-san-francisco-headquarters-2000846188")
         .assert_see_html("https://www.kron4.com/news/technology-ai/teen-hits-almost-20-days-without-food-amid-protest-against-sf-based-ai-giant/")
@@ -416,6 +422,13 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_see("This bill puts strong guardrails in place, including on new risks like recursive self-improvement.")
         .assert_see("It is not an introduced bill, and it is not a ban.")
         .assert_see("Those sentences are DeepSeek’s description of its own model.")
+        .assert_see("We’re expanding safeguards on the use of Claude for AI research.")
+        .assert_see("Our internal research models do not have these limits, for reasons I explain below.")
+        .assert_see("Sam McCandlish")
+        .assert_see("I just resigned from Google, where I led the interpretability team.")
+        .assert_see("We urgently need to slow the pace of AI development, so I am shifting my focus to buying the world time.")
+        .assert_see("Neel Nanda")
+        .assert_see("Jacob Coxon")
         .assert_dont_see("response to the strike")
         .assert_dont_see("oligarch")
         .assert_dont_see("EKG")
@@ -429,6 +442,9 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_see("Day 22 hunger strike update (X post)")
         .assert_see("Day 23 hunger strike update (X post)")
         .assert_see("Day 24 hunger strike update (X post)")
+        .assert_see("Hunger strike ended (X post)")
+        .assert_see("Expanding our safeguards on AI research")
+        .assert_see("I’m resigning from Google DeepMind. We must slow AI development – now")
         .assert_see("Trahan releases FRONTIER Act 2.0 discussion draft")
         .assert_see("FRONTIER Act 2.0 discussion draft text")
         .assert_see("DeepSeek on building towards recursive self-improvement (X post)")
@@ -496,11 +512,11 @@ async fn the_four_states_lawsuit_update_is_a_request_and_is_in_the_feed(app: App
     app.get("/updates/")
         .await
         .assert_ok()
-        .assert_see_html("href=\"/updates/four-states-ai-lawsuit/\"")
-        .assert_see_html("href=\"/updates/anthropic-hunger-strike/\"")
-        .assert_see("Related update")
+        .assert_see("&#x2f;updates&#x2f;four-states-ai-lawsuit&#x2f;")
+        .assert_see("&#x2f;updates&#x2f;anthropic-hunger-strike&#x2f;")
+        .assert_dont_see("Related update")
         .assert_see(
-            "What Elliot Callender asked for and what was reported through December 16, 2026.",
+            "What Elliot Callender asked for, plus later reports through December 18, 2026.",
         );
     app.get("/human-oversight/")
         .await
@@ -667,10 +683,12 @@ async fn december_18_additions_stay_within_their_sources(app: Application) {
         .await
         .assert_ok()
         .assert_see("As of December 16, 2026")
+        .assert_see("posted that the strike had ended")
         .assert_dont_see("As of December 17, 2026")
         .assert_dont_see("Anthropic alone")
         .assert_dont_see("identical conditions")
-        .assert_dont_see("Day 25");
+        .assert_dont_see("Day 25")
+        .assert_dont_see("Day 26");
     app.get("/")
         .await
         .assert_ok()
@@ -697,4 +715,47 @@ async fn the_feed_and_poster_downloads_have_the_right_response_types(app: Applic
             "content-disposition",
             "attachment; filename=\"prevent-extinction-a4.pdf\"",
         );
+}
+
+#[laravel::test]
+async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicates(
+    app: Application,
+) {
+    let body = app.get("/updates/").await.assert_ok().text();
+    let strike_href = "href=\"&#x2f;updates&#x2f;anthropic-hunger-strike&#x2f;\"";
+    let lawsuit_href = "href=\"&#x2f;updates&#x2f;four-states-ai-lawsuit&#x2f;\"";
+    assert_eq!(body.matches(strike_href).count(), 1);
+    assert_eq!(body.matches(lawsuit_href).count(), 1);
+    let strike_at = body
+        .find(strike_href)
+        .expect("strike update should be listed");
+    let lawsuit_at = body
+        .find(lawsuit_href)
+        .expect("lawsuit update should be listed");
+    assert!(
+        strike_at < lawsuit_at,
+        "expected newer checked date first: strike {strike_at} before lawsuit {lawsuit_at}"
+    );
+    assert!(!body.contains("Related update"));
+    assert!(body.contains("Recent updates"));
+    let signup_at = body
+        .find("Subscribe on Buttondown")
+        .expect("newsletter signup should be on the page");
+    let heading_at = body
+        .find("Recent updates")
+        .expect("recent updates heading should be on the page");
+    assert!(
+        signup_at < heading_at,
+        "expected the signup button before the recent updates list"
+    );
+    assert!(
+        heading_at < strike_at,
+        "expected the recent updates heading before the article links"
+    );
+    assert_eq!(body.matches("Subscribe on Buttondown").count(), 1);
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("Related update")
+        .assert_see("&#x2f;updates&#x2f;anthropic-hunger-strike&#x2f;");
 }

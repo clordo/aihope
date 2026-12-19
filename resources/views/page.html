@@ -114,6 +114,22 @@
         <article class="prose page-copy">{{ records[page.data.claim].html|safe }}</article>
         {% endif %}
         {% if page.html %}<article class="prose page-copy">{{ page.html|safe }}</article>{% endif %}
+        {% if page.data.path == '/updates/' %}
+        {% if page.data.signup|default(false) %}<p class="signup-link"><a class="button" href="{{ site.signup_url }}">{{ site.labels.subscribe }} →</a></p>{% endif %}
+        <aside class="page-sources">
+            <h2>{{ site.labels.recent_updates }}</h2>
+            <ul class="update-article-list">
+            {% for article in update_articles %}
+                {% if article.data.path not in page.html %}
+                <li>
+                    <a href="{{ article.data.path }}">{{ article.data.title }}</a>
+                    <p class="small">{{ article.data.description }}</p>
+                </li>
+                {% endif %}
+            {% endfor %}
+            </ul>
+        </aside>
+        {% endif %}
         {% if page.data.video|default(false) %}
         <section class="single-video" aria-label="{{ site.labels.watch_youtube }}">
             {{ video(records[page.data.video]) }}
@@ -136,7 +152,7 @@
             </div>
         </article>{% endfor %}</section>
         {% endif %}
-        {% if page.data.signup|default(false) %}<p class="signup-link"><a class="button" href="{{ site.signup_url }}">{{ site.labels.subscribe }} →</a></p>{% endif %}
+        {% if page.data.path != '/updates/' and page.data.signup|default(false) %}<p class="signup-link"><a class="button" href="{{ site.signup_url }}">{{ site.labels.subscribe }} →</a></p>{% endif %}
         {% if page.data.update|default(false) %}
         {% set update = records[page.data.update].data %}
         <aside class="page-sources">
