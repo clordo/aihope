@@ -114,6 +114,20 @@
         <article class="prose page-copy">{{ records[page.data.claim].html|safe }}</article>
         {% endif %}
         {% if page.html %}<article class="prose page-copy">{{ page.html|safe }}</article>{% endif %}
+        {% if page.data.path == '/updates/' %}
+        <aside class="page-sources">
+            <ul class="update-article-list">
+            {% for article in update_articles %}
+                {% if article.data.path not in page.html %}
+                <li>
+                    <a href="{{ article.data.path }}">{{ article.data.title }}</a>
+                    <p class="small">{{ article.data.description }}</p>
+                </li>
+                {% endif %}
+            {% endfor %}
+            </ul>
+        </aside>
+        {% endif %}
         {% if page.data.video|default(false) %}
         <section class="single-video" aria-label="{{ site.labels.watch_youtube }}">
             {{ video(records[page.data.video]) }}

@@ -603,6 +603,27 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
     let petitions = collection("petition");
     let mut events = collection("event");
     events.sort_by_key(|r| r.data["start"].as_str().unwrap_or_default());
+    let mut update_articles: Vec<&Record> = pages
+        .iter()
+        .copied()
+        .filter(|page| {
+            page.data["path"]
+                .as_str()
+                .is_some_and(|path| path.starts_with("/updates/") && path != "/updates/")
+        })
+        .collect();
+    update_articles.sort_by(|a, b| {
+        b.data["checked"]
+            .as_str()
+            .unwrap_or_default()
+            .cmp(a.data["checked"].as_str().unwrap_or_default())
+            .then_with(|| {
+                a.data["path"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .cmp(b.data["path"].as_str().unwrap_or_default())
+            })
+    });
     let archived_events: Vec<_> = events
         .iter()
         .filter(|event| event.data["archived"] == true)
@@ -658,7 +679,8 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
             .render(context!(
                 site => site, page => page, records => records, statements => statements,
                 sources => sources, posters => posters, videos => videos, petitions => petitions,
-                events => events, archived_events => archived_events, build_date => date, noindex => noindex, schema => schema,
+                events => events, archived_events => archived_events, update_articles => update_articles,
+                build_date => date, noindex => noindex, schema => schema,
                 canonical => format!("{origin}{path}"), repository => repo,
                 stylesheet_url => stylesheet_url, script_url => script_url
             ))

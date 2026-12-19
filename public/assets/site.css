@@ -544,6 +544,20 @@ dd {
   font-size: 23px;
   margin-bottom: 16px;
 }
+.update-article-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.update-article-list li {
+  margin: 0 0 18px;
+}
+.update-article-list li:last-child {
+  margin-bottom: 0;
+}
+.update-article-list p {
+  margin: 6px 0 0;
+}
 .source-links {
   font-size: 14px;
 }
