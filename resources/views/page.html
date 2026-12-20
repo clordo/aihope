@@ -151,7 +151,14 @@
                 <h3>{{ site.labels.rights }}</h3><p>{{ poster.data.rights }}</p><p>{{ site.labels.artist }} <a href="{{ site.artist_url }}">{{ site.artist_name }}</a>.</p><h3>{{ site.labels.copy_caption }}</h3><blockquote class="caption">{{ poster.data.caption }}</blockquote>
             </div>
         </article>{% endfor %}</section>
-        {% if page.data.after_html|default(false) %}<article class="prose page-copy car-magnet" id="car-magnet">{{ page.data.after_html|safe }}</article>{% endif %}
+        {% if page.data.after_html|default(false) %}
+        <article class="car-magnet" id="car-magnet">
+            <a class="car-magnet-photo" href="https://yourtorstore.etsy.com/listing/4644818750">
+                <img src="/media/car-magnet.jpg" alt="Blue 10 × 3 in car magnet reading KEEP HUMANS IN CONTROL OF AI and AIHOPE.FYI on the rear of a car." width="1200" height="1200" loading="lazy">
+            </a>
+            <div class="prose">{{ page.data.after_html|safe }}</div>
+        </article>
+        {% endif %}
         {% endif %}
         {% if page.data.path != '/updates/' and page.data.signup|default(false) %}<p class="signup-link"><a class="button" href="{{ site.signup_url }}">{{ site.labels.subscribe }} →</a></p>{% endif %}
         {% if page.data.update|default(false) %}

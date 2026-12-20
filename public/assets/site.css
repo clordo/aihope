@@ -618,12 +618,25 @@ dd {
   user-select: all;
 }
 .car-magnet {
+  display: grid;
+  grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
+  gap: 60px;
   margin-top: 48px;
   padding-top: 36px;
   border-top: 1px solid var(--line);
+  align-items: start;
+}
+.car-magnet-photo {
+  display: block;
+  text-decoration: none;
+}
+.car-magnet-photo img {
+  border: 1px solid var(--line);
+  width: 100%;
 }
 .car-magnet h2 {
   margin-top: 0;
+  font-size: 32px;
 }
 .car-magnet p,
 .magnet-note {
@@ -776,8 +789,14 @@ dd {
     justify-self: center;
   }
   .car-magnet {
+    grid-template-columns: 1fr;
+    gap: 30px;
     margin-top: 36px;
     padding-top: 28px;
+  }
+  .car-magnet-photo {
+    max-width: 350px;
+    justify-self: center;
   }
   .magnet-note {
     margin-top: 28px;
