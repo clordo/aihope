@@ -704,12 +704,6 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
     }
     sitemap.push_str("</urlset>");
     manifest.push(json!({"path":"/sitemap.xml","body":sitemap,"content_type":"application/xml; charset=utf-8"}));
-    let mut feed = format!(
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\"><channel><title>{}</title><link>{}/</link><description>{}</description>",
-        escape(site["name"].as_str().unwrap()),
-        escape(origin),
-        escape(site["tagline"].as_str().unwrap())
-    );
     let mut feed_pages: Vec<&Record> = pages
         .iter()
         .copied()
@@ -727,6 +721,22 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
                     .cmp(b.data["path"].as_str().unwrap())
             })
     });
+    let mut feed = format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\"><channel><title>{}</title><link>{}/</link><description>{}</description><atom:link href=\"{}/feed.xml\" rel=\"self\" type=\"application/rss+xml\"/><language>en</language>",
+        escape(site["name"].as_str().unwrap()),
+        escape(origin),
+        escape(site["tagline"].as_str().unwrap()),
+        escape(origin)
+    );
+    if let Some(page) = feed_pages.first() {
+        let date = NaiveDate::parse_from_str(page.data["checked"].as_str().unwrap(), "%Y-%m-%d")
+            .unwrap()
+            .and_hms_opt(0, 0, 0)
+            .unwrap()
+            .and_utc()
+            .to_rfc2822();
+        feed.push_str(&format!("<lastBuildDate>{date}</lastBuildDate>"));
+    }
     for page in feed_pages {
         let url = format!("{origin}{}", page.data["path"].as_str().unwrap());
         let date = NaiveDate::parse_from_str(page.data["checked"].as_str().unwrap(), "%Y-%m-%d")

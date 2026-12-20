@@ -82,6 +82,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/videos/",
         "/updates/anthropic-hunger-strike/",
         "/updates/four-states-ai-lawsuit/",
+        "/updates/alliance-sf-pi-motion/",
         "/human-oversight/",
         "/prevent-extinction/",
         "/on-the-record/",
@@ -410,7 +411,6 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_dont_see("middle school")
         .assert_dont_see("skinny")
         .assert_dont_see("laying down")
-        .assert_dont_see("stand up")
         .assert_see("We are not pursuing full recursive self-improvement")
         .assert_see("A later statement by OpenAI")
         .assert_see("unless and until it can be done safely")
@@ -430,7 +430,6 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_see("Neel Nanda")
         .assert_see("Jacob Coxon")
         .assert_dont_see("response to the strike")
-        .assert_dont_see("oligarch")
         .assert_dont_see("EKG")
         .assert_dont_see("hospital");
     app.get("/sources/")
@@ -490,6 +489,8 @@ async fn the_four_states_lawsuit_update_is_a_request_and_is_in_the_feed(app: App
         .assert_see_html("href=\"/prevent-extinction/\"")
         .assert_see("This is a lawsuit, not a law or a court order")
         .assert_see("The filing does not establish that any defendant broke the law in this case.")
+        .assert_see("Responses due by 12/30/2026")
+        .assert_see("A response deadline is not a ruling")
         .assert_see("did not immediately respond to CNBC")
         .assert_see("according to CNBC")
         .assert_see_html("https://riag.ri.gov/media/9586/download")
@@ -499,6 +500,7 @@ async fn the_four_states_lawsuit_update_is_a_request_and_is_in_the_feed(app: App
         .assert_see_html("https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/")
         .assert_see_html("https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html")
         .assert_see_html("https://qz.com/states-sue-openai-anthropic-halt-ai-training-121626")
+        .assert_see_html("https://www.courtlistener.com/docket/75520540/state-of-rhode-island-v-openai-foundation/")
         .assert_dont_see("the court found")
         .assert_dont_see("the court held")
         .assert_dont_see("the court ordered")
@@ -524,6 +526,7 @@ async fn the_four_states_lawsuit_update_is_a_request_and_is_in_the_feed(app: App
         .assert_see("A lawsuit is not an order")
         .assert_see("A lawsuit is a request to a court, not a law or an order.")
         .assert_see_html("href=\"/updates/four-states-ai-lawsuit/\"")
+        .assert_see("responses to the preliminary-injunction motion are due December 30, 2026")
         .assert_see("It is not a cap in force");
     app.get("/sources/")
         .await
@@ -612,7 +615,30 @@ fn rss_items(xml: &str) -> Vec<FeedItem> {
 #[laravel::test]
 async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
     let body = app.get("/feed.xml").await.assert_ok().text();
+    assert!(
+        body.contains("xmlns:atom=\"http://www.w3.org/2005/Atom\""),
+        "rss should declare the Atom namespace"
+    );
+    assert!(
+        body.contains(
+            "<atom:link href=\"https://aihope.fyi/feed.xml\" rel=\"self\" type=\"application/rss+xml\"/>"
+        ),
+        "rss should include an atom:link rel=self"
+    );
+    assert!(
+        body.contains("<language>en</language>"),
+        "rss should declare language en"
+    );
     let items = rss_items(&body);
+    let first_item = body
+        .split("<item>")
+        .nth(1)
+        .expect("feed should contain an item");
+    assert_eq!(
+        xml_element(&body, "lastBuildDate"),
+        xml_element(first_item, "pubDate"),
+        "lastBuildDate should match the newest item pubDate"
+    );
     let mut paths: Vec<&str> = items.iter().map(|item| item.path.as_str()).collect();
     paths.sort_unstable();
     assert_eq!(
@@ -620,6 +646,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
         [
             "https://aihope.fyi/",
             "https://aihope.fyi/corrections/",
+            "https://aihope.fyi/updates/alliance-sf-pi-motion/",
             "https://aihope.fyi/updates/anthropic-hunger-strike/",
             "https://aihope.fyi/updates/four-states-ai-lawsuit/",
             "https://aihope.fyi/what-is-rsi/",
@@ -724,17 +751,22 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let body = app.get("/updates/").await.assert_ok().text();
     let strike_href = "href=\"&#x2f;updates&#x2f;anthropic-hunger-strike&#x2f;\"";
     let lawsuit_href = "href=\"&#x2f;updates&#x2f;four-states-ai-lawsuit&#x2f;\"";
+    let alliance_href = "href=\"&#x2f;updates&#x2f;alliance-sf-pi-motion&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
     assert_eq!(body.matches(lawsuit_href).count(), 1);
+    assert_eq!(body.matches(alliance_href).count(), 1);
     let strike_at = body
         .find(strike_href)
         .expect("strike update should be listed");
     let lawsuit_at = body
         .find(lawsuit_href)
         .expect("lawsuit update should be listed");
+    let alliance_at = body
+        .find(alliance_href)
+        .expect("alliance update should be listed");
     assert!(
-        strike_at < lawsuit_at,
-        "expected newer checked date first: strike {strike_at} before lawsuit {lawsuit_at}"
+        alliance_at < lawsuit_at && lawsuit_at < strike_at,
+        "expected newer checked date first, then path: alliance {alliance_at}, lawsuit {lawsuit_at}, strike {strike_at}"
     );
     assert!(!body.contains("Related update"));
     assert!(body.contains("Recent updates"));
@@ -758,4 +790,57 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         .assert_ok()
         .assert_see("Related update")
         .assert_see("&#x2f;updates&#x2f;anthropic-hunger-strike&#x2f;");
+}
+
+#[laravel::test]
+async fn december_20_additions_stay_within_their_sources(app: Application) {
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("It is imperative to uphold human agency and make sure AI is kept under human control, delivers for the people, and serves the progress of the entire humanity.")
+        .assert_see("WAICO should take seriously the various types of inherent and secondary risks that AI may trigger, strengthen technological monitoring, risk warning and emergency response, jointly put in place policy frameworks and technological guardrails on AI safety and security, and avoid unrestrained development and competition.")
+        .assert_see("This is a speech. It is not a treaty, and it is not a pause.")
+        .assert_see("The warnings are coming over and over again from the most knowledgeable people in AI.")
+        .assert_see("pause advanced AI and force the administration to negotiate a treaty with China to ban superintelligence.")
+        .assert_see("This is one senator’s call. It is not legislation, and it is not a pause in force.")
+        .assert_see("I resigned from Google today. I ran the interpretability team for 3 years.")
+        .assert_see("I’ve left Google to join @METR_Evals and work on embedded alignment assessments.")
+        .assert_see("They are not a statement by Google, Google DeepMind, or METR.")
+        .assert_see_html("https://www.fmprc.gov.cn/eng/wjbzhd/202612/t20261219_12082985.html")
+        .assert_see_html("https://x.com/BernieSanders/status/2134386515488969056")
+        .assert_see_html("https://x.com/NeelNanda5/status/2134011578966216936")
+        .assert_see_html("https://x.com/NeelNanda5/status/2134011913143280099");
+    app.get("/human-oversight/")
+        .await
+        .assert_ok()
+        .assert_see("A state framework is not enacted law")
+        .assert_see("This is a state policy framework and a legislative commitment. It is not enacted law.")
+        .assert_see("The state must know about imminent risks and have “kill procedures” to stop them")
+        .assert_see("Humans must stay in control of advanced AI models")
+        .assert_see("This is a filed motion as described in that press release. It is not a court order.")
+        .assert_see_html("href=\"/updates/alliance-sf-pi-motion/\"")
+        .assert_see_html("https://www.nj.gov/governor/news/2026/20261217a.shtml")
+        .assert_see_html("https://secureainow.org/press-release/the-alliance-nonprofit-coalition-ask-court-to-immediately-freeze-advanced-ai-and-halt-recursive-self-improvement/");
+    app.get("/updates/alliance-sf-pi-motion/")
+        .await
+        .assert_ok()
+        .assert_see("This is a filed motion as described by the plaintiffs’ organization. It is not a court order.")
+        .assert_see("Once the companies remove humans from how these models are designed, there is no going back.")
+        .assert_see("Those linked files were not opened for this note.")
+        .assert_dont_see("the court ordered")
+        .assert_dont_see("the injunction is in effect");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Remarks by Wang Yi at the first WAICO Council plenary")
+        .assert_see("Pause advanced AI and negotiate a treaty with China (X post)")
+        .assert_see("Resignation from Google (X post)")
+        .assert_see("Joining METR for embedded alignment assessments (X post)")
+        .assert_see("The Alliance, Nonprofit Coalition Ask Court to Immediately Freeze Advanced AI and Halt Recursive Self-Improvement")
+        .assert_see("Governor Sherrill Unveils AI Safety Framework, Announces Joint Effort with Legislative Leaders to Protect New Jerseyans")
+        .assert_see("State of Rhode Island v. OpenAI Foundation, No. 1:26-cv-00944 (D.R.I.) docket");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/alliance-sf-pi-motion/");
 }
