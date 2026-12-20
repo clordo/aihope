@@ -260,6 +260,11 @@ h3 {
   letter-spacing: 1.5px;
   text-transform: uppercase;
   font-weight: 700;
+}
+.magnet-feature-copy .eyebrow {
+  color: var(--paper);
+}
+.car-magnet-copy .eyebrow {
   color: var(--ink);
 }
 .magnet-feature-copy h2,
@@ -1035,6 +1040,7 @@ dd {
     color: black;
     padding-block: 24px;
   }
+  .magnet-feature-copy .eyebrow,
   .magnet-feature-copy h2,
   .magnet-feature-copy p,
   .magnet-feature-copy a:not(.button),
