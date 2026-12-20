@@ -46,6 +46,15 @@ pub fn routes(route: &mut Router) {
             include_bytes!("../../public/media/social-card-1200x630.png").as_slice(),
         )
     });
+    route.get("/media/car-magnet.jpg", async || {
+        (
+            [
+                ("content-type", "image/jpeg"),
+                ("content-disposition", "inline; filename=\"car-magnet.jpg\""),
+            ],
+            include_bytes!("../../public/media/car-magnet.jpg").as_slice(),
+        )
+    });
     route.get("/media/prevent-extinction-a4.pdf", async || {
         (
             [

@@ -859,8 +859,19 @@ async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(
         .assert_see("Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.")
         .assert_see_html(listing)
         .assert_see_html("id=\"car-magnet\"")
+        .assert_see_html("/media/car-magnet.jpg")
+        .assert_see_html("width=\"1200\"")
+        .assert_see_html("height=\"1200\"")
+        .assert_see_html("loading=\"lazy\"")
+        .assert_see("Blue 10 × 3 in car magnet reading KEEP HUMANS IN CONTROL OF AI and AIHOPE.FYI on the rear of a car.")
+        .assert_see("A blue 10 × 3 in car magnet reads “KEEP HUMANS IN CONTROL OF AI.”")
+        .assert_see("It is a car magnet, not an adhesive sticker.")
         .assert_dont_see("decal")
         .assert_dont_see("car sticker");
+    app.get("/media/car-magnet.jpg")
+        .await
+        .assert_ok()
+        .assert_header("content-type", "image/jpeg");
     app.get("/contribute/")
         .await
         .assert_ok()
