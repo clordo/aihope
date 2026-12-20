@@ -913,17 +913,24 @@ async fn the_header_keeps_one_nav_and_a_mobile_menu_control(app: Application) {
     for (path, current) in pages {
         let body = app.get(path).await.assert_ok().text();
         assert_eq!(
-            body.matches("<nav aria-label=\"Navigation\">").count(),
+            body.matches("<nav id=\"primary-nav\" aria-label=\"Navigation\">")
+                .count(),
             1,
             "{path} should keep one primary navigation landmark"
         );
         assert!(
-            body.contains("<details class=\"site-nav\">"),
-            "{path} should include the mobile menu disclosure"
+            body.contains(
+                "<button type=\"button\" class=\"nav-toggle\" aria-expanded=\"false\" aria-controls=\"primary-nav\" aria-label=\"Menu\">"
+            ),
+            "{path} should include the mobile menu button"
         );
         assert!(
-            body.contains("<summary class=\"nav-toggle\" aria-label=\"Menu\">"),
-            "{path} should label the menu button"
+            body.contains("<nav id=\"primary-nav\" aria-label=\"Navigation\">"),
+            "{path} should keep the primary nav id"
+        );
+        assert!(
+            !body.contains("<details class=\"site-nav\">"),
+            "{path} should not hide desktop nav behind a closed disclosure"
         );
         assert_eq!(
             body.matches("class=\"nav-toggle\"").count(),
@@ -931,7 +938,7 @@ async fn the_header_keeps_one_nav_and_a_mobile_menu_control(app: Application) {
             "{path} should not duplicate the menu control"
         );
         let nav_start = body
-            .find("<nav aria-label=\"Navigation\">")
+            .find("<nav id=\"primary-nav\" aria-label=\"Navigation\">")
             .expect("primary nav should be present");
         let nav = &body[nav_start
             ..nav_start
@@ -974,7 +981,14 @@ async fn the_header_keeps_one_nav_and_a_mobile_menu_control(app: Application) {
         .await
         .assert_ok()
         .assert_see(".nav-toggle")
-        .assert_see("::-webkit-details-marker")
         .assert_see(".nav-toggle-icon")
-        .assert_see("content-visibility: visible");
+        .assert_see("html.nav-ready")
+        .assert_see("data-nav-open")
+        .assert_dont_see("::details-content");
+    app.get("/assets/site.js")
+        .await
+        .assert_ok()
+        .assert_see("nav-ready")
+        .assert_see("aria-expanded")
+        .assert_see("Escape");
 }
