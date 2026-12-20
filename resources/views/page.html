@@ -96,7 +96,10 @@
 <a class="skip-link" href="#main">{{ site.labels.skip }}</a>
 <header class="site-header wrap">
     <a class="brand" href="/" aria-label="{{ site.name }} — {{ site.labels.home }}"><img src="/media/emblem.svg" width="42" height="42" alt=""><span>{{ site.wordmark }}</span></a>
-    <nav aria-label="{{ site.labels.menu }}">{% for item in site.nav %}<a href="{{ item.path }}"{% if page.data.path == item.path %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+    <details class="site-nav">
+        <summary class="nav-toggle" aria-label="{{ site.labels.menu_button }}"><span class="nav-toggle-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="{{ site.labels.menu }}">{% for item in site.nav %}<a href="{{ item.path }}"{% if page.data.path == item.path %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+    </details>
 </header>
 <main id="main">
 {% if page.data.hero|default(false) %}

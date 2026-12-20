@@ -76,6 +76,67 @@ input {
   flex-wrap: wrap;
   gap: 0 16px;
 }
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+.site-nav > nav {
+  display: flex;
+}
+.nav-toggle {
+  display: none;
+  list-style: none;
+  padding: 0;
+  color: var(--ink);
+}
+.nav-toggle::-webkit-details-marker,
+.nav-toggle::marker {
+  display: none;
+  content: "";
+}
+.nav-toggle:hover {
+  text-decoration: none;
+}
+.nav-toggle-icon,
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.nav-toggle-icon {
+  position: relative;
+}
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.nav-toggle-icon::before {
+  top: -7px;
+}
+.nav-toggle-icon::after {
+  top: 7px;
+}
+.site-nav[open] .nav-toggle-icon {
+  background: transparent;
+}
+.site-nav[open] .nav-toggle-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.site-nav[open] .nav-toggle-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+@media (min-width: 761px) {
+  .site-nav::details-content {
+    display: contents;
+    content-visibility: visible;
+  }
+}
 nav a {
   display: inline-flex;
   align-items: center;
@@ -700,6 +761,63 @@ dd {
   .brand {
     font-size: 25px;
   }
+  .site-header {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 64px;
+    padding-block: 11px;
+    gap: 0;
+  }
+  .site-header:has(.site-nav[open]) {
+    padding-bottom: 0;
+  }
+  .site-nav {
+    margin-left: auto;
+  }
+  .site-nav[open] {
+    flex-basis: 100%;
+    width: 100%;
+    display: block;
+  }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 10px;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    cursor: pointer;
+  }
+  .site-nav:not([open]) > nav,
+  .site-nav:not([open])::details-content {
+    display: none;
+  }
+  .site-nav[open]::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+  .site-header .site-nav[open] > nav {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: 100%;
+    margin-top: 11px;
+    border-top: 1px solid var(--line);
+  }
+  .site-header .site-nav[open] > nav a {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .site-nav[open] > nav a:last-child {
+    border-bottom: 0;
+  }
   .home-hero {
     grid-template-columns: 1fr;
     padding-block: 35px 40px;
@@ -819,6 +937,7 @@ dd {
 }
 @media print {
   .site-header nav,
+  .nav-toggle,
   .site-footer,
   .editorial-actions {
     display: none;
