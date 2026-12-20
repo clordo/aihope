@@ -617,6 +617,22 @@ dd {
   font-size: 15px;
   user-select: all;
 }
+.car-magnet {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.car-magnet h2 {
+  margin-top: 0;
+}
+.car-magnet p,
+.magnet-note {
+  text-wrap: pretty;
+}
+.magnet-note {
+  margin: 36px 0 0;
+  max-width: 760px;
+}
 .site-footer {
   border-top: 1px solid var(--line);
   padding-block: 28px 24px;
@@ -758,6 +774,13 @@ dd {
   .poster-card > img {
     max-width: 350px;
     justify-self: center;
+  }
+  .car-magnet {
+    margin-top: 36px;
+    padding-top: 28px;
+  }
+  .magnet-note {
+    margin-top: 28px;
   }
   .footer-bottom {
     align-items: flex-start;
