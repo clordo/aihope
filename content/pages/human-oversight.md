@@ -3,7 +3,7 @@ id: human-oversight
 kind: page
 title: What does human oversight mean?
 published: true
-checked: '2026-12-18'
+checked: '2026-12-20'
 path: /human-oversight/
 description: People need the information, time and authority to stop an AI system.
 layout: article
@@ -37,6 +37,9 @@ sources:
 - kelly-independent-ai-examiner-text
 - kelly-defense-ai-accountability-text
 - ri-ag-ai-lawsuit-complaint
+- courtlistener-four-states-docket
+- nj-governor-ai-framework-2026
+- alliance-sf-pi-motion-release
 ---
 
 Having a person somewhere in the process is not enough. Meaningful oversight means people can understand what is proposed, question the evidence, and stop the next step.
@@ -79,8 +82,14 @@ On December 16, 2026, Rep. Lori Trahan released a discussion draft that [her off
 
 On December 16, 2026, Sen. Mark Kelly’s office said he introduced three bills. [The announcement](source:kelly-frontier-ai-bills) names the AI Risk Assessment and Safety Act, the Independent AI Examiner Act, and the Defense AI Accountability Act. It says the bills “provide independent examiners with an “emergency brake” to pause the testing or internal use of models found to pose imminent safety risks.” The background says the Independent AI Examiner Act would “Give examiners an emergency brake to pause the training or internal use of a model that poses an urgent national security threat. The Commerce Secretary must sign off within 72 hours, and any pause longer than 14 days needs a court’s approval.” Those sentences are the office’s summary. The [examiner text](source:kelly-independent-ai-examiner-text) is unnumbered. Its short title is “Independent Artificial Intelligence Examiner Act.” The text defines “Secretary” as the Secretary of Commerce. It says the examiner-in-charge or the Under Secretary “may issue a written halt directive requiring a covered developer to suspend a specific training run, evaluation, or internal deployment of a covered model, including automated artificial intelligence research and development,” if that official determines that the activity presents a national security risk described in the bill and that “delay in suspending the activity would materially increase that risk.” A directive “shall lapse 72 hours after issuance.” It “may remain in effect for not more than 14 days after issuance only if the Secretary confirms the directive in writing or the directive was issued by the Secretary under paragraph (1)(B).” If the Attorney General files a petition for an extension before the directive expires, “the directive shall remain in effect until the court rules on the petition for extension.” A United States district court may extend it when the court finds that the conditions for it continue. The [risk-assessment text](source:kelly-ai-risk-assessment-text) short title is “Artificial Intelligence Risk Assessment and Safety Act.” The [defense text](source:kelly-defense-ai-accountability-text) short title is “Defense AI Accountability Act of 2026.” Those files are unnumbered too. No bill number appears in the release or the texts, so none is stated here. These are introduced bills. They are not enacted. A press release is not enactment.
 
+## A state framework is not enacted law
+
+On December 17, 2026, the [Office of the Governor of New Jersey](source:nj-governor-ai-framework-2026) said Governor Mikie Sherrill unveiled an AI safety framework and, with Senate President Scutari and Assembly Speaker Coughlin, announced a joint effort to translate those principles into comprehensive policy action. The release says: “The framework outlines five principles that contain and address the serious risks posed by powerful frontier AI models: 1. The state must know about imminent risks and have “kill procedures” to stop them, 2. Big tech must pay when they cause harm, 3. Humans must stay in control of advanced AI models, 4. Frontier companies must be subjected to independent and rigorous safety testing, and 5. The state must bolster its cybersecurity defenses to meet evolving AI threats.” It says that in the coming months the administration will work with the Legislature, as well as take executive action, to advance these principles into law. The third principle’s longer note says humans need to have their hands on the steering wheel, and that government needs visibility into frontier AI companies’ work on recursive self-improvement as well as the authority to slow down development and stop dangerous deployments. This is a state policy framework and a legislative commitment. It is not enacted law. A press release is not enactment.
+
 ## A lawsuit is not an order
 
-On December 16, 2026, four state attorneys general sued several AI companies in federal court in Rhode Island. Among other relief, the complaint asks the court to “Preliminarily and permanently enjoin Defendants from relying on AI to lead or fully replace humans in developing High-Risk AI unless and until Defendants establish that such practices do not pose a meaningful risk to public safety.” A lawsuit is a request to a court, not a law or an order. [Read the update](/updates/four-states-ai-lawsuit/).
+On December 16, 2026, four state attorneys general sued several AI companies in federal court in Rhode Island. Among other relief, the complaint asks the court to “Preliminarily and permanently enjoin Defendants from relying on AI to lead or fully replace humans in developing High-Risk AI unless and until Defendants establish that such practices do not pose a meaningful risk to public safety.” A lawsuit is a request to a court, not a law or an order. As checked on December 20, 2026, the [federal court docket](source:courtlistener-four-states-docket) says responses to the preliminary-injunction motion are due December 30, 2026. [Read the update](/updates/four-states-ai-lawsuit/).
+
+On December 17, 2026, [The Alliance for Secure AI](source:alliance-sf-pi-motion-release) said a nonprofit coalition asked the Superior Court of California, County of San Francisco, for a preliminary injunction. The release says the plaintiffs ask the court to block further development or deployment of AI models more capable than each company’s most capable model as of their Nov. 12, 2026 complaint, and to halt further automation of AI research and development, known as recursive self-improvement. This is a filed motion as described in that press release. It is not a court order. [Read the update](/updates/alliance-sf-pi-motion/).
 
 [What is RSI?](/what-is-rsi/) · [Read the independent safety assessment](source:international-report)
