@@ -40,6 +40,7 @@ footer:
 labels:
   skip: Skip to content
   menu: Navigation
+  menu_button: Menu
   primary: What is RSI?
   watch: Featured video
   all_videos: Browse all videos

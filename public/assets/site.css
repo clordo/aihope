@@ -76,6 +76,56 @@ input {
   flex-wrap: wrap;
   gap: 0 16px;
 }
+.nav-toggle {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.nav-toggle-icon,
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.nav-toggle-icon {
+  position: relative;
+}
+.nav-toggle-icon::before,
+.nav-toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.nav-toggle-icon::before {
+  top: -7px;
+}
+.nav-toggle-icon::after {
+  top: 7px;
+}
+.site-header[data-nav-open] .nav-toggle-icon {
+  background: transparent;
+}
+.site-header[data-nav-open] .nav-toggle-icon::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+.site-header[data-nav-open] .nav-toggle-icon::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+@media (min-width: 761px) {
+  .nav-toggle {
+    display: none;
+  }
+  .site-header nav {
+    display: flex;
+  }
+}
 nav a {
   display: inline-flex;
   align-items: center;
@@ -700,6 +750,57 @@ dd {
   .brand {
     font-size: 25px;
   }
+  .site-header {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .site-header nav {
+    width: 100%;
+  }
+  html.nav-ready .site-header {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 64px;
+    padding-block: 11px;
+    gap: 0;
+  }
+  html.nav-ready .site-header[data-nav-open] {
+    padding-bottom: 0;
+  }
+  html.nav-ready .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 10px;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+  }
+  html.nav-ready .site-header:not([data-nav-open]) nav {
+    display: none;
+  }
+  html.nav-ready .site-header[data-nav-open] nav {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: 100%;
+    margin-top: 11px;
+    border-top: 1px solid var(--line);
+  }
+  html.nav-ready .site-header[data-nav-open] nav a {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  html.nav-ready .site-header[data-nav-open] nav a:last-child {
+    border-bottom: 0;
+  }
   .home-hero {
     grid-template-columns: 1fr;
     padding-block: 35px 40px;
@@ -819,6 +920,7 @@ dd {
 }
 @media print {
   .site-header nav,
+  .nav-toggle,
   .site-footer,
   .editorial-actions {
     display: none;

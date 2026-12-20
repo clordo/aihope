@@ -899,3 +899,96 @@ async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(
         .assert_dont_see("decal")
         .assert_dont_see("car sticker");
 }
+
+#[laravel::test]
+async fn the_header_keeps_one_nav_and_a_mobile_menu_control(app: Application) {
+    let pages = [
+        ("/", None),
+        ("/what-is-rsi/", Some("/what-is-rsi/")),
+        ("/videos/", Some("/videos/")),
+        ("/on-the-record/", Some("/on-the-record/")),
+        ("/posters/", Some("/posters/")),
+        ("/updates/", Some("/updates/")),
+    ];
+    for (path, current) in pages {
+        let body = app.get(path).await.assert_ok().text();
+        assert_eq!(
+            body.matches("<nav id=\"primary-nav\" aria-label=\"Navigation\">")
+                .count(),
+            1,
+            "{path} should keep one primary navigation landmark"
+        );
+        assert!(
+            body.contains(
+                "<button type=\"button\" class=\"nav-toggle\" aria-expanded=\"false\" aria-controls=\"primary-nav\" aria-label=\"Menu\">"
+            ),
+            "{path} should include the mobile menu button"
+        );
+        assert!(
+            body.contains("<nav id=\"primary-nav\" aria-label=\"Navigation\">"),
+            "{path} should keep the primary nav id"
+        );
+        assert!(
+            !body.contains("<details class=\"site-nav\">"),
+            "{path} should not hide desktop nav behind a closed disclosure"
+        );
+        assert_eq!(
+            body.matches("class=\"nav-toggle\"").count(),
+            1,
+            "{path} should not duplicate the menu control"
+        );
+        let nav_start = body
+            .find("<nav id=\"primary-nav\" aria-label=\"Navigation\">")
+            .expect("primary nav should be present");
+        let nav = &body[nav_start
+            ..nav_start
+                + body[nav_start..]
+                    .find("</nav>")
+                    .expect("primary nav should close")];
+        for (href, label) in [
+            ("&#x2f;what-is-rsi&#x2f;", "What is RSI?"),
+            ("&#x2f;videos&#x2f;", "Videos"),
+            ("&#x2f;on-the-record&#x2f;", "On the record"),
+            ("&#x2f;posters&#x2f;", "Posters"),
+            ("&#x2f;updates&#x2f;", "Newsletter"),
+        ] {
+            assert!(
+                nav.contains(&format!("href=\"{href}\"")),
+                "{path} should keep the {label} nav link"
+            );
+            assert!(
+                nav.contains(label),
+                "{path} should keep the {label} nav label"
+            );
+        }
+        match current {
+            Some(current_path) => {
+                let escaped = current_path.replace('/', "&#x2f;");
+                let marker = format!("href=\"{escaped}\" aria-current=\"page\"");
+                assert_eq!(
+                    body.matches(&marker).count(),
+                    1,
+                    "{path} should mark {current_path} as the current page once"
+                );
+            }
+            None => assert!(
+                !body.contains("aria-current=\"page\""),
+                "the homepage should not mark a primary nav item as current"
+            ),
+        }
+    }
+    app.get("/assets/site.css")
+        .await
+        .assert_ok()
+        .assert_see(".nav-toggle")
+        .assert_see(".nav-toggle-icon")
+        .assert_see("html.nav-ready")
+        .assert_see("data-nav-open")
+        .assert_dont_see("::details-content");
+    app.get("/assets/site.js")
+        .await
+        .assert_ok()
+        .assert_see("nav-ready")
+        .assert_see("aria-expanded")
+        .assert_see("Escape");
+}
