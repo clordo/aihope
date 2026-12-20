@@ -805,7 +805,7 @@ async fn december_20_additions_stay_within_their_sources(app: Application) {
         .assert_see("This is one senator’s call. It is not legislation, and it is not a pause in force.")
         .assert_see("I resigned from Google today. I ran the interpretability team for 3 years.")
         .assert_see("I’ve left Google to join @METR_Evals and work on embedded alignment assessments.")
-        .assert_see("They are not a statement by Google, Google DeepMind, or METR.")
+        .assert_see("These posts are Nanda’s own account of the resignation and the move to METR.")
         .assert_see_html("https://www.fmprc.gov.cn/eng/wjbzhd/202612/t20261219_12082985.html")
         .assert_see_html("https://x.com/BernieSanders/status/2134386515488969056")
         .assert_see_html("https://x.com/NeelNanda5/status/2134011578966216936")
