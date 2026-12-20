@@ -4,7 +4,26 @@
             <div class="prose hero-intro">{{ page.html|safe }}</div>
             <div class="button-row"><a class="button" href="/what-is-rsi/">{{ site.labels.primary }} →</a><a href="#get-involved">{{ site.labels.involved }} ↓</a></div>
         </div>
-        <a class="hero-art" href="/posters/"><img src="/media/prevent-extinction.svg" alt="{{ records['prevent-extinction'].data.alt }}" width="480" height="680" fetchpriority="high"></a>
+        <a class="hero-art" href="/share/"><img src="/media/prevent-extinction.svg" alt="{{ records['prevent-extinction'].data.alt }}" width="480" height="680" fetchpriority="high"></a>
+    </section>
+    <section class="magnet-feature" id="car-magnet" aria-labelledby="magnet-feature-title">
+        <div class="wrap magnet-feature-grid">
+            <a class="magnet-feature-photo" href="{{ site.labels.magnet_url }}">
+                <img src="/media/car-magnet.jpg" alt="{{ site.labels.magnet_alt }}" width="1200" height="1200">
+            </a>
+            <div class="magnet-feature-copy">
+                <p class="eyebrow">{{ site.labels.magnet_eyebrow }}</p>
+                <h2 id="magnet-feature-title">{{ site.labels.magnet_home_heading }}</h2>
+                <p>{{ site.labels.magnet_body }}</p>
+                <p class="magnet-spec">{{ site.labels.magnet_spec }}</p>
+                <div class="magnet-cta">
+                    <a class="button button-magnet" href="{{ site.labels.magnet_url }}">{{ site.labels.magnet_cta }}</a>
+                    <span class="magnet-price">{{ site.labels.magnet_price }}</span>
+                </div>
+                <p class="magnet-support">{{ site.labels.magnet_support }}</p>
+                <p class="magnet-print"><a href="/share/#printable-posters">{{ site.labels.magnet_print }}</a></p>
+            </div>
+        </div>
     </section>
     <section class="home-section wrap featured" id="watch" aria-labelledby="watch-title">
         {{ video(records[page.data.video], true) }}
@@ -52,7 +71,6 @@
                 {% endfor %}
             </div>
         </div>
-        <p class="magnet-note">{{ site.labels.magnet_note }} <a href="/posters/#car-magnet">{{ site.labels.magnet_link }}</a>. {{ site.labels.magnet_support }}</p>
     </section>
     <section class="home-section wrap reading-section" aria-labelledby="reading-title">
         <div><h2 id="reading-title">{{ site.labels.read }}</h2><ul class="reading-list">{% for source in sources if source.data.home|default(false) %}<li><a href="{{ source.data.url }}">{{ source.data.home_label|default(source.data.title) }}</a></li>{% endfor %}</ul></div>

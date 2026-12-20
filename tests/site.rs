@@ -86,7 +86,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/human-oversight/",
         "/prevent-extinction/",
         "/on-the-record/",
-        "/posters/",
+        "/share/",
         "/updates/",
         "/about/",
         "/contribute/",
@@ -162,7 +162,7 @@ async fn the_site_offers_watch_links_without_loading_youtube(app: Application) {
         .await
         .assert_ok()
         .assert_see("youtube-nocookie.com");
-    app.get("/posters/")
+    app.get("/share/")
         .await
         .assert_ok()
         .assert_see("Anyone may reuse")
@@ -189,9 +189,17 @@ async fn old_pages_redirect_to_the_simplified_content(app: Application) {
     ] {
         app.get(path).await.assert_redirect_to(destination);
     }
+    for path in ["/posters/", "/posters"] {
+        app.get(path)
+            .await
+            .assert_status(301)
+            .assert_redirect_to("/share/");
+    }
     app.get("/sitemap.xml")
         .await
         .assert_ok()
+        .assert_see("/share/")
+        .assert_dont_see("/posters/")
         .assert_dont_see("/proposal/")
         .assert_dont_see("/faq/")
         .assert_dont_see("/learn/")
@@ -308,7 +316,7 @@ async fn verified_petitions_are_linked_without_stale_or_draft_claims(app: Applic
         )
         .assert_see("Testimony of Chris Painter (METR), Rogue AI hearing")
         .assert_see("Humans in Control Incorporated");
-    app.get("/posters/")
+    app.get("/share/")
         .await
         .assert_ok()
         .assert_see("Prevent Extinction")
@@ -556,7 +564,7 @@ async fn the_social_card_is_an_inline_png_on_every_page(app: Application) {
             "content-disposition",
             "inline; filename=\"social-card-1200x630.png\"",
         );
-    for path in ["/", "/what-is-rsi/", "/posters/", "/about/"] {
+    for path in ["/", "/what-is-rsi/", "/share/", "/about/"] {
         app.get(path)
             .await
             .assert_ok()
@@ -847,27 +855,39 @@ async fn december_20_additions_stay_within_their_sources(app: Application) {
 
 #[laravel::test]
 async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(app: Application) {
-    let listing = "https://yourtorstore.etsy.com/listing/4644818750";
-    app.get("/posters/")
+    let listing = "https:&#x2f;&#x2f;yourtorstore.etsy.com&#x2f;listing&#x2f;4644818750";
+    let markdown_listing = "https://yourtorstore.etsy.com/listing/4644818750";
+    app.get("/share/")
         .await
         .assert_ok()
-        .assert_see("Car magnet")
+        .assert_see("Share")
+        .assert_see("Ways to put “Keep humans in control of AI” in front of more people: a car magnet, and printable posters you can download and share.")
+        .assert_see("CAR MAGNET")
+        .assert_see("Keep humans in control of AI")
         .assert_see("car magnet")
         .assert_see("10 × 3")
         .assert_see("$9.99")
         .assert_see("KEEP HUMANS IN CONTROL OF AI")
+        .assert_see("Get the car magnet")
         .assert_see("Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.")
+        .assert_see("Printable posters")
+        .assert_see("Prevent Extinction")
+        .assert_see("Anyone may reuse")
         .assert_see_html(listing)
         .assert_see_html("id=\"car-magnet\"")
+        .assert_see_html("id=\"printable-posters\"")
         .assert_see_html("/media/car-magnet.jpg")
+        .assert_see("prevent-extinction.svg")
+        .assert_see("Download Original SVG")
         .assert_see_html("width=\"1200\"")
         .assert_see_html("height=\"1200\"")
-        .assert_see_html("loading=\"lazy\"")
         .assert_see("Blue 10 × 3 in car magnet reading KEEP HUMANS IN CONTROL OF AI and AIHOPE.FYI on the rear of a car.")
-        .assert_see("A blue 10 × 3 in car magnet reads “KEEP HUMANS IN CONTROL OF AI.”")
-        .assert_see("It is a car magnet, not an adhesive sticker.")
+        .assert_see("A blue 10 × 3 in car magnet reads “KEEP HUMANS IN CONTROL OF AI,” with the Human Oversight emblem and AIHOPE.FYI.")
+        .assert_see_html("tormiller.net")
+        .assert_dont_see("adhesive sticker")
         .assert_dont_see("decal")
-        .assert_dont_see("car sticker");
+        .assert_dont_see("car sticker")
+        .assert_dont_see("See the car magnet on Etsy");
     app.get("/media/car-magnet.jpg")
         .await
         .assert_ok()
@@ -879,19 +899,31 @@ async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(
         .assert_see("10 × 3")
         .assert_see("$9.99")
         .assert_see("Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.")
-        .assert_see_html(listing)
+        .assert_see_html(markdown_listing)
+        .assert_see("/share/#car-magnet")
+        .assert_dont_see("adhesive sticker")
         .assert_dont_see("decal")
-        .assert_dont_see("car sticker");
+        .assert_dont_see("car sticker")
+        .assert_dont_see("posters page");
     app.get("/")
         .await
         .assert_ok()
+        .assert_see("CAR MAGNET")
+        .assert_see("Put the message on your car.")
         .assert_see("car magnet")
         .assert_see("10 × 3")
-        .assert_see("Buying it helps pay to keep aihope.fyi online.")
-        .assert_see("posters page")
-        .assert_see_html("href=\"/posters/#car-magnet\"")
+        .assert_see("$9.99")
+        .assert_see("Get the car magnet")
+        .assert_see("Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.")
+        .assert_see("Prefer print? Download the free printable posters")
+        .assert_see_html(listing)
+        .assert_see("/share/#printable-posters")
+        .assert_see_html("/media/car-magnet.jpg")
+        .assert_dont_see("adhesive sticker")
         .assert_dont_see("decal")
-        .assert_dont_see("car sticker");
+        .assert_dont_see("car sticker")
+        .assert_dont_see("posters page")
+        .assert_dont_see_html("href=\"/posters/");
     app.get("/privacy/")
         .await
         .assert_ok()
@@ -907,7 +939,7 @@ async fn the_header_keeps_one_nav_and_a_mobile_menu_control(app: Application) {
         ("/what-is-rsi/", Some("/what-is-rsi/")),
         ("/videos/", Some("/videos/")),
         ("/on-the-record/", Some("/on-the-record/")),
-        ("/posters/", Some("/posters/")),
+        ("/share/", Some("/share/")),
         ("/updates/", Some("/updates/")),
     ];
     for (path, current) in pages {
@@ -949,7 +981,7 @@ async fn the_header_keeps_one_nav_and_a_mobile_menu_control(app: Application) {
             ("&#x2f;what-is-rsi&#x2f;", "What is RSI?"),
             ("&#x2f;videos&#x2f;", "Videos"),
             ("&#x2f;on-the-record&#x2f;", "On the record"),
-            ("&#x2f;posters&#x2f;", "Posters"),
+            ("&#x2f;share&#x2f;", "Share"),
             ("&#x2f;updates&#x2f;", "Newsletter"),
         ] {
             assert!(

@@ -7,6 +7,7 @@ pub fn routes(route: &mut Router) {
         ("/learn", "/#watch"),
         ("/act", "/#get-involved"),
         ("/policy/sanders-casar", "/sources/#senate-text"),
+        ("/posters", "/share/"),
     ] {
         route.permanent_redirect(old, destination);
     }
