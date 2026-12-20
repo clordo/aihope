@@ -21,4 +21,4 @@ To edit text, use “Edit this page” below, change the Markdown and submit a p
 
 You may reuse, adapt and share Tor Miller’s artwork. Please credit aihope.fyi; extra artist credit to [Tor Miller](https://tormiller.net/) is appreciated.
 
-A blue 10 × 3 in car magnet reads “KEEP HUMANS IN CONTROL OF AI.” It is a car magnet, not an adhesive sticker. The price is $9.99. Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research. [See the car magnet on Etsy](https://yourtorstore.etsy.com/listing/4644818750), or read the note on the [posters page](/posters/#car-magnet).
+A blue 10 × 3 in car magnet reads “KEEP HUMANS IN CONTROL OF AI.” The price is $9.99. Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research. [Get the car magnet](https://yourtorstore.etsy.com/listing/4644818750), or see it on the [Share page](/share/#car-magnet).

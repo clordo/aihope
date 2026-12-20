@@ -24,8 +24,8 @@ nav:
   path: /videos/
 - label: On the record
   path: /on-the-record/
-- label: Posters
-  path: /posters/
+- label: Share
+  path: /share/
 - label: Newsletter
   path: /updates/
 footer:
@@ -75,11 +75,20 @@ labels:
   download: Download
   rights: Reuse
   copy_caption: Suggested caption
-  poster_collection: Posters
+  poster_collection: Printable posters
   poster_note: The original artwork, ready to download as SVG, PNG or PDF.
-  magnet_note: A blue 10 × 3 in car magnet is on the
-  magnet_link: posters page
-  magnet_support: Buying it helps pay to keep aihope.fyi online.
+  printable_posters: Printable posters
+  magnet_eyebrow: CAR MAGNET
+  magnet_home_heading: Put the message on your car.
+  magnet_share_heading: Keep humans in control of AI
+  magnet_body: A blue 10 × 3 in car magnet reads “KEEP HUMANS IN CONTROL OF AI,” with the Human Oversight emblem and AIHOPE.FYI.
+  magnet_spec: 10 × 3 in
+  magnet_cta: Get the car magnet
+  magnet_price: $9.99
+  magnet_url: https://yourtorstore.etsy.com/listing/4644818750
+  magnet_alt: Blue 10 × 3 in car magnet reading KEEP HUMANS IN CONTROL OF AI and AIHOPE.FYI on the rear of a car.
+  magnet_support: Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.
+  magnet_print: Prefer print? Download the free printable posters →
   video_privacy: YouTube connects only when you choose to play a video.
   record_note: Quotes about AI, human control and slowing down.
   upcoming_empty: No upcoming events listed.

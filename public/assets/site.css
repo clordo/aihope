@@ -2,6 +2,7 @@
   --paper: #faf7ef;
   --ink: #13299a;
   --orange: #ff6938;
+  --ink-dark: #171717;
   --text: #272a30;
   --muted: #595b61;
   --line: #d4d3cc;
@@ -184,6 +185,13 @@ h3 {
 .hero-intro {
   max-width: 620px;
 }
+.hero-intro p,
+.page-description,
+.magnet-feature-copy p,
+.car-magnet-copy p,
+.magnet-support {
+  text-wrap: pretty;
+}
 .hero-intro p {
   margin-bottom: 20px;
 }
@@ -214,6 +222,116 @@ h3 {
 }
 .button:hover {
   text-decoration: underline;
+}
+.button-magnet {
+  background: var(--orange);
+  color: var(--ink-dark);
+}
+.magnet-feature {
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: 52px 56px;
+}
+.magnet-feature-grid,
+.car-magnet {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 48px 60px;
+  align-items: center;
+}
+.magnet-feature-photo,
+.car-magnet-photo {
+  display: block;
+  text-decoration: none;
+}
+.magnet-feature-photo img,
+.car-magnet-photo img {
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.magnet-feature-photo img {
+  border-color: #faf7ef55;
+  background: var(--paper);
+}
+.magnet-feature-copy .eyebrow,
+.car-magnet-copy .eyebrow {
+  margin: 0 0 14px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.magnet-feature-copy .eyebrow {
+  color: var(--paper);
+}
+.car-magnet-copy .eyebrow {
+  color: var(--ink);
+}
+.magnet-feature-copy h2,
+.magnet-feature-copy p,
+.magnet-feature-copy a:not(.button) {
+  color: var(--paper);
+}
+.magnet-feature-copy h2,
+.car-magnet-copy h2 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 3.4vw, 40px);
+  letter-spacing: -0.8px;
+  text-wrap: balance;
+}
+.magnet-feature-copy p,
+.car-magnet-copy p {
+  margin-bottom: 16px;
+}
+.magnet-spec {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.magnet-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 18px;
+  margin: 4px 0 18px;
+}
+.magnet-price {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-dark);
+}
+.magnet-feature .magnet-price {
+  color: var(--paper);
+}
+.magnet-support,
+.magnet-print {
+  max-width: 42rem;
+}
+.magnet-print {
+  margin-bottom: 0;
+}
+.magnet-feature :focus-visible {
+  outline-color: var(--paper);
+}
+.car-magnet {
+  margin: 8px 0 0;
+}
+.car-magnet-copy h2 {
+  color: var(--ink);
+}
+.poster-collection {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.poster-collection > h2 {
+  margin-bottom: 28px;
 }
 .home-section {
   border-top: 1px solid var(--line);
@@ -637,12 +755,17 @@ dd {
   border: 1px solid var(--line);
   width: 100%;
 }
-.poster-card h2 {
-  font-size: 32px;
+.poster-card p {
+  text-wrap: pretty;
 }
 .poster-card h3 {
   font-size: 20px;
   margin-top: 27px;
+}
+.poster-card h3:first-child {
+  font-size: 32px;
+  margin-top: 0;
+  margin-bottom: 16px;
 }
 .downloads {
   list-style: none;
@@ -666,35 +789,6 @@ dd {
   margin-left: 0;
   font-size: 15px;
   user-select: all;
-}
-.car-magnet {
-  display: grid;
-  grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
-  gap: 60px;
-  margin-top: 48px;
-  padding-top: 36px;
-  border-top: 1px solid var(--line);
-  align-items: start;
-}
-.car-magnet-photo {
-  display: block;
-  text-decoration: none;
-}
-.car-magnet-photo img {
-  border: 1px solid var(--line);
-  width: 100%;
-}
-.car-magnet h2 {
-  margin-top: 0;
-  font-size: 32px;
-}
-.car-magnet p,
-.magnet-note {
-  text-wrap: pretty;
-}
-.magnet-note {
-  margin: 36px 0 0;
-  max-width: 760px;
 }
 .site-footer {
   border-top: 1px solid var(--line);
@@ -806,6 +900,24 @@ dd {
     padding-block: 35px 40px;
     gap: 30px;
   }
+  .magnet-feature {
+    padding-block: 36px 40px;
+  }
+  .magnet-feature-grid,
+  .car-magnet {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .magnet-feature-photo,
+  .car-magnet-photo {
+    max-width: 420px;
+    justify-self: center;
+    width: 100%;
+  }
+  .poster-collection {
+    margin-top: 36px;
+    padding-top: 28px;
+  }
   .home-hero h1 {
     font-size: clamp(39px, 8.4vw, 58px);
     letter-spacing: -1.8px;
@@ -889,19 +1001,6 @@ dd {
     max-width: 350px;
     justify-self: center;
   }
-  .car-magnet {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    margin-top: 36px;
-    padding-top: 28px;
-  }
-  .car-magnet-photo {
-    max-width: 350px;
-    justify-self: center;
-  }
-  .magnet-note {
-    margin-top: 28px;
-  }
   .footer-bottom {
     align-items: flex-start;
     flex-direction: column;
@@ -935,5 +1034,17 @@ dd {
   }
   .video-grid {
     grid-template-columns: 1fr 1fr;
+  }
+  .magnet-feature {
+    background: white;
+    color: black;
+    padding-block: 24px;
+  }
+  .magnet-feature-copy .eyebrow,
+  .magnet-feature-copy h2,
+  .magnet-feature-copy p,
+  .magnet-feature-copy a:not(.button),
+  .magnet-feature .magnet-price {
+    color: black;
   }
 }
