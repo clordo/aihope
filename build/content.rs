@@ -491,6 +491,15 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
     let original = records.clone();
     for record in records.values_mut().filter(|r| published(r)) {
         record.html = render_markdown(record, &original)?;
+        if record.data["kind"] == "page"
+            && let Some(after) = record.data["after"]
+                .as_str()
+                .filter(|s| !s.trim().is_empty())
+        {
+            let mut after_record = record.clone();
+            after_record.body = after.to_owned();
+            record.data["after_html"] = json!(render_markdown(&after_record, &original)?);
+        }
         if record.data["kind"] != "settings" {
             let reviewed =
                 NaiveDate::parse_from_str(required(record, "checked")?, "%Y-%m-%d").unwrap();

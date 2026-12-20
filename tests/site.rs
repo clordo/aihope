@@ -844,3 +844,47 @@ async fn december_20_additions_stay_within_their_sources(app: Application) {
         .assert_ok()
         .assert_see("https://aihope.fyi/updates/alliance-sf-pi-motion/");
 }
+
+#[laravel::test]
+async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(app: Application) {
+    let listing = "https://yourtorstore.etsy.com/listing/4644818750";
+    app.get("/posters/")
+        .await
+        .assert_ok()
+        .assert_see("Car magnet")
+        .assert_see("car magnet")
+        .assert_see("10 × 3")
+        .assert_see("$9.99")
+        .assert_see("KEEP HUMANS IN CONTROL OF AI")
+        .assert_see("Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.")
+        .assert_see_html(listing)
+        .assert_see_html("id=\"car-magnet\"")
+        .assert_dont_see("decal")
+        .assert_dont_see("car sticker");
+    app.get("/contribute/")
+        .await
+        .assert_ok()
+        .assert_see("car magnet")
+        .assert_see("10 × 3")
+        .assert_see("$9.99")
+        .assert_see("Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.")
+        .assert_see_html(listing)
+        .assert_dont_see("decal")
+        .assert_dont_see("car sticker");
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_see("car magnet")
+        .assert_see("10 × 3")
+        .assert_see("Buying it helps pay to keep aihope.fyi online.")
+        .assert_see("posters page")
+        .assert_see_html("href=\"/posters/#car-magnet\"")
+        .assert_dont_see("decal")
+        .assert_dont_see("car sticker");
+    app.get("/privacy/")
+        .await
+        .assert_ok()
+        .assert_see("The car magnet listing is on Etsy.")
+        .assert_dont_see("decal")
+        .assert_dont_see("car sticker");
+}

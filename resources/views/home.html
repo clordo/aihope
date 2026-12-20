@@ -52,6 +52,7 @@
                 {% endfor %}
             </div>
         </div>
+        <p class="magnet-note">{{ site.labels.magnet_note }} <a href="/posters/#car-magnet">{{ site.labels.magnet_link }}</a>. {{ site.labels.magnet_support }}</p>
     </section>
     <section class="home-section wrap reading-section" aria-labelledby="reading-title">
         <div><h2 id="reading-title">{{ site.labels.read }}</h2><ul class="reading-list">{% for source in sources if source.data.home|default(false) %}<li><a href="{{ source.data.url }}">{{ source.data.home_label|default(source.data.title) }}</a></li>{% endfor %}</ul></div>

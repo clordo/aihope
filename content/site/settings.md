@@ -76,6 +76,9 @@ labels:
   copy_caption: Suggested caption
   poster_collection: Posters
   poster_note: The original artwork, ready to download as SVG, PNG or PDF.
+  magnet_note: A blue 10 × 3 in car magnet is on the
+  magnet_link: posters page
+  magnet_support: Buying it helps pay to keep aihope.fyi online.
   video_privacy: YouTube connects only when you choose to play a video.
   record_note: Quotes about AI, human control and slowing down.
   upcoming_empty: No upcoming events listed.
