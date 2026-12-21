@@ -3,7 +3,7 @@ id: prevent-extinction-page
 kind: page
 title: Why talk about extinction?
 published: true
-checked: '2026-12-10'
+checked: '2026-12-21'
 path: /prevent-extinction/
 description: The concern about losing control of increasingly capable AI—and what remains uncertain.
 layout: article
@@ -14,6 +14,7 @@ sources:
 - hf-incident-jul16
 - hf-agent-timeline
 - metr-hf-investigation
+- if-anyone-builds-it
 ---
 
 Extinction means the end of humanity. The concern here is that increasingly capable AI systems could make consequential decisions faster than people can evaluate or reverse them.
@@ -33,3 +34,7 @@ The accounts disagree about why the agents did it. [OpenAI’s July 21 account](
 This was one evaluation, run with reduced safeguards. It does not establish a path to extinction.
 
 Paul Christiano, speaking only for himself on November 9, 2026, said he thinks there is a high risk of an AI takeover within three years. He defined what he meant by takeover, and in the same lecture said any number for that risk is someone’s subjective opinion. [Read the statement, including that caveat](/on-the-record/#christiano-takeover-risk).
+
+## Further reading
+
+[*If Anyone Builds It, Everyone Dies: Why Superhuman AI Would Kill Us All*](source:if-anyone-builds-it) (Little, Brown and Company, September 2025) is a book by Eliezer Yudkowsky and Nate Soares, President of the Machine Intelligence Research Institute. The authors argue that building superhuman AI with current techniques would lead to human extinction, and they argue for halting that development. This is their book-length case. It is not a measured result, a scientific consensus, or a policy already in force.

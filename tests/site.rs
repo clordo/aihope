@@ -177,7 +177,10 @@ async fn the_site_offers_watch_links_without_loading_youtube(app: Application) {
         .assert_see_html("id=\"senate-text\"")
         .assert_see("Anderson Cooper 360 transcript, December 11, 2026")
         .assert_see("within 60 days")
-        .assert_see("AI Safety Can’t Wait");
+        .assert_see("AI Safety Can’t Wait")
+        .assert_see("If Anyone Builds It, Everyone Dies: Why Superhuman AI Would Kill Us All")
+        .assert_see_html("id=\"if-anyone-builds-it\"")
+        .assert_see_html("https:&#x2f;&#x2f;www.ifanyonebuildsit.dev&#x2f;");
 }
 
 #[laravel::test]
@@ -266,7 +269,14 @@ async fn new_sourced_material_stays_attributed_and_limited(app: Application) {
         .await
         .assert_ok()
         .assert_see("does not establish a path to extinction")
-        .assert_see("rather than stealing answer keys");
+        .assert_see("rather than stealing answer keys")
+        .assert_see("Further reading")
+        .assert_see("If Anyone Builds It, Everyone Dies: Why Superhuman AI Would Kill Us All")
+        .assert_see("they argue for halting that development")
+        .assert_see(
+            "It is not a measured result, a scientific consensus, or a policy already in force.",
+        )
+        .assert_see_html("https://www.ifanyonebuildsit.dev/");
     app.get("/what-is-rsi/")
         .await
         .assert_ok()
