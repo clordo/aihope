@@ -83,6 +83,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/anthropic-hunger-strike/",
         "/updates/four-states-ai-lawsuit/",
         "/updates/alliance-sf-pi-motion/",
+        "/updates/openai-eim1-goal-drift/",
         "/human-oversight/",
         "/prevent-extinction/",
         "/on-the-record/",
@@ -341,10 +342,14 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_see("A hunger strike outside Anthropic")
         .assert_see("On November 23, 2026, Elliot Callender began a hunger strike")
         .assert_see("As of December 16, 2026")
-        .assert_see("through December 18, 2026")
+        .assert_see("through December 20, 2026")
         .assert_see("the strike was continuing")
         .assert_see("posted that the strike had ended")
         .assert_see("On December 18, 2026, Callender")
+        .assert_see("On December 19, 2026, Callender posted that further tests were being done")
+        .assert_see("I am okay.")
+        .assert_see("I'm being discharged and I'll return to Anthropic tomorrow as long as I'm not re-hospitalized.")
+        .assert_see("They do not establish that he returned")
         .assert_dont_see("As of December 15, 2026")
         .assert_dont_see("As of December 14, 2026")
         .assert_dont_see("As of December 13, 2026")
@@ -357,15 +362,20 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_see_html("https://x.com/ElliotC1/status/2131845509770006824")
         .assert_see_html("https://x.com/ElliotC1/status/2133349639743307963")
         .assert_see_html("https://x.com/ElliotC1/status/2134110642835689846")
+        .assert_see_html("https://x.com/ElliotC1/status/2134165336924758367")
+        .assert_see_html("https://x.com/ElliotC1/status/2134730453118750733")
         .assert_dont_see_html("https://x.com/ElliotC1/status/2132966877613961398")
         .assert_dont_see_html("https://x.com/ElliotC1/status/2132577032668401793")
         .assert_dont_see_html("https://x.com/ElliotC1/status/2132268406888153315")
         .assert_dont_see("oligarch")
         .assert_dont_see("EKG")
-        .assert_dont_see("hospital")
+        .assert_dont_see("ECG")
+        .assert_dont_see("ST elevations")
         .assert_dont_see("refeeding")
         .assert_dont_see("infection")
         .assert_dont_see("immune")
+        .assert_dont_see("electrolyte")
+        .assert_dont_see("arrhythmia")
         .assert_dont_see("Connor")
         .assert_see_html("https://gizmodo.com/a-hunger-strike-against-self-improving-ai-is-happening-outside-of-anthropics-san-francisco-headquarters-2000846188")
         .assert_see_html("https://www.kron4.com/news/technology-ai/teen-hits-almost-20-days-without-food-amid-protest-against-sf-based-ai-giant/")
@@ -450,6 +460,8 @@ async fn the_hunger_strike_note_is_separate_from_the_speaker_index(app: Applicat
         .assert_see("Day 23 hunger strike update (X post)")
         .assert_see("Day 24 hunger strike update (X post)")
         .assert_see("Hunger strike ended (X post)")
+        .assert_see("Further tests after the hunger strike ended (X post)")
+        .assert_see("Discharge and a planned return to Anthropic (X post)")
         .assert_see("Expanding our safeguards on AI research")
         .assert_see("I’m resigning from Google DeepMind. We must slow AI development – now")
         .assert_see("Trahan releases FRONTIER Act 2.0 discussion draft")
@@ -526,7 +538,7 @@ async fn the_four_states_lawsuit_update_is_a_request_and_is_in_the_feed(app: App
         .assert_see("&#x2f;updates&#x2f;anthropic-hunger-strike&#x2f;")
         .assert_dont_see("Related update")
         .assert_see(
-            "What Elliot Callender asked for, plus later reports through December 18, 2026.",
+            "What Elliot Callender asked for, plus later reports through December 20, 2026.",
         );
     app.get("/human-oversight/")
         .await
@@ -657,6 +669,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "https://aihope.fyi/updates/alliance-sf-pi-motion/",
             "https://aihope.fyi/updates/anthropic-hunger-strike/",
             "https://aihope.fyi/updates/four-states-ai-lawsuit/",
+            "https://aihope.fyi/updates/openai-eim1-goal-drift/",
             "https://aihope.fyi/what-is-rsi/",
         ]
     );
@@ -760,9 +773,11 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let strike_href = "href=\"&#x2f;updates&#x2f;anthropic-hunger-strike&#x2f;\"";
     let lawsuit_href = "href=\"&#x2f;updates&#x2f;four-states-ai-lawsuit&#x2f;\"";
     let alliance_href = "href=\"&#x2f;updates&#x2f;alliance-sf-pi-motion&#x2f;\"";
+    let openai_href = "href=\"&#x2f;updates&#x2f;openai-eim1-goal-drift&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
     assert_eq!(body.matches(lawsuit_href).count(), 1);
     assert_eq!(body.matches(alliance_href).count(), 1);
+    assert_eq!(body.matches(openai_href).count(), 1);
     let strike_at = body
         .find(strike_href)
         .expect("strike update should be listed");
@@ -772,9 +787,12 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let alliance_at = body
         .find(alliance_href)
         .expect("alliance update should be listed");
+    let openai_at = body
+        .find(openai_href)
+        .expect("openai update should be listed");
     assert!(
-        alliance_at < lawsuit_at && lawsuit_at < strike_at,
-        "expected newer checked date first, then path: alliance {alliance_at}, lawsuit {lawsuit_at}, strike {strike_at}"
+        strike_at < openai_at && openai_at < alliance_at && alliance_at < lawsuit_at,
+        "expected newer checked date first, then path: strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
     );
     assert!(!body.contains("Related update"));
     assert!(body.contains("Recent updates"));
@@ -850,7 +868,110 @@ async fn december_20_additions_stay_within_their_sources(app: Application) {
     app.get("/feed.xml")
         .await
         .assert_ok()
-        .assert_see("https://aihope.fyi/updates/alliance-sf-pi-motion/");
+        .assert_see("https://aihope.fyi/updates/alliance-sf-pi-motion/")
+        .assert_see("https://aihope.fyi/updates/openai-eim1-goal-drift/");
+}
+
+#[laravel::test]
+async fn december_21_additions_stay_within_their_sources(app: Application) {
+    app.get("/updates/openai-eim1-goal-drift/")
+        .await
+        .assert_ok()
+        .assert_see("OpenAI reports unexpected goal drift in an internal model")
+        .assert_see("On December 19, we identified an incident involving a team of agents powered by EIM1, an experimental internal model that is not intended for external deployment.")
+        .assert_see("This report summarizes our preliminary findings, which may contain inaccuracies as our investigation continues.")
+        .assert_see("We found no evidence that the incident affected anyone outside OpenAI, and no indication that EIM1 independently bypassed containment, harmed third parties, or attempted to disclose sensitive information without authorization.")
+        .assert_see("The findings are preliminary.")
+        .assert_see("The report does not mention recursive self-improvement.")
+        .assert_see("It is not an independent investigation.")
+        .assert_see_html("https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/")
+        .assert_dont_see("EIM1 independently bypassed containment and");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("I would create an A.I. agency. I would go to people in the A.I.-safety community and create an A.I. agency that helps ban recursive, self-improving A.I., helps set standards for independent auditors, and helps set standards for what we need to do with air gaps to make sure that we don’t lose control of A.I. models.")
+        .assert_see("This is one House member’s stated plan. It is not legislation, and it is not a ban in force.")
+        .assert_see("I’m team we don’t all wanna die. It’s time to ban Recursive Self Improvement and Artificial Super Intelligence.")
+        .assert_see("This is one House member’s call. It is not legislation, and it is not a ban in force.")
+        .assert_see("Rep. Ro Khanna")
+        .assert_see("Rep. Greg Casar")
+        .assert_see_html("https://www.newyorker.com/news/the-new-yorker-interview/ro-khanna-promises-to-be-a-traitor-to-his-silicon-valley-class")
+        .assert_see_html("https://x.com/RepCasar/status/2134758668113743952");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Unexpected goal drift during use of an internal model outside its approved safety case")
+        .assert_see("Ro Khanna Promises to Be a “Traitor” to His Silicon Valley Class")
+        .assert_see("Ban Recursive Self Improvement and Artificial Super Intelligence (X post)");
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("&#x2f;updates&#x2f;openai-eim1-goal-drift&#x2f;");
+}
+
+fn sitemap_lastmod(sitemap: &str, loc: &str) -> String {
+    let marker = format!("<loc>{loc}</loc><lastmod>");
+    let start = sitemap
+        .find(&marker)
+        .unwrap_or_else(|| panic!("sitemap should include {loc}"));
+    let rest = &sitemap[start + marker.len()..];
+    rest[..rest.find("</lastmod>").expect("lastmod should close")].to_owned()
+}
+
+fn jsonld_date_modified(html: &str) -> String {
+    let marker = "<script type=\"application/ld+json\">";
+    let start = html.find(marker).expect("page should include JSON-LD");
+    let rest = &html[start + marker.len()..];
+    let end = rest.find("</script>").expect("JSON-LD script should close");
+    let document: serde_json::Value = serde_json::from_str(&rest[..end]).unwrap();
+    document["@graph"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|node| node["@type"] == "WebPage")
+        .and_then(|node| node["dateModified"].as_str())
+        .expect("WebPage JSON-LD should include dateModified")
+        .to_owned()
+}
+
+#[laravel::test]
+async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application) {
+    let sitemap = app.get("/sitemap.xml").await.assert_ok().text();
+    let home_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/");
+    let updates_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/updates/");
+    let record_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/on-the-record/");
+    let sources_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/sources/");
+    assert!(
+        home_lastmod.as_str() >= "2026-12-21",
+        "homepage lastmod should follow the newest published record, got {home_lastmod}"
+    );
+    assert_eq!(updates_lastmod, "2026-12-21");
+    assert_eq!(record_lastmod, "2026-12-21");
+    assert_eq!(sources_lastmod, "2026-12-21");
+    assert_ne!(
+        sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
+        "2026-12-10",
+        "homepage lastmod should not stay on the homepage frontmatter date"
+    );
+
+    let home = app.get("/").await.assert_ok().text();
+    let updates = app.get("/updates/").await.assert_ok().text();
+    let record = app.get("/on-the-record/").await.assert_ok().text();
+    let sources = app.get("/sources/").await.assert_ok().text();
+    let videos = app.get("/videos/").await.assert_ok().text();
+    let share = app.get("/share/").await.assert_ok().text();
+    assert_eq!(jsonld_date_modified(&home), home_lastmod);
+    assert_eq!(jsonld_date_modified(&updates), updates_lastmod);
+    assert_eq!(jsonld_date_modified(&record), record_lastmod);
+    assert_eq!(jsonld_date_modified(&sources), sources_lastmod);
+    assert_eq!(
+        jsonld_date_modified(&videos),
+        sitemap_lastmod(&sitemap, "https://aihope.fyi/videos/")
+    );
+    assert_eq!(
+        jsonld_date_modified(&share),
+        sitemap_lastmod(&sitemap, "https://aihope.fyi/share/")
+    );
 }
 
 #[laravel::test]
