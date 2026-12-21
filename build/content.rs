@@ -657,10 +657,13 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
     }
     for page in &pages {
         let path = required(page, "path")?;
+        let modified = effective_checked(page, &records, &update_articles);
         let mut graph = vec![json!({"@type":"WebSite","name":site["name"],"url":origin})];
-        if path != "/" && path != "/404/" {
-            graph.push(json!({"@type":"WebPage","name":page.data["title"],"description":page.data["description"],"dateModified":page.data["checked"],"url":format!("{origin}{path}")}));
-            graph.push(json!({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site["name"],"item":format!("{origin}/")},{"@type":"ListItem","position":2,"name":page.data["title"],"item":format!("{origin}{path}")}]}));
+        if path != "/404/" {
+            graph.push(json!({"@type":"WebPage","name":page.data["title"],"description":page.data["description"],"dateModified":modified,"url":format!("{origin}{path}")}));
+            if path != "/" {
+                graph.push(json!({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":site["name"],"item":format!("{origin}/")},{"@type":"ListItem","position":2,"name":page.data["title"],"item":format!("{origin}{path}")}]}));
+            }
         }
         if path == "/" {
             for event in &events {
@@ -704,11 +707,12 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
         if page.data["path"] == "/404/" {
             continue;
         }
+        let modified = effective_checked(page, &records, &update_articles);
         sitemap.push_str(&format!(
             "<url><loc>{}{}</loc><lastmod>{}</lastmod></url>",
             escape(origin),
             escape(page.data["path"].as_str().unwrap()),
-            escape(page.data["checked"].as_str().unwrap())
+            escape(&modified)
         ));
     }
     sitemap.push_str("</urlset>");
@@ -788,4 +792,63 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
 
 fn records_source<'a>(records: &'a BTreeMap<String, Record>, id: &Value) -> Option<&'a Value> {
     records.get(id.as_str()?).map(|r| &r.data)
+}
+
+fn checked_of(record: &Record) -> &str {
+    record.data["checked"].as_str().unwrap_or("")
+}
+
+fn newest_checked<'a>(dates: impl IntoIterator<Item = &'a str>) -> String {
+    dates.into_iter().max().unwrap_or("").to_owned()
+}
+
+fn published_kind<'a>(
+    records: &'a BTreeMap<String, Record>,
+    kind: &'a str,
+) -> impl Iterator<Item = &'a Record> {
+    records
+        .values()
+        .filter(move |record| published(record) && record.data["kind"] == kind)
+}
+
+fn effective_checked(
+    page: &Record,
+    records: &BTreeMap<String, Record>,
+    update_articles: &[&Record],
+) -> String {
+    let own = checked_of(page);
+    match page.data["path"].as_str().unwrap_or("") {
+        "/" => newest_checked(
+            std::iter::once(own).chain(
+                records
+                    .values()
+                    .filter(|record| published(record))
+                    .map(checked_of),
+            ),
+        ),
+        "/updates/" => newest_checked(
+            std::iter::once(own).chain(update_articles.iter().copied().map(checked_of)),
+        ),
+        "/on-the-record/" => {
+            let mut dates: Vec<&str> = std::iter::once(own)
+                .chain(published_kind(records, "statement").map(checked_of))
+                .collect();
+            if let Some(id) = page.data.get("update").and_then(Value::as_str)
+                && let Some(update) = records.get(id)
+            {
+                dates.push(checked_of(update));
+            }
+            newest_checked(dates)
+        }
+        "/videos/" => newest_checked(
+            std::iter::once(own).chain(published_kind(records, "video").map(checked_of)),
+        ),
+        "/sources/" => newest_checked(
+            std::iter::once(own).chain(published_kind(records, "source").map(checked_of)),
+        ),
+        "/share/" => newest_checked(
+            std::iter::once(own).chain(published_kind(records, "poster").map(checked_of)),
+        ),
+        _ => own.to_owned(),
+    }
 }

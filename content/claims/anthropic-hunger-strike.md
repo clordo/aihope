@@ -3,7 +3,7 @@ id: anthropic-hunger-strike
 kind: claim
 title: A hunger strike outside Anthropic over recursive self-improvement
 published: true
-checked: '2026-12-19'
+checked: '2026-12-21'
 sources:
 - callender-day-1-post
 - callender-day-20-post
@@ -12,6 +12,8 @@ sources:
 - callender-day-23-post
 - callender-day-24-post
 - callender-strike-ended-post
+- callender-dec-19-tests-post
+- callender-discharge-post-2026-12-20
 - gizmodo-hunger-strike
 - mission-local-hunger-strike
 - kron4-hunger-strike
@@ -23,4 +25,4 @@ The stated demand has shifted in emphasis over time. On [December 12](source:cal
 
 [Gizmodo reported on November 27](source:gizmodo-hunger-strike) that Anthropic did not immediately respond to a request for comment. [KRON4 reported on December 11–12](source:kron4-hunger-strike) that it had not received a response either. [Mission Local reported](source:mission-local-hunger-strike) that Callender said Anthropic’s announced 14-day waiting period before using a new advanced model to improve future ones fell well short of the stop conditions.
 
-As of December 16, 2026, Callender’s [day 24 update](source:callender-day-24-post) reported that the strike was continuing. On December 18, 2026, Callender posted that the strike had ended. That statement is from Callender’s [December 18 post](source:callender-strike-ended-post). This is one person’s protest. It is not a petition, an event listing, or a statement by Anthropic. A link is not an endorsement of the protest or its methods.
+As of December 16, 2026, Callender’s [day 24 update](source:callender-day-24-post) reported that the strike was continuing. On December 18, 2026, Callender posted that the strike had ended. That statement is from Callender’s [December 18 post](source:callender-strike-ended-post). On December 19, 2026, Callender posted that further tests were being done. That statement is from Callender’s [December 19 post](source:callender-dec-19-tests-post). On December 20, 2026, he wrote: “I am okay.” He also wrote: “I'm being discharged and I'll return to Anthropic tomorrow as long as I'm not re-hospitalized.” Those sentences are from Callender’s [December 20 post](source:callender-discharge-post-2026-12-20). They are his own account. They do not establish that he returned. This site does not interpret his medical details. This is one person’s protest. It is not a petition, an event listing, or a statement by Anthropic. A link is not an endorsement of the protest or its methods.
