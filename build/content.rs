@@ -560,6 +560,38 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
             record.file.trim_start_matches("./")
         ));
     }
+    let newest_update_article = records
+        .values()
+        .filter(|record| published(record) && record.data["kind"] == "page")
+        .filter(|page| {
+            page.data["path"]
+                .as_str()
+                .is_some_and(|path| path.starts_with("/updates/") && path != "/updates/")
+        })
+        .map(checked_of)
+        .max()
+        .unwrap_or("")
+        .to_owned();
+    let display_dates: Vec<(String, String)> = records
+        .values()
+        .filter(|record| published(record) && record.data["kind"] == "page")
+        .map(|page| {
+            let id = page.data["id"].as_str().unwrap_or_default().to_owned();
+            let modified = if page.data["path"] == "/updates/" {
+                newest_checked([checked_of(page), newest_update_article.as_str()])
+            } else {
+                checked_of(page).to_owned()
+            };
+            (id, modified)
+        })
+        .collect();
+    for (id, modified) in display_dates {
+        if let Some(record) = records.get_mut(&id) {
+            let reviewed = NaiveDate::parse_from_str(&modified, "%Y-%m-%d").unwrap();
+            record.data["display_checked"] = json!(modified);
+            record.data["display_review_date"] = json!(reviewed.format("%b %-d, %Y").to_string());
+        }
+    }
     let settings = records
         .get("settings")
         .ok_or("content/site/settings.md: add settings with id: settings")?;
