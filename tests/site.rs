@@ -84,6 +84,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/four-states-ai-lawsuit/",
         "/updates/alliance-sf-pi-motion/",
         "/updates/openai-eim1-goal-drift/",
+        "/updates/anthropic-speed-limit-pilot/",
         "/human-oversight/",
         "/prevent-extinction/",
         "/on-the-record/",
@@ -678,6 +679,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "https://aihope.fyi/corrections/",
             "https://aihope.fyi/updates/alliance-sf-pi-motion/",
             "https://aihope.fyi/updates/anthropic-hunger-strike/",
+            "https://aihope.fyi/updates/anthropic-speed-limit-pilot/",
             "https://aihope.fyi/updates/four-states-ai-lawsuit/",
             "https://aihope.fyi/updates/openai-eim1-goal-drift/",
             "https://aihope.fyi/what-is-rsi/",
@@ -784,10 +786,12 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let lawsuit_href = "href=\"&#x2f;updates&#x2f;four-states-ai-lawsuit&#x2f;\"";
     let alliance_href = "href=\"&#x2f;updates&#x2f;alliance-sf-pi-motion&#x2f;\"";
     let openai_href = "href=\"&#x2f;updates&#x2f;openai-eim1-goal-drift&#x2f;\"";
+    let speed_limit_href = "href=\"&#x2f;updates&#x2f;anthropic-speed-limit-pilot&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
     assert_eq!(body.matches(lawsuit_href).count(), 1);
     assert_eq!(body.matches(alliance_href).count(), 1);
     assert_eq!(body.matches(openai_href).count(), 1);
+    assert_eq!(body.matches(speed_limit_href).count(), 1);
     let strike_at = body
         .find(strike_href)
         .expect("strike update should be listed");
@@ -800,9 +804,26 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let openai_at = body
         .find(openai_href)
         .expect("openai update should be listed");
+    let speed_limit_at = body
+        .find(speed_limit_href)
+        .expect("speed-limit update should be listed");
     assert!(
-        strike_at < openai_at && openai_at < alliance_at && alliance_at < lawsuit_at,
-        "expected newer checked date first, then path: strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
+        speed_limit_at < strike_at
+            && strike_at < openai_at
+            && openai_at < alliance_at
+            && alliance_at < lawsuit_at,
+        "expected newer checked date first, then path: speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
+    );
+    assert!(body.contains("<time datetime=\"2026-12-22\">Dec 22, 2026</time>"));
+    assert!(body.contains("<time datetime=\"2026-12-21\">Dec 21, 2026</time>"));
+    assert!(body.contains("<time datetime=\"2026-12-20\">Dec 20, 2026</time>"));
+    assert!(
+        body.contains("Last reviewed <time datetime=\"2026-12-22\">Dec 22, 2026</time>"),
+        "visible Last reviewed date on /updates/ should match the newest listed article"
+    );
+    assert!(
+        !body.contains("Last reviewed <time datetime=\"2026-12-19\">Dec 19, 2026</time>"),
+        "visible Last reviewed date on /updates/ should not stay on the newsletter frontmatter date"
     );
     assert!(!body.contains("Related update"));
     assert!(body.contains("Recent updates"));
@@ -817,7 +838,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         "expected the signup button before the recent updates list"
     );
     assert!(
-        heading_at < strike_at,
+        heading_at < speed_limit_at,
         "expected the recent updates heading before the article links"
     );
     assert_eq!(body.matches("Subscribe on Buttondown").count(), 1);
@@ -919,6 +940,55 @@ async fn december_21_additions_stay_within_their_sources(app: Application) {
         .assert_see("&#x2f;updates&#x2f;openai-eim1-goal-drift&#x2f;");
 }
 
+#[laravel::test]
+async fn december_22_additions_stay_within_their_sources(app: Application) {
+    app.get("/updates/anthropic-speed-limit-pilot/")
+        .await
+        .assert_ok()
+        .assert_see("Anthropic reports results from a 14-day speed-limit pilot")
+        .assert_see("On November 30, we announced a small step toward a “speed limit” on using AI to build more advanced AI.")
+        .assert_see("The more capable AI models become at AI research and development, the faster they can build better models, creating a feedback loop called recursive self-improvement, or RSI.")
+        .assert_see("Our preliminary results suggest that 0.3% of the new model’s usage went directly to the types of capabilities research we set out to pause, compared with roughly 12% for our previous frontier model in the first 14 days of its use.")
+        .assert_see("Those results are preliminary.")
+        .assert_see("Our approach wasn’t designed to stop someone determined to get around the rules")
+        .assert_see("It is not a law, and it is not an independent measurement.")
+        .assert_see("broadly similar in content and approach to the version we released in January 2026 (v1)")
+        .assert_see("Claude should collaborate with other agents as an exemplary professional would with colleagues, but it should also refuse to join in illicit behavior—and it should actively report such behavior to an appropriate human.")
+        .assert_see("Claude won’t always fit the constitution’s vision.")
+        .assert_see("It is not a government rule.")
+        .assert_see("Anthropic says Claude will not always fit that vision.")
+        .assert_see_html("https://www.anthropic.com/news/piloting-a-speed-limit")
+        .assert_see_html("https://www.anthropic.com/news/updating-claudes-constitution")
+        .assert_see_html("https://www.anthropic.com/constitution")
+        .assert_dont_see("summer 2027")
+        .assert_dont_see("Financial Times")
+        .assert_dont_see("Reuters");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("Our preliminary results suggest that 0.3% of the new model’s usage went directly to the types of capabilities research we set out to pause, compared with roughly 12% for our previous frontier model in the first 14 days of its use.")
+        .assert_see("The 0.3% and 12% figures are Anthropic’s preliminary results.")
+        .assert_see("This is Anthropic’s account of its own pilot. It is not a law, and it is not an independent measurement.")
+        .assert_see_html("https://www.anthropic.com/news/piloting-a-speed-limit")
+        .assert_see_html("href=\"/updates/anthropic-speed-limit-pilot/\"");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Piloting a speed limit on AI self-improvement")
+        .assert_see("Updating Claude’s constitution")
+        .assert_see("Claude’s constitution");
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("&#x2f;updates&#x2f;anthropic-speed-limit-pilot&#x2f;")
+        .assert_see("Last reviewed")
+        .assert_see("Dec 22, 2026");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/anthropic-speed-limit-pilot/");
+}
+
 fn sitemap_lastmod(sitemap: &str, loc: &str) -> String {
     let marker = format!("<loc>{loc}</loc><lastmod>");
     let start = sitemap
@@ -952,12 +1022,12 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
     let record_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/on-the-record/");
     let sources_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/sources/");
     assert!(
-        home_lastmod.as_str() >= "2026-12-21",
+        home_lastmod.as_str() >= "2026-12-22",
         "homepage lastmod should follow the newest published record, got {home_lastmod}"
     );
-    assert_eq!(updates_lastmod, "2026-12-21");
-    assert_eq!(record_lastmod, "2026-12-21");
-    assert_eq!(sources_lastmod, "2026-12-21");
+    assert_eq!(updates_lastmod, "2026-12-22");
+    assert_eq!(record_lastmod, "2026-12-22");
+    assert_eq!(sources_lastmod, "2026-12-22");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",

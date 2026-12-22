@@ -108,7 +108,7 @@
             <h1>{{ page.data.title }}</h1>
             {% if page.data.description %}<p class="page-description">{{ page.data.description }}</p>{% endif %}
             {% if not page.data.collection|default(false) and page.data.path != '/404/' %}
-            <p class="small">{{ reviewed(page) }}</p>
+            <p class="small">{{ site.labels.reviewed }} <time datetime="{{ page.data.display_checked|default(page.data.checked) }}">{{ page.data.display_review_date|default(page.data.review_date) }}</time></p>
             {% endif %}
         </header>
         {% if page.data.claim|default(false) %}
@@ -124,6 +124,7 @@
                 {% if article.data.path not in page.html %}
                 <li>
                     <a href="{{ article.data.path }}">{{ article.data.title }}</a>
+                    <p class="small">{{ site.labels.reviewed }} <time datetime="{{ article.data.checked }}">{{ article.data.review_date }}</time></p>
                     <p class="small">{{ article.data.description }}</p>
                 </li>
                 {% endif %}

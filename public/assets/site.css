@@ -694,6 +694,9 @@ dd {
   display: block;
   margin-top: 5px;
 }
+.quote figcaption time {
+  white-space: nowrap;
+}
 .source-catalog {
   max-width: 850px;
 }
@@ -731,6 +734,9 @@ dd {
 .update-article-list p {
   margin: 6px 0 0;
   text-wrap: balance;
+}
+.update-article-list time {
+  white-space: nowrap;
 }
 .source-links {
   font-size: 14px;
