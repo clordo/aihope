@@ -952,6 +952,13 @@ async fn december_22_additions_stay_within_their_sources(app: Application) {
         .assert_see("Those results are preliminary.")
         .assert_see("Our approach wasn’t designed to stop someone determined to get around the rules")
         .assert_see("It is not a law, and it is not an independent measurement.")
+        .assert_see("citing roughly a dozen unnamed people close to Anthropic")
+        .assert_see("largely hollow")
+        .assert_see("meaningless")
+        .assert_see("compute multipliers")
+        .assert_see("researchers could still use earlier models to push development forward")
+        .assert_see("It could make sense to pause all internal R&D rather than just frontier training, in order to avoid an overhang of compute multipliers.")
+        .assert_see("Axios’s report is third-party news reporting based on unnamed insiders, not an independent technical audit.")
         .assert_see("broadly similar in content and approach to the version we released in January 2026 (v1)")
         .assert_see("Claude should collaborate with other agents as an exemplary professional would with colleagues, but it should also refuse to join in illicit behavior—and it should actively report such behavior to an appropriate human.")
         .assert_see("Claude won’t always fit the constitution’s vision.")
@@ -960,6 +967,7 @@ async fn december_22_additions_stay_within_their_sources(app: Application) {
         .assert_see_html("https://www.anthropic.com/news/piloting-a-speed-limit")
         .assert_see_html("https://www.anthropic.com/news/updating-claudes-constitution")
         .assert_see_html("https://www.anthropic.com/constitution")
+        .assert_see_html("https://www.axios.com/2026/12/22/anthropic-ai-pause-safety-research")
         .assert_dont_see("summer 2027")
         .assert_dont_see("Financial Times")
         .assert_dont_see("Reuters");
@@ -976,7 +984,10 @@ async fn december_22_additions_stay_within_their_sources(app: Application) {
         .assert_ok()
         .assert_see("Piloting a speed limit on AI self-improvement")
         .assert_see("Updating Claude’s constitution")
-        .assert_see("Claude’s constitution");
+        .assert_see("Claude’s constitution")
+        .assert_see("Scoop: Inside Anthropic’s “meaningless” pause")
+        .assert_see_html("id=\"axios-anthropic-pause-2026-12-22\"")
+        .assert_see_html("https:&#x2f;&#x2f;www.axios.com&#x2f;2026&#x2f;12&#x2f;22&#x2f;anthropic-ai-pause-safety-research");
     app.get("/updates/")
         .await
         .assert_ok()
