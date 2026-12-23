@@ -528,13 +528,33 @@ h3 {
 .action-links p:not(.small) {
   text-wrap: balance;
 }
-.involvement-grid li p {
+.involvement-grid li p,
+.campaign-meta-clip {
   margin: 6px 0 0;
 }
 .action-links .small {
   display: block;
 }
-.action-links .small time {
+.campaign-meta-clip {
+  overflow: hidden;
+}
+.involvement-grid li p.campaign-meta {
+  margin: 0 0 0 -1.15em;
+  width: calc(100% + 1.15em);
+}
+.campaign-meta-item {
+  display: inline-block;
+  max-width: 100%;
+  margin-left: 1.15em;
+  white-space: nowrap;
+}
+.campaign-meta-sep {
+  display: inline-block;
+  width: 1.15em;
+  margin-left: -1.15em;
+  text-align: center;
+}
+.campaign-reviewed {
   white-space: nowrap;
 }
 .newsletter + h3 {

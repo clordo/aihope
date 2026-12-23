@@ -309,6 +309,8 @@ async fn verified_petitions_are_linked_without_stale_or_draft_claims(app: Applic
         .assert_see("PauseAI US")
         .assert_see("Humans in Control Incorporated")
         .assert_see("Future of Life Institute")
+        .assert_see("Statement on Superintelligence")
+        .assert_dont_see("Statement on Superintelligence · Last reviewed")
         .assert_dont_see("Signing details")
         .assert_dont_see("Letter details")
         .assert_dont_see("Who can sign")

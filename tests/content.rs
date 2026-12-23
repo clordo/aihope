@@ -68,6 +68,20 @@ fn event_downloads_handle_summer_time_and_calendar_escaping() {
     assert!(home.contains("data-no-events hidden"));
 }
 
+fn visible_text(html: &str) -> String {
+    let mut text = String::new();
+    let mut in_tag = false;
+    for ch in html.chars() {
+        match ch {
+            '<' => in_tag = true,
+            '>' => in_tag = false,
+            _ if !in_tag => text.push(ch),
+            _ => {}
+        }
+    }
+    text
+}
+
 fn homepage_jsonld_events(html: &str) -> Vec<serde_json::Value> {
     let marker = "<script type=\"application/ld+json\">";
     let start = html.find(marker).expect("homepage should include JSON-LD");
@@ -261,13 +275,17 @@ fn petition_eligibility_and_status_are_optional_homepage_fields() {
         .as_str()
         .unwrap();
     let decoded = html_escape::decode_html_entities(home);
-    assert!(decoded.contains("PauseAI US · Last reviewed"));
+    let visible = visible_text(&decoded);
+    assert!(visible.contains("PauseAI US · Last reviewed"));
     assert!(
-        decoded.contains("Humans in Control Incorporated · U.S. residents only · Last reviewed")
+        visible.contains("Humans in Control Incorporated · U.S. residents only · Last reviewed")
     );
-    assert!(decoded.contains(
+    assert!(visible.contains(
         "Future of Life Institute · Historical open letter · March 2023 · Last reviewed"
     ));
+    assert!(visible.contains("Statement on Superintelligence"));
+    assert!(!visible.contains("Statement on Superintelligence · Last reviewed"));
+    assert!(decoded.contains("campaign-reviewed"));
     assert!(!decoded.contains("Signing details"));
     assert!(!decoded.contains("Letter details"));
     assert!(!decoded.contains("See the organizer’s signing requirements."));
