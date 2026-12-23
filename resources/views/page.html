@@ -38,7 +38,7 @@
 {% macro event_link(event) %}
 <li data-event data-end="{{ event.data.end }}">
     <a href="{{ event.data.url }}">{{ event.data.title }}</a>{% if event.data.status == 'cancelled' %} <strong>{{ site.labels.cancelled }}</strong>{% endif %}
-    <p><time datetime="{{ event.data.start }}">{{ event.data.time_display }}</time> · {{ event.data.minutes }} {{ site.labels.minutes }}</p>
+    <p><time datetime="{{ event.data.start }}">{{ event.data.time_display }}</time><span class="event-duration">{{ event.data.minutes }} {{ site.labels.minutes }}</span></p>
     <p>{{ event.data.location }} · {{ event.data.organizer }}</p>
     <p class="small">{{ reviewed(event) }}</p>
     {% if event.data.calendar|default(false) %}<a class="calendar-link" href="{{ event.data.calendar }}" download aria-label="{{ site.labels.calendar }} — {{ event.data.title }}">{{ site.labels.calendar }} ↓</a>{% endif %}
@@ -80,7 +80,7 @@
     <title>{{ page.data.title }} | {{ site.name }}</title>
     <meta name="description" content="{{ page.data.description }}">
     {% if noindex or page.data.path == '/404/' %}<meta name="robots" content="noindex, nofollow">{% endif %}
-    <link rel="canonical" href="{{ canonical }}">
+    {% if page.data.path != '/404/' %}<link rel="canonical" href="{{ canonical }}">{% endif %}
     <link rel="icon" type="image/svg+xml" href="/media/emblem.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/media/emblem-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/media/emblem-180.png">
@@ -89,7 +89,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ page.data.title }}">
     <meta property="og:description" content="{{ page.data.description }}">
-    <meta property="og:url" content="{{ canonical }}">
+    {% if page.data.path != '/404/' %}<meta property="og:url" content="{{ canonical }}">{% endif %}
     <meta property="og:site_name" content="{{ site.name }}">
     <meta property="og:image" content="{{ site.url }}/media/social-card-1200x630.png">
     <meta property="og:image:width" content="1200">
@@ -190,7 +190,7 @@
         </aside>
         {% endif %}
         {% if page.data.source_records %}<aside class="page-sources"><h2>{{ site.labels.source_list }}</h2>{{ source_links(page) }}</aside>{% endif %}
-        <div class="editorial-actions"><a href="{{ page.data.edit_url }}">{{ site.labels.edit }}</a><a href="{{ repository }}/issues/new?template=factual-correction.yml">{{ site.labels.correction }}</a></div>
+        {% if page.data.path != '/404/' %}<div class="editorial-actions"><a href="{{ page.data.edit_url }}">{{ site.labels.edit }}</a><a href="{{ repository }}/issues/new?template=factual-correction.yml">{{ site.labels.correction }}</a></div>{% endif %}
     </div>
 {% endif %}
 </main>

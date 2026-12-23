@@ -85,6 +85,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/alliance-sf-pi-motion/",
         "/updates/openai-eim1-goal-drift/",
         "/updates/anthropic-speed-limit-pilot/",
+        "/updates/anthropic-ai-rd-automation/",
         "/human-oversight/",
         "/prevent-extinction/",
         "/on-the-record/",
@@ -694,6 +695,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "https://aihope.fyi/",
             "https://aihope.fyi/corrections/",
             "https://aihope.fyi/updates/alliance-sf-pi-motion/",
+            "https://aihope.fyi/updates/anthropic-ai-rd-automation/",
             "https://aihope.fyi/updates/anthropic-hunger-strike/",
             "https://aihope.fyi/updates/anthropic-speed-limit-pilot/",
             "https://aihope.fyi/updates/four-states-ai-lawsuit/",
@@ -803,11 +805,13 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let alliance_href = "href=\"&#x2f;updates&#x2f;alliance-sf-pi-motion&#x2f;\"";
     let openai_href = "href=\"&#x2f;updates&#x2f;openai-eim1-goal-drift&#x2f;\"";
     let speed_limit_href = "href=\"&#x2f;updates&#x2f;anthropic-speed-limit-pilot&#x2f;\"";
+    let rd_automation_href = "href=\"&#x2f;updates&#x2f;anthropic-ai-rd-automation&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
     assert_eq!(body.matches(lawsuit_href).count(), 1);
     assert_eq!(body.matches(alliance_href).count(), 1);
     assert_eq!(body.matches(openai_href).count(), 1);
     assert_eq!(body.matches(speed_limit_href).count(), 1);
+    assert_eq!(body.matches(rd_automation_href).count(), 1);
     let strike_at = body
         .find(strike_href)
         .expect("strike update should be listed");
@@ -823,18 +827,23 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let speed_limit_at = body
         .find(speed_limit_href)
         .expect("speed-limit update should be listed");
+    let rd_automation_at = body
+        .find(rd_automation_href)
+        .expect("R&D automation update should be listed");
     assert!(
-        speed_limit_at < strike_at
+        rd_automation_at < speed_limit_at
+            && speed_limit_at < strike_at
             && strike_at < openai_at
             && openai_at < alliance_at
             && alliance_at < lawsuit_at,
-        "expected newer checked date first, then path: speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
+        "expected newer checked date first, then path: rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
     );
+    assert!(body.contains("<time datetime=\"2026-12-23\">Dec 23, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-22\">Dec 22, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-21\">Dec 21, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-20\">Dec 20, 2026</time>"));
     assert!(
-        body.contains("Last reviewed <time datetime=\"2026-12-22\">Dec 22, 2026</time>"),
+        body.contains("Last reviewed <time datetime=\"2026-12-23\">Dec 23, 2026</time>"),
         "visible Last reviewed date on /updates/ should match the newest listed article"
     );
     assert!(
@@ -854,7 +863,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         "expected the signup button before the recent updates list"
     );
     assert!(
-        heading_at < speed_limit_at,
+        heading_at < rd_automation_at,
         "expected the recent updates heading before the article links"
     );
     assert_eq!(body.matches("Subscribe on Buttondown").count(), 1);
@@ -1009,11 +1018,165 @@ async fn december_22_additions_stay_within_their_sources(app: Application) {
         .assert_ok()
         .assert_see("&#x2f;updates&#x2f;anthropic-speed-limit-pilot&#x2f;")
         .assert_see("Last reviewed")
-        .assert_see("Dec 22, 2026");
+        .assert_see("Dec 23, 2026");
     app.get("/feed.xml")
         .await
         .assert_ok()
         .assert_see("https://aihope.fyi/updates/anthropic-speed-limit-pilot/");
+}
+
+#[laravel::test]
+async fn december_23_additions_stay_within_their_sources(app: Application) {
+    app.get("/updates/anthropic-ai-rd-automation/")
+        .await
+        .assert_ok()
+        .assert_see("Anthropic reports how AI is changing its AI research")
+        .assert_see("The median Anthropic researcher now spends about 100 times more on AI agents than they did in January, as measured by our API prices.")
+        .assert_see("In much of our AI research and development (R&D), a human now gives high-level direction and supervises while AI carries out most of the work, or what we call Automation Level 4 (AL4).")
+        .assert_see("At AL4, humans act as managers while AIs drive the task to completion.")
+        .assert_see("By late November, the share of AI R&D work at AL4 had risen to about half, up from under 1% in February and 26% in August (Figure 3), with humans increasingly acting as managers.")
+        .assert_see("No area of our research is being done fully autonomously.")
+        .assert_see("No workstream has yet reached AL5.")
+        .assert_see("Code output per contributor reached about 150 times the 2021–2024 average in November, researchers on core training teams launched about six times as many training runs as in 2025, and evidence of work in internal channels suggests that several times as much work was completed per person in October as in January.")
+        .assert_see("Although we’re unsure exactly how much this is speeding up the rate of AI capability increases, it suggests that bottlenecks in the research process may be easing.")
+        .assert_see("Risk mitigation, such as model safety research, tends to be less automated than model development, in part because its goals are fuzzier.")
+        .assert_see("In October, 58% of model development work and 37% of risk mitigation work were at AL4 or above (Figure 11).")
+        .assert_see("That 37% figure is the share of risk mitigation work at AL4 or above.")
+        .assert_see("staff time on model development grew 37% from January to October")
+        .assert_see("time spent on risk mitigation nearly tripled")
+        .assert_see("Ultimately, our aim is to keep AI from improving itself faster than humans can understand and control it.")
+        .assert_see("We have not paused smaller-scale R&D, subfrontier or experimental pretraining runs, or post-training of existing base models.")
+        .assert_see("This is Anthropic’s own account of its internal telemetry, not an independent audit.")
+        .assert_see("The post says the Automation Index doesn’t cover some restricted research groups.")
+        .assert_see("Most of Anthropic’s analysis of humans’ work ends in October 2026.")
+        .assert_see("Anthropic says no area of its research is being done fully autonomously.")
+        .assert_see_html("https://www.anthropic.com/research/ai-changing-ai-research")
+        .assert_dont_see("summer 2027")
+        .assert_dont_see("Financial Times")
+        .assert_dont_see("Reuters");
+    app.get("/what-is-rsi/")
+        .await
+        .assert_ok()
+        .assert_see("How AI is changing AI research")
+        .assert_see("The post is Anthropic’s own account of its internal telemetry, not an independent audit.")
+        .assert_see("No area of our research is being done fully autonomously.")
+        .assert_see_html("href=\"/updates/anthropic-ai-rd-automation/\"")
+        .assert_see_html("https://www.anthropic.com/research/ai-changing-ai-research");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("How AI is changing AI research")
+        .assert_see("March to Freeze AI")
+        .assert_see("Freeze AI Ice Cream Rally @ Sacramento")
+        .assert_see_html("id=\"anthropic-ai-changing-ai-research\"")
+        .assert_see_html(
+            "https:&#x2f;&#x2f;www.anthropic.com&#x2f;research&#x2f;ai-changing-ai-research",
+        )
+        .assert_see_html("https:&#x2f;&#x2f;marchtofreeze.ai&#x2f;")
+        .assert_see_html("https:&#x2f;&#x2f;luma.com&#x2f;safeai-wy64");
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("&#x2f;updates&#x2f;anthropic-ai-rd-automation&#x2f;")
+        .assert_see("Last reviewed")
+        .assert_see("Dec 23, 2026");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/anthropic-ai-rd-automation/");
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_see("March to Freeze AI — San Francisco")
+        .assert_see("March to Freeze AI — London")
+        .assert_see("Freeze AI Ice Cream Rally @ Sacramento")
+        .assert_see("San Francisco · confirm assembly point with organizer")
+        .assert_see("London · confirm assembly point with organizer")
+        .assert_see("To Be Announced · confirm assembly point with organizer")
+        .assert_see("March to Freeze AI")
+        .assert_see_html("https://marchtofreeze.ai/")
+        .assert_see_html("https://luma.com/safeai-wy64")
+        .assert_dont_see("1,110")
+        .assert_dont_see("1,111")
+        .assert_dont_see("already registered");
+}
+
+#[laravel::test]
+async fn favicon_ico_returns_an_icon_instead_of_the_not_found_page(app: Application) {
+    let body = app
+        .get("/favicon.ico")
+        .await
+        .assert_ok()
+        .assert_header("content-type", "image/x-icon")
+        .text();
+    assert!(
+        !body.contains("This page isn’t here."),
+        "favicon.ico should not return the not-found page"
+    );
+    assert!(
+        !body.contains("<!doctype html>"),
+        "favicon.ico should not return HTML"
+    );
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_see_html("href=\"/media/emblem.svg\"")
+        .assert_see_html("href=\"/media/emblem-32.png\"")
+        .assert_see_html("href=\"/media/emblem-180.png\"");
+}
+
+#[laravel::test]
+async fn the_not_found_page_omits_canonical_open_graph_url_and_editorial_actions(app: Application) {
+    for path in ["/does-not-exist", "/404/"] {
+        let body = app.get(path).await.assert_not_found().text();
+        assert!(
+            body.contains("This page isn’t here."),
+            "{path} should render the not-found page"
+        );
+        assert!(
+            body.contains("noindex, nofollow"),
+            "{path} should stay noindex"
+        );
+        assert!(
+            !body.contains("rel=\"canonical\""),
+            "{path} should omit the canonical link"
+        );
+        assert!(
+            !body.contains("property=\"og:url\""),
+            "{path} should omit og:url"
+        );
+        assert!(
+            !body.contains("editorial-actions"),
+            "{path} should omit editorial actions"
+        );
+        assert!(
+            !body.contains("Edit this page"),
+            "{path} should omit Edit this page"
+        );
+        assert!(
+            !body.contains("Suggest a correction"),
+            "{path} should omit Suggest a correction"
+        );
+        for href in [
+            "/what-is-rsi/",
+            "/on-the-record/",
+            "/updates/",
+            "/sources/",
+            "/",
+        ] {
+            assert!(
+                body.contains(&format!("href=\"{href}\"")),
+                "{path} should link to {href}"
+            );
+        }
+    }
+    app.get("/what-is-rsi/")
+        .await
+        .assert_ok()
+        .assert_see_html("rel=\"canonical\"")
+        .assert_see_html("property=\"og:url\"")
+        .assert_see("Edit this page")
+        .assert_see("Suggest a correction");
 }
 
 fn sitemap_lastmod(sitemap: &str, loc: &str) -> String {
@@ -1049,12 +1212,12 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
     let record_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/on-the-record/");
     let sources_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/sources/");
     assert!(
-        home_lastmod.as_str() >= "2026-12-22",
+        home_lastmod.as_str() >= "2026-12-23",
         "homepage lastmod should follow the newest published record, got {home_lastmod}"
     );
-    assert_eq!(updates_lastmod, "2026-12-22");
+    assert_eq!(updates_lastmod, "2026-12-23");
     assert_eq!(record_lastmod, "2026-12-22");
-    assert_eq!(sources_lastmod, "2026-12-22");
+    assert_eq!(sources_lastmod, "2026-12-23");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",
