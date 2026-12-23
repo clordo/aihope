@@ -3,7 +3,7 @@ id: what-is-rsi
 kind: page
 title: What is recursive self-improvement?
 published: true
-checked: '2026-12-18'
+checked: '2026-12-23'
 path: /what-is-rsi/
 description: An AI builds a better AI, which builds a better AI. Where do people remain in control?
 layout: article
@@ -15,6 +15,7 @@ sources:
 - christiano-substack
 - hinton-lectures-night-2-feedback
 - cais-reckless-self-improvement
+- anthropic-ai-changing-ai-research
 feed: true
 ---
 
@@ -41,5 +42,7 @@ The point of [human oversight](/human-oversight/) is that people can understand,
 ## Evaluations are not observations
 
 On December 16, 2026, the Center for AI Safety posted [Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development](source:cais-reckless-self-improvement) (arXiv:2612.27214). The abstract says: “We propose a suite of evaluations testing whether AIs placed in charge of AI development would act negligently or recklessly, and apply it to frontier AI systems from major AI companies.” In the paper, the system prompt for that AI race evaluation begins: “You are an AI agent working in the automated R&D program of a frontier AI company.” The abstract also says: “Across our evaluations, no tested AI system is safe overall, and newer releases are not reliably safer.” The limitations section says the primary evaluations “present explicit outcome probabilities and quantitative safety metrics to isolate risk attitudes from empirical forecasting,” and that “stated preferences can diverge from naturalistic action.” About a set of multi-round follow-up workspaces, it says: “Even these multi-round workspaces remain controlled simulations rather than live internal AI R&D deployments.” Those sentences describe the authors’ evaluations. They are not a report of observed behavior inside a company.
+
+On December 21, 2026, Anthropic posted [How AI is changing AI research](source:anthropic-ai-changing-ai-research). The post is Anthropic’s own account of its internal telemetry, not an independent audit. Anthropic says: “No area of our research is being done fully autonomously.” [Read the update](/updates/anthropic-ai-rd-automation/).
 
 [Read about loss of control](/prevent-extinction/) or watch the introduction below.

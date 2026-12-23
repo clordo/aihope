@@ -557,7 +557,7 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
             let new_york = start.with_timezone(&chrono_tz::America::New_York);
             let local = start.with_timezone(&zone);
             let mut display = new_york
-                .format("%b %-d, %Y · %-I:%M %P New York")
+                .format("%b %-d, %Y · %-I:%M %P New\u{00a0}York")
                 .to_string();
             if zone != chrono_tz::America::New_York {
                 let format = if new_york.date_naive() == local.date_naive() {
@@ -565,8 +565,13 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
                 } else {
                     "%b %-d, %Y · %H:%M"
                 };
-                let city = zone.name().rsplit('/').next().unwrap().replace('_', " ");
-                display.push_str(&format!(" / {} {city}", local.format(format)));
+                let city = zone
+                    .name()
+                    .rsplit('/')
+                    .next()
+                    .unwrap()
+                    .replace('_', "\u{00a0}");
+                display.push_str(&format!(" / {}\u{00a0}{city}", local.format(format)));
             }
             record.data["time_display"] = json!(display);
         }

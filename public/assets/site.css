@@ -496,6 +496,12 @@ h3 {
   display: block;
   margin-top: 4px;
 }
+.event-duration {
+  white-space: nowrap;
+}
+.event-duration::before {
+  content: " · ";
+}
 .record-link p {
   max-width: 340px;
 }
@@ -1035,6 +1041,12 @@ dd {
     align-items: flex-start;
     flex-direction: column;
     gap: 12px;
+  }
+  .event-duration {
+    display: block;
+  }
+  .event-duration::before {
+    content: none;
   }
 }
 @media (max-width: 350px) {
