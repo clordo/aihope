@@ -12,8 +12,6 @@ ask: >-
   prevent autonomous updating or generation that could result in recursive
   self-improvement, require explicit human-developer and UN AGIRB authorization
   for updates, and prevent self-preserving resistance to shutdown.
-eligibility: See the organizer’s signing requirements.
-status: External petition; confirm availability with organizer
 url: https://www.change.org/p/petition-the-un-to-impose-ai-safety-regulations
 sources:
 - change-un-ai-safety-regulations

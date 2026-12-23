@@ -6,8 +6,6 @@ published: true
 checked: '2026-12-09'
 organizer: PauseAI US
 ask: A global treaty to pause advanced AI development.
-eligibility: See the organizer’s signing requirements.
-status: External petition; confirm availability with organizer
 url: https://www.pauseai-us.org/petition/
 sources:
 - pauseai-petition

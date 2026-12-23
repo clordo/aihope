@@ -68,6 +68,18 @@ fn required<'a>(record: &'a Record, key: &str) -> Result<&'a str> {
         .ok_or_else(|| error(&record.file, format!("add a nonempty {key} field")))
 }
 
+fn optional_text(record: &Record, key: &str) -> Result<()> {
+    if record.data.get(key).is_none() {
+        return Ok(());
+    }
+    required(record, key).map(|_| ()).map_err(|_| {
+        error(
+            &record.file,
+            format!("{key} must be a nonempty string when present"),
+        )
+    })
+}
+
 fn strings<'a>(record: &'a Record, key: &str) -> Result<Vec<&'a str>> {
     record.data[key]
         .as_array()
@@ -283,8 +295,14 @@ pub fn validate(records: &BTreeMap<String, Record>, root: &Path) -> Result<()> {
             validate_url(&record.file, required(record, "url")?)?;
         }
         if kind == "petition" {
-            for key in ["organizer", "ask", "eligibility", "status"] {
+            for key in ["organizer", "ask"] {
                 required(record, key)?;
+            }
+            for key in ["eligibility", "eligibility_display", "status"] {
+                optional_text(record, key)?;
+            }
+            if record.data.get("eligibility_display").is_some() {
+                required(record, "eligibility")?;
             }
             validate_url(&record.file, required(record, "url")?)?;
             if let Some(value) = record.data.get("historical")

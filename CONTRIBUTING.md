@@ -38,9 +38,14 @@ exists. Otherwise add a source record first. Connect records with stable IDs.
   `location`, HTTPS `url`, `status: scheduled` or `cancelled`. Offsets must match
   the named zone. The build calculates display times, duration and calendar
   files from these dates. Keep cancelled listings with a label.
-- Petitions: actual `ask`, `organizer`, `eligibility`, `status`, HTTPS `url`.
-  Add a concise `summary` for a long ask. Use `historical: true` to move an
-  old letter out of the campaign list.
+- Petitions: actual `ask`, `organizer`, HTTPS `url`.
+  Optional `eligibility` only for a real, specific signing restriction.
+  Optional `eligibility_display` for a shorter homepage form of that
+  restriction; keep the full wording in `eligibility`. Optional `status`
+  only when it says something specific, such as a historical date. Leave
+  those fields out when the only available wording is generic organizer
+  boilerplate. Add a concise `summary` for a long ask. Use `historical: true`
+  to move an old letter out of the campaign list.
 - Videos: 11-character `youtube_id`, matching watch `url`, `publisher`.
 - Posters: `initials`, `alt`, `rights`, local `preview`, and a `downloads` list
   containing each file’s `url`, `label`, and `dimensions`.

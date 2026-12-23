@@ -13,8 +13,6 @@ ask: >-
   the potential for catastrophic harm can be independently evaluated. Article V
   bans uncontrolled self-replication or self-modification and requires
   independently enforced security boundaries and meaningful human oversight.
-eligibility: See the organizer’s signing requirements.
-status: External petition; confirm availability with organizer
 url: https://www.change.org/p/humanity-first-the-human-ai-constitution-proposal
 sources:
 - change-human-ai-constitution

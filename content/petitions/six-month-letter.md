@@ -7,7 +7,6 @@ published: true
 checked: '2026-12-09'
 organizer: Future of Life Institute
 ask: A pause of at least six months in training systems more powerful than GPT-4.
-eligibility: Historical signatory list; consult the original page.
 status: Historical open letter · March 2023
 url: https://futureoflife.org/open-letter/pause-giant-ai-experiments/
 sources:

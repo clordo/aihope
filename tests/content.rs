@@ -68,6 +68,20 @@ fn event_downloads_handle_summer_time_and_calendar_escaping() {
     assert!(home.contains("data-no-events hidden"));
 }
 
+fn visible_text(html: &str) -> String {
+    let mut text = String::new();
+    let mut in_tag = false;
+    for ch in html.chars() {
+        match ch {
+            '<' => in_tag = true,
+            '>' => in_tag = false,
+            _ if !in_tag => text.push(ch),
+            _ => {}
+        }
+    }
+    text
+}
+
 fn homepage_jsonld_events(html: &str) -> Vec<serde_json::Value> {
     let marker = "<script type=\"application/ld+json\">";
     let start = html.find(marker).expect("homepage should include JSON-LD");
@@ -251,6 +265,70 @@ fn drafts_are_excluded_and_preview_builds_are_noindex() {
         .as_str()
         .unwrap();
     assert!(robots.contains("Disallow: /"));
+}
+
+#[test]
+fn petition_eligibility_and_status_are_optional_homepage_fields() {
+    let root = fixture();
+    let pages = compile(root.path(), false).unwrap();
+    let home = pages.iter().find(|page| page["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    let decoded = html_escape::decode_html_entities(home);
+    let visible = visible_text(&decoded);
+    assert!(visible.contains("PauseAI US · Last reviewed"));
+    assert!(
+        visible.contains("Humans in Control Incorporated · U.S. residents only · Last reviewed")
+    );
+    assert!(visible.contains(
+        "Future of Life Institute · Historical open letter · March 2023 · Last reviewed"
+    ));
+    assert!(visible.contains("Statement on Superintelligence"));
+    assert!(!visible.contains("Statement on Superintelligence · Last reviewed"));
+    assert!(decoded.contains("campaign-reviewed"));
+    assert!(!decoded.contains("Signing details"));
+    assert!(!decoded.contains("Letter details"));
+    assert!(!decoded.contains("See the organizer’s signing requirements."));
+    assert!(!decoded.contains("See the organizer’s current signing form and eligibility terms."));
+    assert!(!decoded.contains("External petition; confirm availability with organizer"));
+    assert!(!decoded.contains("External letter campaign; confirm availability with organizer"));
+    assert!(!decoded.contains("External signing form; confirm availability with organizer"));
+    assert!(!decoded.contains("U.S. residents (requires a U.S. home address"));
+
+    let path = root.path().join("content/petitions/global-treaty.md");
+    let original = fs::read_to_string(&path).unwrap();
+    fs::write(
+        &path,
+        original.replace(
+            "organizer: PauseAI US\n",
+            "organizer: PauseAI US\neligibility:\n",
+        ),
+    )
+    .unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(
+        error.contains("eligibility must be a nonempty string when present"),
+        "{error}"
+    );
+    fs::write(&path, original).unwrap();
+
+    let humans = root
+        .path()
+        .join("content/petitions/humans-in-control-stop-rsi.md");
+    let humans_original = fs::read_to_string(&humans).unwrap();
+    fs::write(
+        &humans,
+        humans_original.replace(
+            "eligibility: U.S. residents (requires a U.S. home address to contact members of Congress).\n",
+            "",
+        ),
+    )
+    .unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(
+        error.contains("add a nonempty eligibility field"),
+        "{error}"
+    );
 }
 
 #[test]

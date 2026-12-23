@@ -12,8 +12,6 @@ ask: >-
   training, moral-decision oversight ideally with third-party agents, and soft
   regulation such as industry guidelines. This petition does not ask to ban
   recursive self-improvement.
-eligibility: See the organizer’s signing requirements.
-status: External petition; confirm availability with organizer
 url: https://www.change.org/p/build-a-world-where-ai-serves-the-good
 sources:
 - change-ai-serves-the-good

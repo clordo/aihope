@@ -45,18 +45,26 @@
 </li>
 {% endmacro %}
 {% macro campaign(petition) %}
+{% set eligibility = petition.data.eligibility_display|default(petition.data.eligibility)|default('') %}
+{% set show_organizer = petition.data.organizer != petition.data.title %}
+{% set show_status = petition.data.status|default(false) %}
 <li>
     <a href="{{ petition.data.url }}">{{ petition.data.title }}</a>
     <p>{{ petition.data.summary|default(petition.data.ask) }}</p>
-    <details>
-        <summary>{% if petition.data.historical|default(false) %}{{ site.labels.letter_details }}{% else %}{{ site.labels.campaign_details }}{% endif %}</summary>
-        <dl>
-            <dt>{{ site.labels.organizer }}</dt><dd>{{ petition.data.organizer }}</dd>
-            <dt>{{ site.labels.eligibility }}</dt><dd>{{ petition.data.eligibility }}</dd>
-            <dt>{{ site.labels.status }}</dt><dd>{{ petition.data.status }}</dd>
-        </dl>
-        <p class="small">{{ reviewed(petition) }}</p>
-    </details>
+    <div class="campaign-meta-clip">
+        <p class="small campaign-meta">
+            {%- if show_organizer -%}
+            <span class="campaign-meta-item">{{ petition.data.organizer }}</span>
+            {%- endif -%}
+            {%- if eligibility -%}
+            <span class="campaign-meta-item">{% if show_organizer %}<span class="campaign-meta-sep"> · </span>{% endif %}{{ eligibility }}</span>
+            {%- endif -%}
+            {%- if show_status -%}
+            <span class="campaign-meta-item">{% if show_organizer or eligibility %}<span class="campaign-meta-sep"> · </span>{% endif %}{{ petition.data.status }}</span>
+            {%- endif -%}
+            <span class="campaign-meta-item">{% if show_organizer or eligibility or show_status %}<span class="campaign-meta-sep"> · </span>{% endif %}<span class="campaign-reviewed">{{ reviewed(petition) }}</span></span>
+        </p>
+    </div>
 </li>
 {% endmacro %}
 {% macro topic_index(groups) %}
