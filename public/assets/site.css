@@ -516,11 +516,26 @@ h3 {
   margin: 0;
 }
 .involvement-grid li > a:first-child {
+  display: block;
   font-size: 17px;
   font-weight: 600;
+  text-wrap: pretty;
+}
+.involvement-grid p,
+.action-links .small {
+  text-wrap: pretty;
+}
+.action-links p:not(.small) {
+  text-wrap: balance;
 }
 .involvement-grid li p {
   margin: 6px 0 0;
+}
+.action-links .small {
+  display: block;
+}
+.action-links .small time {
+  white-space: nowrap;
 }
 .newsletter + h3 {
   margin-top: 32px;
@@ -532,17 +547,6 @@ summary {
 }
 summary:hover {
   text-decoration: underline;
-}
-.action-links summary {
-  font-size: 14px;
-  font-weight: 600;
-}
-.action-links dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 6px 16px;
-  font-size: 14px;
-  margin-top: 0;
 }
 dt {
   font-weight: 600;

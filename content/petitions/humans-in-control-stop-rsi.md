@@ -10,7 +10,7 @@ ask: >-
   A letter to Congress calling for a focused, bipartisan federal law stopping
   AI companies from letting AI build the next, more powerful AI on its own.
 eligibility: U.S. residents (requires a U.S. home address to contact members of Congress).
-status: External letter campaign; confirm availability with organizer
+eligibility_display: U.S. residents only
 url: https://humansincontrol.org/campaigns/stop-rsi/
 sources:
 - humans-in-control-campaign

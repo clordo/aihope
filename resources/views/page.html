@@ -48,15 +48,7 @@
 <li>
     <a href="{{ petition.data.url }}">{{ petition.data.title }}</a>
     <p>{{ petition.data.summary|default(petition.data.ask) }}</p>
-    <details>
-        <summary>{% if petition.data.historical|default(false) %}{{ site.labels.letter_details }}{% else %}{{ site.labels.campaign_details }}{% endif %}</summary>
-        <dl>
-            <dt>{{ site.labels.organizer }}</dt><dd>{{ petition.data.organizer }}</dd>
-            <dt>{{ site.labels.eligibility }}</dt><dd>{{ petition.data.eligibility }}</dd>
-            <dt>{{ site.labels.status }}</dt><dd>{{ petition.data.status }}</dd>
-        </dl>
-        <p class="small">{{ reviewed(petition) }}</p>
-    </details>
+    <p class="small">{{ petition.data.organizer }}{% if petition.data.eligibility_display|default(false) %} · {{ petition.data.eligibility_display }}{% elif petition.data.eligibility|default(false) %} · {{ petition.data.eligibility }}{% endif %}{% if petition.data.status|default(false) %} · {{ petition.data.status }}{% endif %} · {{ reviewed(petition) }}</p>
 </li>
 {% endmacro %}
 {% macro topic_index(groups) %}

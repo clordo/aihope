@@ -97,9 +97,4 @@ labels:
   campaigns: Campaigns & letters
   campaign_note: Independent organizers run these campaigns. Check the terms on each site before signing.
   historical: Historical letters
-  campaign_details: Signing details
-  letter_details: Letter details
-  organizer: Organizer
-  eligibility: Who can sign
-  status: Status
 ---

@@ -254,6 +254,66 @@ fn drafts_are_excluded_and_preview_builds_are_noindex() {
 }
 
 #[test]
+fn petition_eligibility_and_status_are_optional_homepage_fields() {
+    let root = fixture();
+    let pages = compile(root.path(), false).unwrap();
+    let home = pages.iter().find(|page| page["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    let decoded = html_escape::decode_html_entities(home);
+    assert!(decoded.contains("PauseAI US · Last reviewed"));
+    assert!(
+        decoded.contains("Humans in Control Incorporated · U.S. residents only · Last reviewed")
+    );
+    assert!(decoded.contains(
+        "Future of Life Institute · Historical open letter · March 2023 · Last reviewed"
+    ));
+    assert!(!decoded.contains("Signing details"));
+    assert!(!decoded.contains("Letter details"));
+    assert!(!decoded.contains("See the organizer’s signing requirements."));
+    assert!(!decoded.contains("See the organizer’s current signing form and eligibility terms."));
+    assert!(!decoded.contains("External petition; confirm availability with organizer"));
+    assert!(!decoded.contains("External letter campaign; confirm availability with organizer"));
+    assert!(!decoded.contains("External signing form; confirm availability with organizer"));
+    assert!(!decoded.contains("U.S. residents (requires a U.S. home address"));
+
+    let path = root.path().join("content/petitions/global-treaty.md");
+    let original = fs::read_to_string(&path).unwrap();
+    fs::write(
+        &path,
+        original.replace(
+            "organizer: PauseAI US\n",
+            "organizer: PauseAI US\neligibility:\n",
+        ),
+    )
+    .unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(
+        error.contains("eligibility must be a nonempty string when present"),
+        "{error}"
+    );
+    fs::write(&path, original).unwrap();
+
+    let humans = root
+        .path()
+        .join("content/petitions/humans-in-control-stop-rsi.md");
+    let humans_original = fs::read_to_string(&humans).unwrap();
+    fs::write(
+        &humans,
+        humans_original.replace(
+            "eligibility: U.S. residents (requires a U.S. home address to contact members of Congress).\n",
+            "",
+        ),
+    )
+    .unwrap();
+    let error = compile(root.path(), false).unwrap_err();
+    assert!(
+        error.contains("add a nonempty eligibility field"),
+        "{error}"
+    );
+}
+
+#[test]
 fn stylesheet_changes_get_new_urls_and_matching_embedded_content() {
     let root = fixture();
     let original = compile(root.path(), false).unwrap();
