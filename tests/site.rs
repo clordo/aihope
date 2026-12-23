@@ -1041,15 +1041,15 @@ async fn december_23_additions_stay_within_their_sources(app: Application) {
         .assert_see("Although we’re unsure exactly how much this is speeding up the rate of AI capability increases, it suggests that bottlenecks in the research process may be easing.")
         .assert_see("Risk mitigation, such as model safety research, tends to be less automated than model development, in part because its goals are fuzzier.")
         .assert_see("In October, 58% of model development work and 37% of risk mitigation work were at AL4 or above (Figure 11).")
-        .assert_see("That 37% figure is the share of risk mitigation work at AL4 or above.")
-        .assert_see("staff time on model development grew 37% from January to October")
-        .assert_see("time spent on risk mitigation nearly tripled")
+        .assert_see("The 37% in that sentence is the share of risk mitigation work at AL4 or above, while staff time on model development grew 37% from January to October and time spent on risk mitigation nearly tripled.")
+        .assert_dont_see("That 37% figure is the share of risk mitigation work at AL4 or above.")
         .assert_see("Ultimately, our aim is to keep AI from improving itself faster than humans can understand and control it.")
         .assert_see("We have not paused smaller-scale R&D, subfrontier or experimental pretraining runs, or post-training of existing base models.")
         .assert_see("This is Anthropic’s own account of its internal telemetry, not an independent audit.")
         .assert_see("The post says the Automation Index doesn’t cover some restricted research groups.")
         .assert_see("Most of Anthropic’s analysis of humans’ work ends in October 2026.")
-        .assert_see("Anthropic says no area of its research is being done fully autonomously.")
+        .assert_see("Anthropic says: “No area of our research is being done fully autonomously.”")
+        .assert_dont_see("Anthropic says no area of its research is being done fully autonomously.")
         .assert_see_html("https://www.anthropic.com/research/ai-changing-ai-research")
         .assert_dont_see("summer 2027")
         .assert_dont_see("Financial Times")
@@ -1092,7 +1092,8 @@ async fn december_23_additions_stay_within_their_sources(app: Application) {
         .assert_see("Freeze AI Ice Cream Rally @ Sacramento")
         .assert_see("San Francisco · confirm assembly point with organizer")
         .assert_see("London · confirm assembly point with organizer")
-        .assert_see("To Be Announced · confirm assembly point with organizer")
+        .assert_see("Sacramento · location to be announced")
+        .assert_dont_see("To Be Announced · confirm assembly point with organizer")
         .assert_see("March to Freeze AI")
         .assert_see_html("https://marchtofreeze.ai/")
         .assert_see_html("https://luma.com/safeai-wy64")
@@ -1169,6 +1170,14 @@ async fn the_not_found_page_omits_canonical_open_graph_url_and_editorial_actions
                 "{path} should link to {href}"
             );
         }
+        assert!(
+            body.contains(">Newsletter</a>"),
+            "{path} should label the /updates/ recovery link Newsletter"
+        );
+        assert!(
+            !body.contains(">Updates</a>"),
+            "{path} should not label the /updates/ recovery link Updates"
+        );
     }
     app.get("/what-is-rsi/")
         .await

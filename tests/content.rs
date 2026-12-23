@@ -372,23 +372,30 @@ fn stylesheet_changes_get_new_urls_and_matching_embedded_content() {
 
 #[test]
 fn march_to_freeze_event_records_keep_organizer_wording_and_omit_counts() {
-    for path in [
-        "content/events/march-to-freeze-ai-sf.md",
-        "content/events/march-to-freeze-ai-london.md",
+    let source = fs::read_to_string("content/sources/march-to-freeze-ai.md").unwrap();
+    assert!(source.contains("We’ll announce the route nearer the day."));
+    assert!(source.contains("A global treaty to pause frontier AI development"));
+    assert!(source.contains("Implement a global, temporary pause on the training of the most powerful general AI systems, until we know how to build them safely and keep them under democratic control."));
+    assert!(source.contains("We support California’s AB 1 and SB 27 as a starting point. They aren’t strong enough by themselves to stop the danger, but they would be real steps forward."));
+    assert!(
+        source
+            .contains("This event will be family friendly, law-abiding and strictly non-violent.")
+    );
+    assert!(!source.contains("1,110"));
+    assert!(!source.contains("already registered"));
+    assert!(!source.contains("AB 1 would"));
+    assert!(!source.contains("SB 27 would"));
+    for (path, city) in [
+        ("content/events/march-to-freeze-ai-sf.md", "San Francisco"),
+        ("content/events/march-to-freeze-ai-london.md", "London"),
     ] {
         let text = fs::read_to_string(path).unwrap();
-        assert!(text.contains("We’ll announce the route nearer the day."));
-        assert!(text.contains("A global treaty to pause frontier AI development"));
-        assert!(text.contains("Implement a global, temporary pause on the training of the most powerful general AI systems, until we know how to build them safely and keep them under democratic control."));
-        assert!(text.contains("We support California’s AB 1 and SB 27 as a starting point. They aren’t strong enough by themselves to stop the danger, but they would be real steps forward."));
-        assert!(
-            text.contains(
-                "This event will be family friendly, law-abiding and strictly non-violent."
-            )
-        );
+        assert!(text.contains(&format!("A third-party march in {city}.")));
         assert!(text.contains(
             "Consult the organizer for the assembly point, accessibility and registration updates."
         ));
+        assert!(!text.contains("We’ll announce the route nearer the day."));
+        assert!(!text.contains("A global treaty to pause frontier AI development"));
         assert!(!text.contains("1,110"));
         assert!(!text.contains("already registered"));
         assert!(!text.contains("AB 1 would"));
@@ -396,7 +403,8 @@ fn march_to_freeze_event_records_keep_organizer_wording_and_omit_counts() {
     }
     let sacramento = fs::read_to_string("content/events/freeze-ai-sacramento-rally.md").unwrap();
     assert!(sacramento.contains("Joseph Miller and Isha Harris"));
-    assert!(sacramento.contains("To Be Announced"));
+    assert!(sacramento.contains("location: Sacramento · location to be announced"));
+    assert!(sacramento.contains("The listing gives the location as To Be Announced."));
     assert!(sacramento.contains(
         "Consult the organizer for the assembly point, accessibility and registration updates."
     ));

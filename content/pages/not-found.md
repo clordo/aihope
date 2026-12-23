@@ -11,6 +11,6 @@ layout: article
 
 - [What is RSI?](/what-is-rsi/)
 - [On the record](/on-the-record/)
-- [Updates](/updates/)
+- [Newsletter](/updates/)
 - [Sources](/sources/)
 - [Homepage](/)

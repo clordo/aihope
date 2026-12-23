@@ -8,7 +8,7 @@ start: '2027-01-06T12:00:00-08:00'
 end: '2027-01-06T15:00:00-08:00'
 timezone: America/Los_Angeles
 organizer: March to Freeze AI
-location: To Be Announced · confirm assembly point with organizer
+location: Sacramento · location to be announced
 status: scheduled
 url: https://luma.com/safeai-wy64
 sources:
