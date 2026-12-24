@@ -125,6 +125,20 @@ pub fn validate_url(file: &str, url: &str) -> Result<()> {
     ))
 }
 
+fn share_metadata_url(file: &str, url: String) -> Result<String> {
+    validate_url(file, &url)?;
+    if url
+        .chars()
+        .any(|c| matches!(c, '\'' | '>' | '`' | '\\') || c.is_control())
+    {
+        return Err(error(
+            file,
+            format!("use a complete https:// URL instead of {url:?}"),
+        ));
+    }
+    Ok(url)
+}
+
 fn asset(root: &Path, record: &Record, url: &str) -> Result<()> {
     if !url.starts_with("/media/")
         || url.contains("..")
@@ -624,6 +638,11 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
         .ok_or("settings: add the production url")?
         .trim_end_matches('/');
     validate_url(&settings.file, origin)?;
+    let feed_url = share_metadata_url(&settings.file, format!("{origin}/feed.xml"))?;
+    let social_image_url = share_metadata_url(
+        &settings.file,
+        format!("{origin}/media/social-card-1200x630.png"),
+    )?;
     let repo = required(settings, "repository")?;
     validate_url(&settings.file, repo)?;
     if let Some(signup) = site["signup_url"].as_str().filter(|s| !s.is_empty()) {
@@ -740,6 +759,8 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
             serde_json::to_string(&json!({"@context":"https://schema.org","@graph":graph}))
                 .unwrap()
                 .replace('<', "\\u003c");
+        let canonical = share_metadata_url(&page.file, format!("{origin}{path}"))?;
+        let update_article = path.starts_with("/updates/") && path != "/updates/";
         let html = environment
             .get_template("page.html")
             .map_err(|e| e.to_string())?
@@ -748,7 +769,8 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
                 sources => sources, posters => posters, videos => videos, petitions => petitions,
                 events => events, archived_events => archived_events, update_articles => update_articles,
                 build_date => date, noindex => noindex, schema => schema,
-                canonical => format!("{origin}{path}"), repository => repo,
+                canonical => canonical, repository => repo, feed_url => feed_url,
+                social_image_url => social_image_url, update_article => update_article,
                 stylesheet_url => stylesheet_url, script_url => script_url
             ))
             .map_err(|e| error(&page.file, e))?;

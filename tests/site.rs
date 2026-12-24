@@ -610,7 +610,7 @@ async fn the_social_card_is_an_inline_png_on_every_page(app: Application) {
             .await
             .assert_ok()
             .assert_see_html(
-                "https:&#x2f;&#x2f;aihope.fyi/media/social-card-1200x630.png",
+                "https://aihope.fyi/media/social-card-1200x630.png",
             )
             .assert_see_html("property=\"og:image:width\" content=\"1200\"")
             .assert_see_html("property=\"og:image:height\" content=\"630\"")
@@ -618,7 +618,7 @@ async fn the_social_card_is_an_inline_png_on_every_page(app: Application) {
                 "property=\"og:image:alt\" content=\"Warm paper card with the cobalt fan emblem and the line Keep humans in control of AI.\"",
             )
             .assert_see_html(
-                "name=\"twitter:image\" content=\"https:&#x2f;&#x2f;aihope.fyi/media/social-card-1200x630.png\"",
+                "name=\"twitter:image\" content=\"https://aihope.fyi/media/social-card-1200x630.png\"",
             )
             .assert_see_html("name=\"twitter:card\" content=\"summary_large_image\"");
     }
@@ -1216,6 +1216,138 @@ async fn favicon_ico_returns_an_icon_instead_of_the_not_found_page(app: Applicat
         .assert_see_html("href=\"/media/emblem-180.png\"");
 }
 
+fn share_metadata_urls(html: &str) -> Vec<&str> {
+    let mut urls = Vec::new();
+    for marker in [
+        "rel=\"canonical\" href=\"",
+        "rel=\"alternate\" type=\"application/rss+xml\" title=\"ai hope\" href=\"",
+        "property=\"og:url\" content=\"",
+        "property=\"og:image\" content=\"",
+        "name=\"twitter:image\" content=\"",
+    ] {
+        if let Some(start) = html.find(marker) {
+            let rest = &html[start + marker.len()..];
+            let end = rest.find('"').expect("share metadata URL should close");
+            urls.push(&rest[..end]);
+        }
+    }
+    urls
+}
+
+#[laravel::test]
+async fn update_articles_use_article_open_graph_and_clean_share_urls(app: Application) {
+    let article = app
+        .get("/updates/metr-anthropic-assessments/")
+        .await
+        .assert_ok()
+        .text();
+    assert!(
+        article.contains("property=\"og:type\" content=\"article\""),
+        "update articles should use og:type article"
+    );
+    assert!(
+        article.contains("property=\"article:modified_time\" content=\"2026-12-24\""),
+        "update articles should expose article:modified_time from checked"
+    );
+    assert!(
+        !article.contains("property=\"og:type\" content=\"website\""),
+        "update articles should not keep og:type website"
+    );
+
+    for path in ["/", "/updates/", "/on-the-record/"] {
+        let body = app.get(path).await.assert_ok().text();
+        assert!(
+            body.contains("property=\"og:type\" content=\"website\""),
+            "{path} should keep og:type website"
+        );
+        assert!(
+            !body.contains("property=\"og:type\" content=\"article\""),
+            "{path} should not use og:type article"
+        );
+        assert!(
+            !body.contains("property=\"article:modified_time\""),
+            "{path} should omit article:modified_time"
+        );
+    }
+
+    for path in [
+        "/",
+        "/updates/",
+        "/updates/metr-anthropic-assessments/",
+        "/on-the-record/",
+    ] {
+        let body = app.get(path).await.assert_ok().text();
+        let urls = share_metadata_urls(&body);
+        assert_eq!(
+            urls.len(),
+            5,
+            "{path} should emit canonical, RSS, og:url, og:image and twitter:image"
+        );
+        for url in urls {
+            assert!(
+                url.starts_with("https://aihope.fyi"),
+                "{path} share URL should be an absolute https URL, got {url}"
+            );
+            assert!(
+                !url.contains("&#x2f;"),
+                "{path} share URL should not escape slashes, got {url}"
+            );
+        }
+        assert!(
+            body.contains(
+                "rel=\"alternate\" type=\"application/rss+xml\" title=\"ai hope\" href=\"https://aihope.fyi/feed.xml\""
+            ),
+            "{path} should advertise the absolute RSS URL"
+        );
+        assert!(
+            body.contains("rel=\"canonical\" href=\"https://aihope.fyi"),
+            "{path} should emit an unescaped canonical URL"
+        );
+        assert!(
+            !body.contains("https:&#x2f;&#x2f;aihope.fyi"),
+            "{path} should not HTML-escape share metadata URLs"
+        );
+    }
+}
+
+#[laravel::test]
+async fn static_media_feed_assets_and_html_keep_explicit_cache_headers(app: Application) {
+    for path in [
+        "/media/prevent-extinction.svg",
+        "/media/prevent-extinction-1080x1350.png",
+        "/media/social-card-1200x630.png",
+        "/media/car-magnet.jpg",
+        "/media/prevent-extinction-a4.pdf",
+    ] {
+        app.get(path).await.assert_ok().assert_header(
+            "cache-control",
+            "public, max-age=86400, stale-while-revalidate=604800",
+        );
+    }
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_header("cache-control", "public, max-age=300");
+    let manifest: Vec<serde_json::Value> =
+        serde_json::from_str(include_str!(concat!(env!("OUT_DIR"), "/site.json"))).unwrap();
+    for content_type in ["text/css; charset=utf-8", "text/javascript; charset=utf-8"] {
+        let asset = manifest
+            .iter()
+            .find(|item| item["content_type"] == content_type)
+            .unwrap();
+        app.get(asset["path"].as_str().unwrap())
+            .await
+            .assert_ok()
+            .assert_header("cache-control", "public, max-age=31536000, immutable");
+    }
+    for path in ["/", "/updates/", "/updates/metr-anthropic-assessments/"] {
+        app.get(path)
+            .await
+            .assert_ok()
+            .assert_header("cache-control", "no-cache");
+    }
+}
+
 #[laravel::test]
 async fn the_not_found_page_omits_canonical_open_graph_url_and_editorial_actions(app: Application) {
     for path in ["/does-not-exist", "/404/"] {
@@ -1235,6 +1367,22 @@ async fn the_not_found_page_omits_canonical_open_graph_url_and_editorial_actions
         assert!(
             !body.contains("property=\"og:url\""),
             "{path} should omit og:url"
+        );
+        assert!(
+            body.contains("property=\"og:type\" content=\"website\""),
+            "{path} should keep og:type website"
+        );
+        assert!(
+            body.contains(
+                "rel=\"alternate\" type=\"application/rss+xml\" title=\"ai hope\" href=\"https://aihope.fyi/feed.xml\""
+            ),
+            "{path} should advertise the absolute RSS URL"
+        );
+        assert!(
+            body.contains(
+                "property=\"og:image\" content=\"https://aihope.fyi/media/social-card-1200x630.png\""
+            ),
+            "{path} should emit an unescaped og:image URL"
         );
         assert!(
             !body.contains("editorial-actions"),
