@@ -19,6 +19,10 @@ pub fn routes(route: &mut Router) {
                     "content-disposition",
                     "attachment; filename=\"prevent-extinction.svg\"",
                 ),
+                (
+                    "cache-control",
+                    "public, max-age=86400, stale-while-revalidate=604800",
+                ),
             ],
             include_bytes!("../../public/media/prevent-extinction.svg").as_slice(),
         )
@@ -30,6 +34,10 @@ pub fn routes(route: &mut Router) {
                 (
                     "content-disposition",
                     "attachment; filename=\"prevent-extinction-1080x1350.png\"",
+                ),
+                (
+                    "cache-control",
+                    "public, max-age=86400, stale-while-revalidate=604800",
                 ),
             ],
             include_bytes!("../../public/media/prevent-extinction-1080x1350.png").as_slice(),
@@ -43,6 +51,10 @@ pub fn routes(route: &mut Router) {
                     "content-disposition",
                     "inline; filename=\"social-card-1200x630.png\"",
                 ),
+                (
+                    "cache-control",
+                    "public, max-age=86400, stale-while-revalidate=604800",
+                ),
             ],
             include_bytes!("../../public/media/social-card-1200x630.png").as_slice(),
         )
@@ -52,6 +64,10 @@ pub fn routes(route: &mut Router) {
             [
                 ("content-type", "image/jpeg"),
                 ("content-disposition", "inline; filename=\"car-magnet.jpg\""),
+                (
+                    "cache-control",
+                    "public, max-age=86400, stale-while-revalidate=604800",
+                ),
             ],
             include_bytes!("../../public/media/car-magnet.jpg").as_slice(),
         )
@@ -63,6 +79,10 @@ pub fn routes(route: &mut Router) {
                 (
                     "content-disposition",
                     "attachment; filename=\"prevent-extinction-a4.pdf\"",
+                ),
+                (
+                    "cache-control",
+                    "public, max-age=86400, stale-while-revalidate=604800",
                 ),
             ],
             include_bytes!("../../public/media/prevent-extinction-a4.pdf").as_slice(),
@@ -78,6 +98,8 @@ pub fn routes(route: &mut Router) {
         let content_type = page["content_type"].as_str().unwrap().to_owned();
         let cache_control = if path.starts_with("/assets/") {
             "public, max-age=31536000, immutable"
+        } else if path == "/feed.xml" {
+            "public, max-age=300"
         } else {
             "no-cache"
         };

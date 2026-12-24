@@ -80,23 +80,28 @@
     <title>{{ page.data.title }} | {{ site.name }}</title>
     <meta name="description" content="{{ page.data.description }}">
     {% if noindex or page.data.path == '/404/' %}<meta name="robots" content="noindex, nofollow">{% endif %}
-    {% if page.data.path != '/404/' %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+    {% if page.data.path != '/404/' %}<link rel="canonical" href="{{ canonical|safe }}">{% endif %}
     <link rel="icon" type="image/svg+xml" href="/media/emblem.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/media/emblem-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/media/emblem-180.png">
-    <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="{{ feed_url|safe }}">
     <link rel="stylesheet" href="{{ stylesheet_url }}">
+    {% if update_article %}
+    <meta property="og:type" content="article">
+    <meta property="article:modified_time" content="{{ page.data.checked }}">
+    {% else %}
     <meta property="og:type" content="website">
+    {% endif %}
     <meta property="og:title" content="{{ page.data.title }}">
     <meta property="og:description" content="{{ page.data.description }}">
-    {% if page.data.path != '/404/' %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+    {% if page.data.path != '/404/' %}<meta property="og:url" content="{{ canonical|safe }}">{% endif %}
     <meta property="og:site_name" content="{{ site.name }}">
-    <meta property="og:image" content="{{ site.url }}/media/social-card-1200x630.png">
+    <meta property="og:image" content="{{ social_image_url|safe }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Warm paper card with the cobalt fan emblem and the line Keep humans in control of AI.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{{ site.url }}/media/social-card-1200x630.png">
+    <meta name="twitter:image" content="{{ social_image_url|safe }}">
     <script type="application/ld+json">{{ schema|safe }}</script>
     <script src="{{ script_url }}" defer></script>
 </head>
