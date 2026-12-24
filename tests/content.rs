@@ -42,10 +42,13 @@ fn event_downloads_handle_summer_time_and_calendar_escaping() {
     let root = fixture();
     let path = root.path().join("content/events/london-march.md");
     let location = format!("London, UK; {}", "é".repeat(60));
-    let event = fs::read_to_string(&path).unwrap().replace(
-        "London, UK · confirm assembly point with organizer",
-        &location,
-    );
+    let event = fs::read_to_string(&path)
+        .unwrap()
+        .replace("published: false", "published: true")
+        .replace(
+            "London, UK · confirm assembly point with organizer",
+            &location,
+        );
     fs::write(path, event).unwrap();
     let pages = compile(root.path(), false).unwrap();
     let download = pages
@@ -111,16 +114,24 @@ fn archived_events_are_left_out_of_homepage_jsonld() {
             .all(|event| event["name"] != "Ban RSI? — online meetup"),
         "{events:?}"
     );
+    assert!(
+        events
+            .iter()
+            .all(|event| event["name"] != "March Against AI Extinction 2027"),
+        "{events:?}"
+    );
     let london = events
         .iter()
-        .find(|event| event["name"] == "March Against AI Extinction 2027")
+        .find(|event| event["name"] == "March to Freeze AI — London")
         .expect("future event should stay in homepage JSON-LD");
     assert_eq!(london["eventStatus"], "https://schema.org/EventScheduled");
     let archived = home.split_once("data-archived").unwrap().1;
     assert!(archived.contains("Ban RSI? — online meetup"));
     assert!(!archived.contains("Add to calendar"));
 
-    let path = root.path().join("content/events/london-march.md");
+    let path = root
+        .path()
+        .join("content/events/march-to-freeze-ai-london.md");
     let event = fs::read_to_string(&path)
         .unwrap()
         .replace("status: scheduled", "status: cancelled");
@@ -138,7 +149,7 @@ fn archived_events_are_left_out_of_homepage_jsonld() {
     );
     let london = events
         .iter()
-        .find(|event| event["name"] == "March Against AI Extinction 2027")
+        .find(|event| event["name"] == "March to Freeze AI — London")
         .expect("cancelled upcoming event should stay in homepage JSON-LD");
     assert_eq!(london["eventStatus"], "https://schema.org/EventCancelled");
 }
@@ -146,7 +157,23 @@ fn archived_events_are_left_out_of_homepage_jsonld() {
 #[test]
 fn cancelled_and_past_events_have_no_calendar_downloads() {
     let root = fixture();
-    let path = root.path().join("content/events/london-march.md");
+    let unpublished = compile_on(root.path(), false, "2026-12-16").unwrap();
+    assert!(
+        !unpublished
+            .iter()
+            .any(|page| page["path"] == "/events/london-march.ics")
+    );
+    let unpublished_home = unpublished.iter().find(|r| r["path"] == "/").unwrap()["body"]
+        .as_str()
+        .unwrap();
+    assert!(
+        !html_escape::decode_html_entities(unpublished_home).contains("/events/london-march.ics")
+    );
+    assert!(!unpublished_home.contains("March Against AI Extinction 2027"));
+
+    let path = root
+        .path()
+        .join("content/events/march-to-freeze-ai-london.md");
     let event = fs::read_to_string(&path)
         .unwrap()
         .replace("status: scheduled", "status: cancelled");
@@ -155,13 +182,15 @@ fn cancelled_and_past_events_have_no_calendar_downloads() {
     assert!(
         !pages
             .iter()
-            .any(|page| page["path"] == "/events/london-march.ics")
+            .any(|page| page["path"] == "/events/march-to-freeze-ai-london.ics")
     );
     let home = pages.iter().find(|r| r["path"] == "/").unwrap()["body"]
         .as_str()
         .unwrap();
     assert!(home.contains("Cancelled"));
-    assert!(!html_escape::decode_html_entities(home).contains("/events/london-march.ics"));
+    assert!(
+        !html_escape::decode_html_entities(home).contains("/events/march-to-freeze-ai-london.ics")
+    );
     let later = compile_on(root.path(), false, "2027-04-11").unwrap();
     let home = later.iter().find(|r| r["path"] == "/").unwrap()["body"]
         .as_str()
