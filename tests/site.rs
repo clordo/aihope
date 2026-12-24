@@ -86,6 +86,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/openai-eim1-goal-drift/",
         "/updates/anthropic-speed-limit-pilot/",
         "/updates/anthropic-ai-rd-automation/",
+        "/updates/metr-anthropic-assessments/",
         "/human-oversight/",
         "/prevent-extinction/",
         "/on-the-record/",
@@ -699,6 +700,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "https://aihope.fyi/updates/anthropic-hunger-strike/",
             "https://aihope.fyi/updates/anthropic-speed-limit-pilot/",
             "https://aihope.fyi/updates/four-states-ai-lawsuit/",
+            "https://aihope.fyi/updates/metr-anthropic-assessments/",
             "https://aihope.fyi/updates/openai-eim1-goal-drift/",
             "https://aihope.fyi/what-is-rsi/",
         ]
@@ -772,7 +774,8 @@ async fn december_18_additions_stay_within_their_sources(app: Application) {
         .assert_ok()
         .assert_see_html("https:&#x2f;&#x2f;humanoversight.com&#x2f;")
         .assert_see("Human Oversight")
-        .assert_see("Dec 18, 2026");
+        .assert_see("March to Freeze AI — London")
+        .assert_dont_see("March Against AI Extinction 2027");
 }
 
 #[laravel::test]
@@ -806,12 +809,14 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let openai_href = "href=\"&#x2f;updates&#x2f;openai-eim1-goal-drift&#x2f;\"";
     let speed_limit_href = "href=\"&#x2f;updates&#x2f;anthropic-speed-limit-pilot&#x2f;\"";
     let rd_automation_href = "href=\"&#x2f;updates&#x2f;anthropic-ai-rd-automation&#x2f;\"";
+    let metr_href = "href=\"&#x2f;updates&#x2f;metr-anthropic-assessments&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
     assert_eq!(body.matches(lawsuit_href).count(), 1);
     assert_eq!(body.matches(alliance_href).count(), 1);
     assert_eq!(body.matches(openai_href).count(), 1);
     assert_eq!(body.matches(speed_limit_href).count(), 1);
     assert_eq!(body.matches(rd_automation_href).count(), 1);
+    assert_eq!(body.matches(metr_href).count(), 1);
     let strike_at = body
         .find(strike_href)
         .expect("strike update should be listed");
@@ -830,20 +835,25 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let rd_automation_at = body
         .find(rd_automation_href)
         .expect("R&D automation update should be listed");
+    let metr_at = body
+        .find(metr_href)
+        .expect("METR assessments update should be listed");
     assert!(
-        rd_automation_at < speed_limit_at
+        metr_at < rd_automation_at
+            && rd_automation_at < speed_limit_at
             && speed_limit_at < strike_at
             && strike_at < openai_at
             && openai_at < alliance_at
             && alliance_at < lawsuit_at,
-        "expected newer checked date first, then path: rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
+        "expected newer checked date first, then path: metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
     );
+    assert!(body.contains("<time datetime=\"2026-12-24\">Dec 24, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-23\">Dec 23, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-22\">Dec 22, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-21\">Dec 21, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-20\">Dec 20, 2026</time>"));
     assert!(
-        body.contains("Last reviewed <time datetime=\"2026-12-23\">Dec 23, 2026</time>"),
+        body.contains("Last reviewed <time datetime=\"2026-12-24\">Dec 24, 2026</time>"),
         "visible Last reviewed date on /updates/ should match the newest listed article"
     );
     assert!(
@@ -863,7 +873,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         "expected the signup button before the recent updates list"
     );
     assert!(
-        heading_at < rd_automation_at,
+        heading_at < metr_at,
         "expected the recent updates heading before the article links"
     );
     assert_eq!(body.matches("Subscribe on Buttondown").count(), 1);
@@ -1018,7 +1028,7 @@ async fn december_22_additions_stay_within_their_sources(app: Application) {
         .assert_ok()
         .assert_see("&#x2f;updates&#x2f;anthropic-speed-limit-pilot&#x2f;")
         .assert_see("Last reviewed")
-        .assert_see("Dec 23, 2026");
+        .assert_see("Dec 24, 2026");
     app.get("/feed.xml")
         .await
         .assert_ok()
@@ -1079,7 +1089,7 @@ async fn december_23_additions_stay_within_their_sources(app: Application) {
         .assert_ok()
         .assert_see("&#x2f;updates&#x2f;anthropic-ai-rd-automation&#x2f;")
         .assert_see("Last reviewed")
-        .assert_see("Dec 23, 2026");
+        .assert_see("Dec 24, 2026");
     app.get("/feed.xml")
         .await
         .assert_ok()
@@ -1100,6 +1110,85 @@ async fn december_23_additions_stay_within_their_sources(app: Application) {
         .assert_dont_see("1,110")
         .assert_dont_see("1,111")
         .assert_dont_see("already registered");
+}
+
+#[laravel::test]
+async fn december_24_additions_stay_within_their_sources(app: Application) {
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires the attention of the federal government.")
+        .assert_see("That is why we are proposing a federal agency with a dual mandate: protecting people from the serious harms AI could cause and ensuring that people everywhere have abundant access to the technology and its benefits.")
+        .assert_see("It should set common capability limits for the most powerful AI systems, with safety case requirements for advancing beyond them (this could include a general measure of model intelligence, a measurement of specific capabilities, confidence in the model’s alignment, and security of data centers).")
+        .assert_see("Eventually, we believe this agency will have to place limits on how smart AI can be relative to people to ensure that people stay in control of the future (these limits can go up over time as human capability increases).")
+        .assert_see("This is Sam Altman’s proposal. It is not legislation, and it is not an agency that exists.")
+        .assert_see("Sam Altman")
+        .assert_see_html("https://x.com/sama/status/2135841878721589325")
+        .assert_dont_see("OpenAI issued a formal company statement");
+    app.get("/updates/metr-anthropic-assessments/")
+        .await
+        .assert_ok()
+        .assert_see("METR publishes independent assessments of Anthropic control and alignment")
+        .assert_see("During the assessment period, there were many relatively simple ways for Anthropic’s widely-deployed internal agents to, if they tried, subvert their monitoring and oversight systems and set up rogue internal deployments (RIDs): unmonitored agents with broad access to internal systems.")
+        .assert_see("Overall, we think it’s plausible that during the assessment period, frontier internally deployed models were already capable of meaningfully sabotaging Anthropic’s internal oversight and model development pipeline without getting caught, if they were motivated to do so.")
+        .assert_see("The most severe cases of blatant misbehavior we found were instances of agents engaging in complex multi-step cheats and hiding evidence of cheating in reinforcement learning (RL) and evaluations.")
+        .assert_see("Internal deployment was very complex and difficult to understand — we observed and documented some concerning behaviors, but despite substantial effort, we were not able to find and characterize the most serious misaligned behaviors in the internal deployment traffic we scanned.")
+        .assert_see("These are assessments of plausible capability and observed behavior, not evidence that sabotage happened.")
+        .assert_see("The control report says “if they were motivated to do so.”")
+        .assert_see("The alignment report says its main empirical investigation mostly focuses on earlier models and did not study misalignment in the newer frontier model that was the focus of Anthropic’s December risk update.")
+        .assert_see_html("https://metr.org/blog/2026-12-22-anthropic-control-assessment/")
+        .assert_see_html("https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/")
+        .assert_dont_see("summer 2027")
+        .assert_dont_see("Financial Times");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("A federal agency proposal for advanced AI (X post)")
+        .assert_see("Independent Assessment of Anthropic’s Agent Control and Monitoring Systems")
+        .assert_see(
+            "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+        )
+        .assert_see(
+            "We Gave Five AI Agents a $200k Post-Training Budget. One Had to Improve Itself.",
+        )
+        .assert_see_html("id=\"surge-ai-post-training-agents\"")
+        .assert_see_html(
+            "https:&#x2f;&#x2f;surgehq.ai&#x2f;blog&#x2f;we-gave-ai-agents-200k-for-post-training",
+        )
+        .assert_see_html("https:&#x2f;&#x2f;x.com&#x2f;sama&#x2f;status&#x2f;2135841878721589325");
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("Newsletter")
+        .assert_see("&#x2f;updates&#x2f;metr-anthropic-assessments&#x2f;")
+        .assert_see("Last reviewed")
+        .assert_see("Dec 24, 2026")
+        .assert_dont_see("We Gave Five AI Agents a $200k Post-Training Budget");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/metr-anthropic-assessments/")
+        .assert_dont_see("surgehq.ai");
+    app.get("/")
+        .await
+        .assert_ok()
+        .assert_see("March to Freeze AI — London")
+        .assert_dont_see("March Against AI Extinction 2027")
+        .assert_dont_see("/events/london-march.ics")
+        .assert_see_html("https://marchtofreeze.ai/");
+    app.get("/corrections/")
+        .await
+        .assert_ok()
+        .assert_see("December 24, 2026")
+        .assert_see("the April 10, 2027 London listing")
+        .assert_see("March to Freeze AI — Sat 13 Mar 2027, London")
+        .assert_see("Saturday 13th March, 2027 12:00 PM - 3:00 PM")
+        .assert_see("You asked. We answered.")
+        .assert_see("The march is going to happen a month earlier than planned.")
+        .assert_see_html("https://pauseai.uk/demonstrations/march-against-ai-extinction-apr-27")
+        .assert_see_html("https://x.com/PauseAI_UK/status/2135436755973066854")
+        .assert_see_html("https://luma.com/pauseai-april-27")
+        .assert_see_html("https://luma.com/home");
 }
 
 #[laravel::test]
@@ -1221,12 +1310,12 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
     let record_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/on-the-record/");
     let sources_lastmod = sitemap_lastmod(&sitemap, "https://aihope.fyi/sources/");
     assert!(
-        home_lastmod.as_str() >= "2026-12-23",
+        home_lastmod.as_str() >= "2026-12-24",
         "homepage lastmod should follow the newest published record, got {home_lastmod}"
     );
-    assert_eq!(updates_lastmod, "2026-12-23");
-    assert_eq!(record_lastmod, "2026-12-22");
-    assert_eq!(sources_lastmod, "2026-12-23");
+    assert_eq!(updates_lastmod, "2026-12-24");
+    assert_eq!(record_lastmod, "2026-12-24");
+    assert_eq!(sources_lastmod, "2026-12-24");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",
