@@ -87,6 +87,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/anthropic-speed-limit-pilot/",
         "/updates/anthropic-ai-rd-automation/",
         "/updates/metr-anthropic-assessments/",
+        "/updates/fmf-accord-progress/",
         "/human-oversight/",
         "/prevent-extinction/",
         "/on-the-record/",
@@ -699,6 +700,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "https://aihope.fyi/updates/anthropic-ai-rd-automation/",
             "https://aihope.fyi/updates/anthropic-hunger-strike/",
             "https://aihope.fyi/updates/anthropic-speed-limit-pilot/",
+            "https://aihope.fyi/updates/fmf-accord-progress/",
             "https://aihope.fyi/updates/four-states-ai-lawsuit/",
             "https://aihope.fyi/updates/metr-anthropic-assessments/",
             "https://aihope.fyi/updates/openai-eim1-goal-drift/",
@@ -810,6 +812,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let speed_limit_href = "href=\"&#x2f;updates&#x2f;anthropic-speed-limit-pilot&#x2f;\"";
     let rd_automation_href = "href=\"&#x2f;updates&#x2f;anthropic-ai-rd-automation&#x2f;\"";
     let metr_href = "href=\"&#x2f;updates&#x2f;metr-anthropic-assessments&#x2f;\"";
+    let fmf_href = "href=\"&#x2f;updates&#x2f;fmf-accord-progress&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
     assert_eq!(body.matches(lawsuit_href).count(), 1);
     assert_eq!(body.matches(alliance_href).count(), 1);
@@ -817,6 +820,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert_eq!(body.matches(speed_limit_href).count(), 1);
     assert_eq!(body.matches(rd_automation_href).count(), 1);
     assert_eq!(body.matches(metr_href).count(), 1);
+    assert_eq!(body.matches(fmf_href).count(), 1);
     let strike_at = body
         .find(strike_href)
         .expect("strike update should be listed");
@@ -838,22 +842,27 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let metr_at = body
         .find(metr_href)
         .expect("METR assessments update should be listed");
+    let fmf_at = body
+        .find(fmf_href)
+        .expect("FMF Accord progress update should be listed");
     assert!(
-        metr_at < rd_automation_at
+        fmf_at < metr_at
+            && metr_at < rd_automation_at
             && rd_automation_at < speed_limit_at
             && speed_limit_at < strike_at
             && strike_at < openai_at
             && openai_at < alliance_at
             && alliance_at < lawsuit_at,
-        "expected newer checked date first, then path: metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
+        "expected newer checked date first, then path: fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
     );
+    assert!(body.contains("<time datetime=\"2026-12-26\">Dec 26, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-24\">Dec 24, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-23\">Dec 23, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-22\">Dec 22, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-21\">Dec 21, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-20\">Dec 20, 2026</time>"));
     assert!(
-        body.contains("Last reviewed <time datetime=\"2026-12-24\">Dec 24, 2026</time>"),
+        body.contains("Last reviewed <time datetime=\"2026-12-26\">Dec 26, 2026</time>"),
         "visible Last reviewed date on /updates/ should match the newest listed article"
     );
     assert!(
@@ -873,7 +882,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         "expected the signup button before the recent updates list"
     );
     assert!(
-        heading_at < metr_at,
+        heading_at < fmf_at,
         "expected the recent updates heading before the article links"
     );
     assert_eq!(body.matches("Subscribe on Buttondown").count(), 1);
@@ -1193,6 +1202,57 @@ async fn december_24_additions_stay_within_their_sources(app: Application) {
 }
 
 #[laravel::test]
+async fn december_26_additions_stay_within_their_sources(app: Application) {
+    app.get("/updates/fmf-accord-progress/")
+        .await
+        .assert_ok()
+        .assert_see("Frontier Model Forum reports progress on White House Accord commitments")
+        .assert_see("On December 4, the Frontier Model Forum (FMF) established a technical committee that brings together the signatories of the White House Accord on Super Intelligence and its Joint Commitment on Frontier Responsibilities: Amazon, Anthropic, Google, Meta, Microsoft, NVIDIA, OpenAI and SpaceXSI.")
+        .assert_see("We are pleased to welcome the Accord’s latest signatories, Amazon and Microsoft, to the committee.")
+        .assert_see("The White House Accord sets out four voluntary commitments that work as layers of controls and oversight: robust internal controls, internal assurance, external assessments and independent board oversight.")
+        .assert_see("Each signatory will ensure they have minimum internal standards in place by January 31, 2027, informed by FMF best practices.")
+        .assert_see("As part of their assurance commitments under the Accord, signatories have all confirmed that by December 31, 2026, they will have designated internal assurance teams in place and partnered with an independent external firm or firms to carry out assessments of whether internal controls are operating as intended.")
+        .assert_see("As announced earlier this month, each signatory will have an independent committee of its board meet by January 31, 2027, to review its progress on the Accord’s commitments.")
+        .assert_see("These are voluntary, industry-coordinated commitments described by the Frontier Model Forum.")
+        .assert_see("They are oversight and assurance commitments related to keeping frontier systems under control.")
+        .assert_see("The December 23 page does not describe them as law, a ban, statutory enforcement, penalties, or mandatory public disclosure of assessment results.")
+        .assert_see("It does not mention recursive self-improvement.")
+        .assert_see("This update is not an RSI ban.")
+        .assert_see_html("https://www.frontiermodelforum.org/updates/progress-update-fmf-technical-committee-advances-implementation-of-white-house-accord-commitments/")
+        .assert_see_html("https://www.frontiermodelforum.org/updates/frontier-model-forum-establishes-technical-committee-to-advance-white-house-voluntary-commitments/")
+        .assert_dont_see("statutory ban")
+        .assert_dont_see("RSI ban in force");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("As part of their assurance commitments under the Accord, signatories have all confirmed that by December 31, 2026, they will have designated internal assurance teams in place and partnered with an independent external firm or firms to carry out assessments of whether internal controls are operating as intended.")
+        .assert_see("These are voluntary, industry-coordinated oversight and assurance commitments. They are not a law, a ban, or an RSI ban.")
+        .assert_see("Frontier Model Forum")
+        .assert_see_html("https://www.frontiermodelforum.org/updates/progress-update-fmf-technical-committee-advances-implementation-of-white-house-accord-commitments/");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Progress Update: FMF Technical Committee Advances Implementation of White House Accord Commitments")
+        .assert_see("Frontier Model Forum Establishes Technical Committee to Advance White House Voluntary Commitments")
+        .assert_see_html("id=\"fmf-accord-progress-2026-12-23\"")
+        .assert_see_html("id=\"fmf-technical-committee-2026-12-04\"")
+        .assert_see_html(
+            "https:&#x2f;&#x2f;www.frontiermodelforum.org&#x2f;updates&#x2f;progress-update-fmf-technical-committee-advances-implementation-of-white-house-accord-commitments&#x2f;",
+        );
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("Newsletter")
+        .assert_see("&#x2f;updates&#x2f;fmf-accord-progress&#x2f;")
+        .assert_see("Last reviewed")
+        .assert_see("Dec 26, 2026");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/fmf-accord-progress/");
+}
+
+#[laravel::test]
 async fn favicon_ico_returns_an_icon_instead_of_the_not_found_page(app: Application) {
     let body = app
         .get("/favicon.ico")
@@ -1314,9 +1374,9 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
         home_lastmod.as_str() >= "2026-12-24",
         "homepage lastmod should follow the newest published record, got {home_lastmod}"
     );
-    assert_eq!(updates_lastmod, "2026-12-24");
-    assert_eq!(record_lastmod, "2026-12-24");
-    assert_eq!(sources_lastmod, "2026-12-24");
+    assert_eq!(updates_lastmod, "2026-12-26");
+    assert_eq!(record_lastmod, "2026-12-26");
+    assert_eq!(sources_lastmod, "2026-12-26");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",
