@@ -589,7 +589,7 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
         .filter(|page| {
             page.data["path"]
                 .as_str()
-                .is_some_and(|path| path.starts_with("/updates/") && path != "/updates/")
+                .is_some_and(is_update_article_path)
         })
         .map(checked_of)
         .max()
@@ -673,7 +673,7 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
         .filter(|page| {
             page.data["path"]
                 .as_str()
-                .is_some_and(|path| path.starts_with("/updates/") && path != "/updates/")
+                .is_some_and(is_update_article_path)
         })
         .collect();
     update_articles.sort_by(|a, b| {
@@ -783,6 +783,10 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
             .unwrap()
             .cmp(a.data["checked"].as_str().unwrap())
             .then_with(|| {
+                is_update_article_path(b.data["path"].as_str().unwrap())
+                    .cmp(&is_update_article_path(a.data["path"].as_str().unwrap()))
+            })
+            .then_with(|| {
                 a.data["path"]
                     .as_str()
                     .unwrap()
@@ -851,6 +855,10 @@ fn records_source<'a>(records: &'a BTreeMap<String, Record>, id: &Value) -> Opti
 
 fn checked_of(record: &Record) -> &str {
     record.data["checked"].as_str().unwrap_or("")
+}
+
+fn is_update_article_path(path: &str) -> bool {
+    path.starts_with("/updates/") && path != "/updates/"
 }
 
 fn newest_checked<'a>(dates: impl IntoIterator<Item = &'a str>) -> String {

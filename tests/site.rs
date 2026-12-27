@@ -709,13 +709,33 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
     );
     for pair in items.windows(2) {
         let (earlier, later) = (&pair[0], &pair[1]);
+        let earlier_update = is_update_article_url(&earlier.path);
+        let later_update = is_update_article_url(&later.path);
         let newest_first = earlier.published > later.published
-            || (earlier.published == later.published && earlier.path < later.path);
+            || (earlier.published == later.published
+                && ((earlier_update && !later_update)
+                    || (earlier_update == later_update && earlier.path < later.path)));
         assert!(
             newest_first,
-            "expected newest checked date first, then path: {earlier:?} before {later:?}"
+            "expected newest checked date first, then same-day update articles, then path: {earlier:?} before {later:?}"
         );
     }
+    let metr_at = items
+        .iter()
+        .position(|item| item.path == "https://aihope.fyi/updates/metr-anthropic-assessments/")
+        .expect("METR assessments update should be in the feed");
+    let corrections_at = items
+        .iter()
+        .position(|item| item.path == "https://aihope.fyi/corrections/")
+        .expect("corrections page should be in the feed");
+    assert!(
+        metr_at < corrections_at,
+        "same-day update articles should appear before other pages: metr {metr_at}, corrections {corrections_at}"
+    );
+}
+
+fn is_update_article_url(url: &str) -> bool {
+    url.starts_with("https://aihope.fyi/updates/") && url != "https://aihope.fyi/updates/"
 }
 
 #[laravel::test]
