@@ -86,6 +86,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/openai-eim1-goal-drift/",
         "/updates/anthropic-speed-limit-pilot/",
         "/updates/anthropic-ai-rd-automation/",
+        "/updates/anthropic-aird-risk-update/",
         "/updates/metr-anthropic-assessments/",
         "/updates/fmf-accord-progress/",
         "/human-oversight/",
@@ -698,6 +699,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "https://aihope.fyi/corrections/",
             "https://aihope.fyi/updates/alliance-sf-pi-motion/",
             "https://aihope.fyi/updates/anthropic-ai-rd-automation/",
+            "https://aihope.fyi/updates/anthropic-aird-risk-update/",
             "https://aihope.fyi/updates/anthropic-hunger-strike/",
             "https://aihope.fyi/updates/anthropic-speed-limit-pilot/",
             "https://aihope.fyi/updates/fmf-accord-progress/",
@@ -831,6 +833,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let openai_href = "href=\"&#x2f;updates&#x2f;openai-eim1-goal-drift&#x2f;\"";
     let speed_limit_href = "href=\"&#x2f;updates&#x2f;anthropic-speed-limit-pilot&#x2f;\"";
     let rd_automation_href = "href=\"&#x2f;updates&#x2f;anthropic-ai-rd-automation&#x2f;\"";
+    let aird_risk_href = "href=\"&#x2f;updates&#x2f;anthropic-aird-risk-update&#x2f;\"";
     let metr_href = "href=\"&#x2f;updates&#x2f;metr-anthropic-assessments&#x2f;\"";
     let fmf_href = "href=\"&#x2f;updates&#x2f;fmf-accord-progress&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
@@ -839,6 +842,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert_eq!(body.matches(openai_href).count(), 1);
     assert_eq!(body.matches(speed_limit_href).count(), 1);
     assert_eq!(body.matches(rd_automation_href).count(), 1);
+    assert_eq!(body.matches(aird_risk_href).count(), 1);
     assert_eq!(body.matches(metr_href).count(), 1);
     assert_eq!(body.matches(fmf_href).count(), 1);
     let strike_at = body
@@ -859,6 +863,9 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let rd_automation_at = body
         .find(rd_automation_href)
         .expect("R&D automation update should be listed");
+    let aird_risk_at = body
+        .find(aird_risk_href)
+        .expect("AI R&D risk update should be listed");
     let metr_at = body
         .find(metr_href)
         .expect("METR assessments update should be listed");
@@ -866,15 +873,17 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         .find(fmf_href)
         .expect("FMF Accord progress update should be listed");
     assert!(
-        fmf_at < metr_at
+        aird_risk_at < fmf_at
+            && fmf_at < metr_at
             && metr_at < rd_automation_at
             && rd_automation_at < speed_limit_at
             && speed_limit_at < strike_at
             && strike_at < openai_at
             && openai_at < alliance_at
             && alliance_at < lawsuit_at,
-        "expected newer checked date first, then path: fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
+        "expected newer checked date first, then path: aird-risk {aird_risk_at}, fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
     );
+    assert!(body.contains("<time datetime=\"2026-12-28\">Dec 28, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-26\">Dec 26, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-24\">Dec 24, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-23\">Dec 23, 2026</time>"));
@@ -882,7 +891,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert!(body.contains("<time datetime=\"2026-12-21\">Dec 21, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-20\">Dec 20, 2026</time>"));
     assert!(
-        body.contains("Last reviewed <time datetime=\"2026-12-26\">Dec 26, 2026</time>"),
+        body.contains("Last reviewed <time datetime=\"2026-12-28\">Dec 28, 2026</time>"),
         "visible Last reviewed date on /updates/ should match the newest listed article"
     );
     assert!(
@@ -1273,6 +1282,66 @@ async fn december_26_additions_stay_within_their_sources(app: Application) {
 }
 
 #[laravel::test]
+async fn december_28_additions_stay_within_their_sources(app: Application) {
+    app.get("/updates/anthropic-aird-risk-update/")
+        .await
+        .assert_ok()
+        .assert_see("Anthropic publishes AI R&D Risk Update: December 2026")
+        .assert_see("On December 10, 2026, Anthropic published")
+        .assert_see("This report is an update to our August 2026 Risk Report in which we discuss the risk implications of a recently developed internal model (“Model 7”) that crosses our Responsible Scaling Policy’s (RSP) threshold for “Automated R&D in key domains.”")
+        .assert_see("This does not mean that we believe our models are capable of fully automating AI R&D—in fact, we believe this is not the case.")
+        .assert_see("In our August Risk Report, we said that catastrophic risks from this threat model were low. We now think the best way to describe these catastrophic risks is as “uncertain.”")
+        .assert_see("We have chosen to delay this training run by at least six weeks, from November 2026 to January 2027, primarily in order to allow time for us to strengthen the security measures protecting its model weights and to make general progress on alignment.")
+        .assert_see("We have experimentally adopted a policy that, for the first 14 days after training each model that advances the frontier of capabilities, we will not apply that model to research aimed at improving the capabilities of future frontier AI models.")
+        .assert_see("(This policy was not in effect for the internal deployment of existing models described in this update and may be revised over time.)")
+        .assert_see("This is Anthropic’s own account. It is not independent verification, not a law, and not an RSI ban.")
+        .assert_see("The report itself says the models are not capable of fully automating AI R&D.")
+        .assert_see("The report is dated December 10, 2026.")
+        .assert_see_html("https://www.anthropic.com/document/dec-2026-aird-risk-update")
+        .assert_see_html("href=\"/updates/anthropic-speed-limit-pilot/\"")
+        .assert_see_html("href=\"/updates/anthropic-ai-rd-automation/\"")
+        .assert_dont_see("threshold1")
+        .assert_dont_see("fully automating AI R&D is already underway");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("AI is, in many ways, even more dangerous than nuclear weapons.")
+        .assert_see("Not only could it destabilize our banking system, healthcare system and critical infrastructure, but experts increasingly warn it poses an EXISTENTIAL threat to humanity.")
+        .assert_see("CONGRESS MUST ACT")
+        .assert_see("does not itself say “pause” or “ban superintelligence.”")
+        .assert_see("This is one senator’s statement. It is not legislation, and it is not a pause in force.")
+        .assert_see("Sen. Bernie Sanders")
+        .assert_see("December 27, 2026")
+        .assert_see_html("https://x.com/BernieSanders/status/2137322641950425233")
+        .assert_see("pause advanced AI and force the administration to negotiate a treaty with China to ban superintelligence.")
+        .assert_dont_see("pause advanced AI and ban superintelligence");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("AI R&D Risk Update: December 2026")
+        .assert_see("AI is even more dangerous than nuclear weapons (X post)")
+        .assert_see_html("id=\"anthropic-dec-2026-aird-risk-update\"")
+        .assert_see_html("id=\"sanders-x-2026-12-27\"")
+        .assert_see_html(
+            "https:&#x2f;&#x2f;www.anthropic.com&#x2f;document&#x2f;dec-2026-aird-risk-update",
+        )
+        .assert_see_html(
+            "https:&#x2f;&#x2f;x.com&#x2f;BernieSanders&#x2f;status&#x2f;2137322641950425233",
+        );
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("Newsletter")
+        .assert_see("&#x2f;updates&#x2f;anthropic-aird-risk-update&#x2f;")
+        .assert_see("Last reviewed")
+        .assert_see("Dec 28, 2026");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/anthropic-aird-risk-update/");
+}
+
+#[laravel::test]
 async fn favicon_ico_returns_an_icon_instead_of_the_not_found_page(app: Application) {
     let body = app
         .get("/favicon.ico")
@@ -1293,6 +1362,28 @@ async fn favicon_ico_returns_an_icon_instead_of_the_not_found_page(app: Applicat
         .assert_ok()
         .assert_see_html("href=\"/media/emblem.svg\"")
         .assert_see_html("href=\"/media/emblem-32.png\"")
+        .assert_see_html("href=\"/media/emblem-180.png\"");
+}
+
+#[laravel::test]
+async fn apple_touch_icon_png_returns_the_root_icon(app: Application) {
+    let body = app
+        .get("/apple-touch-icon.png")
+        .await
+        .assert_ok()
+        .assert_header("content-type", "image/png")
+        .text();
+    assert!(
+        !body.contains("This page isn’t here."),
+        "apple-touch-icon.png should not return the not-found page"
+    );
+    assert!(
+        !body.contains("<!doctype html>"),
+        "apple-touch-icon.png should not return HTML"
+    );
+    app.get("/")
+        .await
+        .assert_ok()
         .assert_see_html("href=\"/media/emblem-180.png\"");
 }
 
@@ -1394,9 +1485,9 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
         home_lastmod.as_str() >= "2026-12-24",
         "homepage lastmod should follow the newest published record, got {home_lastmod}"
     );
-    assert_eq!(updates_lastmod, "2026-12-26");
-    assert_eq!(record_lastmod, "2026-12-26");
-    assert_eq!(sources_lastmod, "2026-12-26");
+    assert_eq!(updates_lastmod, "2026-12-28");
+    assert_eq!(record_lastmod, "2026-12-28");
+    assert_eq!(sources_lastmod, "2026-12-28");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",
