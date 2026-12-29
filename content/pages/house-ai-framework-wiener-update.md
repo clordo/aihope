@@ -1,11 +1,11 @@
 ---
 id: house-ai-framework-wiener-update
 kind: page
-title: House Democrats’ December 16 AI framework and a December 27 Wiener remark
+title: House Democrats’ AI framework calls for recursive self-improvement rules
 published: true
 checked: '2026-12-29'
 path: /updates/house-ai-framework-wiener/
-description: "What the House Democratic Commission on AI and the Innovation Economy said in a December 16, 2026 policy framework, and what the Los Angeles Times reported Rep.-elect Scott Wiener saying on December 27, 2026, including that the framework is not an introduced bill and does not call for a ban on RSI or superintelligence."
+description: "A December 16 policy framework from a House Democratic commission calls for regulating potentially dangerous recursive self-improvement, and Rep.-elect Scott Wiener warned about the risk in a December 27 Los Angeles Times report."
 layout: article
 claim: house-ai-framework-wiener
 feed: true

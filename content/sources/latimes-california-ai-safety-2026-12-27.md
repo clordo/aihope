@@ -11,4 +11,4 @@ publisher: Los Angeles Times · Clara Harter
 date_note: "December 27, 2026; checked December 29, 2026"
 ---
 
-A December 27, 2026 Los Angeles Times article by Clara Harter, Staff Writer, published at 3 AM PT. The visible headline is “Washington failed on AI safety all year. How Californians in Congress want to change that”. The article says: “We need to slow down advanced development,” said Rep.-elect Scott Wiener (D-San Francisco). “We are on the brink of recursive self-improvement, which just creates unbelievable risk for loss of control.” Those two sentences are kept as separate quotations. The article gives no separate date for when Wiener spoke, so the statement is dated to this publication date. This is press reporting of one representative-elect’s remarks. It is not legislation, and it is not a ban.
+Reporting on how California lawmakers want Congress to approach AI safety. It quotes Rep.-elect Scott Wiener (D-San Francisco): “We are on the brink of recursive self-improvement, which just creates unbelievable risk for loss of control.” The article does not give a separate date for his remarks.
