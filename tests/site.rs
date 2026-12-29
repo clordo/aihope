@@ -87,6 +87,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/anthropic-speed-limit-pilot/",
         "/updates/anthropic-ai-rd-automation/",
         "/updates/anthropic-aird-risk-update/",
+        "/updates/house-ai-framework-wiener/",
         "/updates/metr-anthropic-assessments/",
         "/updates/fmf-accord-progress/",
         "/human-oversight/",
@@ -704,6 +705,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "https://aihope.fyi/updates/anthropic-speed-limit-pilot/",
             "https://aihope.fyi/updates/fmf-accord-progress/",
             "https://aihope.fyi/updates/four-states-ai-lawsuit/",
+            "https://aihope.fyi/updates/house-ai-framework-wiener/",
             "https://aihope.fyi/updates/metr-anthropic-assessments/",
             "https://aihope.fyi/updates/openai-eim1-goal-drift/",
             "https://aihope.fyi/what-is-rsi/",
@@ -834,6 +836,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let speed_limit_href = "href=\"&#x2f;updates&#x2f;anthropic-speed-limit-pilot&#x2f;\"";
     let rd_automation_href = "href=\"&#x2f;updates&#x2f;anthropic-ai-rd-automation&#x2f;\"";
     let aird_risk_href = "href=\"&#x2f;updates&#x2f;anthropic-aird-risk-update&#x2f;\"";
+    let house_ai_href = "href=\"&#x2f;updates&#x2f;house-ai-framework-wiener&#x2f;\"";
     let metr_href = "href=\"&#x2f;updates&#x2f;metr-anthropic-assessments&#x2f;\"";
     let fmf_href = "href=\"&#x2f;updates&#x2f;fmf-accord-progress&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
@@ -843,6 +846,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert_eq!(body.matches(speed_limit_href).count(), 1);
     assert_eq!(body.matches(rd_automation_href).count(), 1);
     assert_eq!(body.matches(aird_risk_href).count(), 1);
+    assert_eq!(body.matches(house_ai_href).count(), 1);
     assert_eq!(body.matches(metr_href).count(), 1);
     assert_eq!(body.matches(fmf_href).count(), 1);
     let strike_at = body
@@ -866,6 +870,9 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let aird_risk_at = body
         .find(aird_risk_href)
         .expect("AI R&D risk update should be listed");
+    let house_ai_at = body
+        .find(house_ai_href)
+        .expect("House AI framework update should be listed");
     let metr_at = body
         .find(metr_href)
         .expect("METR assessments update should be listed");
@@ -873,7 +880,8 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         .find(fmf_href)
         .expect("FMF Accord progress update should be listed");
     assert!(
-        aird_risk_at < fmf_at
+        house_ai_at < aird_risk_at
+            && aird_risk_at < fmf_at
             && fmf_at < metr_at
             && metr_at < rd_automation_at
             && rd_automation_at < speed_limit_at
@@ -881,8 +889,9 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
             && strike_at < openai_at
             && openai_at < alliance_at
             && alliance_at < lawsuit_at,
-        "expected newer checked date first, then path: aird-risk {aird_risk_at}, fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
+        "expected newer checked date first, then path: house-ai {house_ai_at}, aird-risk {aird_risk_at}, fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
     );
+    assert!(body.contains("<time datetime=\"2026-12-29\">Dec 29, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-28\">Dec 28, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-26\">Dec 26, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-24\">Dec 24, 2026</time>"));
@@ -891,7 +900,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert!(body.contains("<time datetime=\"2026-12-21\">Dec 21, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-20\">Dec 20, 2026</time>"));
     assert!(
-        body.contains("Last reviewed <time datetime=\"2026-12-28\">Dec 28, 2026</time>"),
+        body.contains("Last reviewed <time datetime=\"2026-12-29\">Dec 29, 2026</time>"),
         "visible Last reviewed date on /updates/ should match the newest listed article"
     );
     assert!(
@@ -1342,6 +1351,100 @@ async fn december_28_additions_stay_within_their_sources(app: Application) {
 }
 
 #[laravel::test]
+async fn december_29_additions_stay_within_their_sources(app: Application) {
+    app.get("/updates/house-ai-framework-wiener/")
+        .await
+        .assert_ok()
+        .assert_see("House Democrats’ AI framework calls for recursive self-improvement rules")
+        .assert_see("A December 16 policy framework from a House Democratic commission calls for regulating potentially dangerous recursive self-improvement, and Rep.-elect Scott Wiener warned about the risk in a December 27 Los Angeles Times report.")
+        .assert_see("On December 16, 2026, House Democratic Leader Hakeem Jeffries released a policy framework called the")
+        .assert_see("outlines a broad policy approach for the 120th Congress")
+        .assert_see("The American people cannot rely on private sector self-policing. Frontier AI research must be transparent and subject to meaningful oversight, including regulation of potentially dangerous recursive self-improvement (RSI) capabilities, independent testing, audits, continuous monitoring, and immediate disclosure of serious security incidents.")
+        .assert_see("The federal government must also ensure that the internal research conducted within frontier AI companies is safe, effectively monitored, and appropriately aligned.")
+        .assert_see("This is a party policy framework, not an introduced bill or a position adopted by the House.")
+        .assert_see("The framework calls for regulating RSI.")
+        .assert_see("It does not call for a ban on RSI or superintelligence.")
+        .assert_see("No proposed bills were released, however, with the outline.")
+        .assert_see("Rep.-elect Scott Wiener (D-San Francisco) said:")
+        .assert_see("We need to slow down advanced development")
+        .assert_see("We are on the brink of recursive self-improvement, which just creates unbelievable risk for loss of control.")
+        .assert_see("These are one representative-elect’s remarks as reported by the press, not legislation.")
+        .assert_see_html("https://democraticleader.house.gov/sites/evo-subsites/democraticleader.house.gov/files/evo-media-document/ai-bill-of-rights-a-framework-for-the-future.pdf")
+        .assert_see_html("https://www.rollcall.com/2026/12/16/jeffries-unveils-democrats-ai-bill-of-rights-framework")
+        .assert_see_html("https://www.latimes.com/politics/story/2026-12-27/how-californians-in-congress-seek-to-lead-on-federal-ai-safety")
+        .assert_dont_see("does not call for a ban.")
+        .assert_dont_see("Ted Lieu")
+        .assert_dont_see("breaking news");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("The American people cannot rely on private sector self-policing. Frontier AI research must be transparent and subject to meaningful oversight, including regulation of potentially dangerous recursive self-improvement (RSI) capabilities, independent testing, audits, continuous monitoring, and immediate disclosure of serious security incidents.")
+        .assert_see("The federal government must also ensure that the internal research conducted within frontier AI companies is safe, effectively monitored, and appropriately aligned.")
+        .assert_see("House Democratic Commission on AI and the Innovation Economy")
+        .assert_see("House Democrats")
+        .assert_see("December 16, 2026")
+        .assert_see("From the Commission’s")
+        .assert_see("released December 16, 2026, according to")
+        .assert_see("This is a policy framework, not an introduced bill. It does not call for a ban on RSI or superintelligence.")
+        .assert_see("We are on the brink of recursive self-improvement, which just creates unbelievable risk for loss of control.")
+        .assert_see("We need to slow down advanced development")
+        .assert_see("Los Angeles Times")
+        .assert_see("Rep.-elect Scott Wiener")
+        .assert_see("U.S. House of Representatives")
+        .assert_see("December 27, 2026")
+        .assert_see("Quoted in a December 27, 2026")
+        .assert_see("These are one representative-elect’s remarks as reported by the press, not legislation.")
+        .assert_see_html("id=\"house-democrats-ai-bill-of-rights\"")
+        .assert_see_html("id=\"scott-wiener-rsi-2026-12-27\"")
+        .assert_see_html("https://democraticleader.house.gov/sites/evo-subsites/democraticleader.house.gov/files/evo-media-document/ai-bill-of-rights-a-framework-for-the-future.pdf")
+        .assert_see_html("https://www.latimes.com/politics/story/2026-12-27/how-californians-in-congress-seek-to-lead-on-federal-ai-safety")
+        .assert_dont_see("Ted Lieu")
+        .assert_dont_see("does not call for a ban.");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("AI Bill of Rights — A Framework for the Future")
+        .assert_see("Jeffries unveils Democrats’ AI ‘bill of rights’ framework")
+        .assert_see("Washington failed on AI safety all year. How Californians in Congress want to change that")
+        .assert_see("House Democratic Commission on AI and the Innovation Economy")
+        .assert_see("Roll Call · Allison Mollenkamp")
+        .assert_see("Los Angeles Times · Clara Harter")
+        .assert_see_html("id=\"house-dem-commission-ai-bill-of-rights-2026-12-16\"")
+        .assert_see_html("id=\"roll-call-house-ai-framework-2026-12-16\"")
+        .assert_see_html("id=\"latimes-california-ai-safety-2026-12-27\"")
+        .assert_see_html(
+            "https:&#x2f;&#x2f;democraticleader.house.gov&#x2f;sites&#x2f;evo-subsites&#x2f;democraticleader.house.gov&#x2f;files&#x2f;evo-media-document&#x2f;ai-bill-of-rights-a-framework-for-the-future.pdf",
+        )
+        .assert_see_html(
+            "https:&#x2f;&#x2f;www.rollcall.com&#x2f;2026&#x2f;12&#x2f;16&#x2f;jeffries-unveils-democrats-ai-bill-of-rights-framework",
+        )
+        .assert_see_html(
+            "https:&#x2f;&#x2f;www.latimes.com&#x2f;politics&#x2f;story&#x2f;2026-12-27&#x2f;how-californians-in-congress-seek-to-lead-on-federal-ai-safety",
+        );
+    app.get("/human-oversight/")
+        .await
+        .assert_ok()
+        .assert_see("As checked on December 29, 2026, the latest action is that referral.")
+        .assert_dont_see("As checked on December 16, 2026, the latest action is that referral.");
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("Newsletter")
+        .assert_see("House Democrats’ AI framework calls for recursive self-improvement rules")
+        .assert_see("&#x2f;updates&#x2f;house-ai-framework-wiener&#x2f;")
+        .assert_see("Last reviewed")
+        .assert_see("Dec 29, 2026");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/house-ai-framework-wiener/");
+    app.get("/sitemap.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/house-ai-framework-wiener/");
+}
+
+#[laravel::test]
 async fn favicon_ico_returns_an_icon_instead_of_the_not_found_page(app: Application) {
     let body = app
         .get("/favicon.ico")
@@ -1485,9 +1588,9 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
         home_lastmod.as_str() >= "2026-12-24",
         "homepage lastmod should follow the newest published record, got {home_lastmod}"
     );
-    assert_eq!(updates_lastmod, "2026-12-28");
-    assert_eq!(record_lastmod, "2026-12-28");
-    assert_eq!(sources_lastmod, "2026-12-28");
+    assert_eq!(updates_lastmod, "2026-12-29");
+    assert_eq!(record_lastmod, "2026-12-29");
+    assert_eq!(sources_lastmod, "2026-12-29");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",
@@ -1684,4 +1787,39 @@ async fn the_header_keeps_one_nav_and_a_mobile_menu_control(app: Application) {
         .assert_see("nav-ready")
         .assert_see("aria-expanded")
         .assert_see("Escape");
+}
+
+#[laravel::test]
+async fn pages_advertise_the_paper_theme_color(app: Application) {
+    for path in ["/", "/what-is-rsi/", "/does-not-exist", "/404/"] {
+        let request = app.get(path).await;
+        let is_not_found = path == "/does-not-exist" || path == "/404/";
+        let body = if is_not_found {
+            request.assert_not_found().text()
+        } else {
+            request.assert_ok().text()
+        };
+        assert!(
+            body.contains("<meta name=\"theme-color\" content=\"#faf7ef\">"),
+            "{path} should advertise the paper theme color"
+        );
+        if is_not_found {
+            assert!(
+                body.contains("This page isn’t here."),
+                "{path} should render the not-found page"
+            );
+        }
+        if path == "/what-is-rsi/" {
+            assert!(
+                body.contains("What is recursive self-improvement?"),
+                "the article path should render the RSI article"
+            );
+        }
+        if path == "/" {
+            assert!(
+                body.contains("Keep humans"),
+                "the home path should render the homepage"
+            );
+        }
+    }
 }

@@ -628,6 +628,7 @@ dd {
 }
 .prose p {
   margin-bottom: 22px;
+  text-wrap: pretty;
 }
 .prose h2 {
   font-size: 28px;
@@ -704,6 +705,7 @@ dd {
   line-height: 1.55;
   margin: 0;
   white-space: pre-line;
+  text-wrap: pretty;
 }
 .quote-note {
   margin: 14px 0 0 27px;
@@ -712,6 +714,7 @@ dd {
 }
 .quote-note p {
   margin-bottom: 12px;
+  text-wrap: pretty;
 }
 .quote-note p:last-child {
   margin-bottom: 0;
