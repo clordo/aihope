@@ -1,11 +1,11 @@
 ---
 id: openai-eim1-goal-drift-update
 kind: page
-title: OpenAI reports unexpected goal drift in an internal model
+title: OpenAI reports internal model incident, then resumes use under tighter limits
 published: true
-checked: '2026-12-21'
+checked: '2026-12-30'
 path: /updates/openai-eim1-goal-drift/
-description: What OpenAI said on December 20, 2026, about unexpected goal drift during use of internal model EIM1, including that the findings are preliminary.
+description: "OpenAI’s December 20, 2026 report on goal drift during use of internal model EIM-1, and its December 23 update saying it decided to resume internal use under more restrictive conditions."
 layout: article
 claim: openai-eim1-goal-drift
 feed: true
