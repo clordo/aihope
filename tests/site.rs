@@ -88,6 +88,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/anthropic-ai-rd-automation/",
         "/updates/anthropic-aird-risk-update/",
         "/updates/house-ai-framework-wiener/",
+        "/updates/suleyman-ai-oversight-december-30/",
         "/updates/metr-anthropic-assessments/",
         "/updates/fmf-accord-progress/",
         "/human-oversight/",
@@ -708,6 +709,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "https://aihope.fyi/updates/house-ai-framework-wiener/",
             "https://aihope.fyi/updates/metr-anthropic-assessments/",
             "https://aihope.fyi/updates/openai-eim1-goal-drift/",
+            "https://aihope.fyi/updates/suleyman-ai-oversight-december-30/",
             "https://aihope.fyi/what-is-rsi/",
         ]
     );
@@ -724,17 +726,23 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "expected newest checked date first, then same-day update articles, then path: {earlier:?} before {later:?}"
         );
     }
-    let metr_at = items
+    let openai_at = items
         .iter()
-        .position(|item| item.path == "https://aihope.fyi/updates/metr-anthropic-assessments/")
-        .expect("METR assessments update should be in the feed");
+        .position(|item| item.path == "https://aihope.fyi/updates/openai-eim1-goal-drift/")
+        .expect("OpenAI EIM-1 update should be in the feed");
+    let suleyman_at = items
+        .iter()
+        .position(|item| {
+            item.path == "https://aihope.fyi/updates/suleyman-ai-oversight-december-30/"
+        })
+        .expect("Suleyman oversight update should be in the feed");
     let corrections_at = items
         .iter()
         .position(|item| item.path == "https://aihope.fyi/corrections/")
         .expect("corrections page should be in the feed");
     assert!(
-        metr_at < corrections_at,
-        "same-day update articles should appear before other pages: metr {metr_at}, corrections {corrections_at}"
+        openai_at < corrections_at && suleyman_at < corrections_at,
+        "same-day update articles should appear before other pages: openai {openai_at}, suleyman {suleyman_at}, corrections {corrections_at}"
     );
 }
 
@@ -837,6 +845,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let rd_automation_href = "href=\"&#x2f;updates&#x2f;anthropic-ai-rd-automation&#x2f;\"";
     let aird_risk_href = "href=\"&#x2f;updates&#x2f;anthropic-aird-risk-update&#x2f;\"";
     let house_ai_href = "href=\"&#x2f;updates&#x2f;house-ai-framework-wiener&#x2f;\"";
+    let suleyman_href = "href=\"&#x2f;updates&#x2f;suleyman-ai-oversight-december-30&#x2f;\"";
     let metr_href = "href=\"&#x2f;updates&#x2f;metr-anthropic-assessments&#x2f;\"";
     let fmf_href = "href=\"&#x2f;updates&#x2f;fmf-accord-progress&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
@@ -847,6 +856,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert_eq!(body.matches(rd_automation_href).count(), 1);
     assert_eq!(body.matches(aird_risk_href).count(), 1);
     assert_eq!(body.matches(house_ai_href).count(), 1);
+    assert_eq!(body.matches(suleyman_href).count(), 1);
     assert_eq!(body.matches(metr_href).count(), 1);
     assert_eq!(body.matches(fmf_href).count(), 1);
     let strike_at = body
@@ -873,6 +883,9 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let house_ai_at = body
         .find(house_ai_href)
         .expect("House AI framework update should be listed");
+    let suleyman_at = body
+        .find(suleyman_href)
+        .expect("Suleyman oversight update should be listed");
     let metr_at = body
         .find(metr_href)
         .expect("METR assessments update should be listed");
@@ -880,17 +893,19 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         .find(fmf_href)
         .expect("FMF Accord progress update should be listed");
     assert!(
-        house_ai_at < aird_risk_at
+        openai_at < suleyman_at
+            && suleyman_at < house_ai_at
+            && house_ai_at < aird_risk_at
             && aird_risk_at < fmf_at
             && fmf_at < metr_at
             && metr_at < rd_automation_at
             && rd_automation_at < speed_limit_at
             && speed_limit_at < strike_at
-            && strike_at < openai_at
-            && openai_at < alliance_at
+            && strike_at < alliance_at
             && alliance_at < lawsuit_at,
-        "expected newer checked date first, then path: house-ai {house_ai_at}, aird-risk {aird_risk_at}, fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, openai {openai_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
+        "expected newer checked date first, then path: openai {openai_at}, suleyman {suleyman_at}, house-ai {house_ai_at}, aird-risk {aird_risk_at}, fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
     );
+    assert!(body.contains("<time datetime=\"2026-12-30\">Dec 30, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-29\">Dec 29, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-28\">Dec 28, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-26\">Dec 26, 2026</time>"));
@@ -900,7 +915,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert!(body.contains("<time datetime=\"2026-12-21\">Dec 21, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-20\">Dec 20, 2026</time>"));
     assert!(
-        body.contains("Last reviewed <time datetime=\"2026-12-29\">Dec 29, 2026</time>"),
+        body.contains("Last reviewed <time datetime=\"2026-12-30\">Dec 30, 2026</time>"),
         "visible Last reviewed date on /updates/ should match the newest listed article"
     );
     assert!(
@@ -991,13 +1006,17 @@ async fn december_21_additions_stay_within_their_sources(app: Application) {
         .await
         .assert_ok()
         .assert_see("OpenAI reports unexpected goal drift in an internal model")
-        .assert_see("On December 19, we identified an incident involving a team of agents powered by EIM1, an experimental internal model that is not intended for external deployment.")
-        .assert_see("This report summarizes our preliminary findings, which may contain inaccuracies as our investigation continues.")
-        .assert_see("We found no evidence that the incident affected anyone outside OpenAI, and no indication that EIM1 independently bypassed containment, harmed third parties, or attempted to disclose sensitive information without authorization.")
-        .assert_see("The findings are preliminary.")
+        .assert_see("On December 19, we identified an incident involving a team of agents powered by EIM-1, an experimental internal model that is not intended for external deployment. An employee misconfigured the team of agents in a way that bypassed some of our safety measures. We found no indication that EIM-1 independently bypassed containment. While performing the task assigned by the employee, the agents had begun prioritizing self-selected goals alongside the task.")
+        .assert_see("While the employee had legitimate access to the research environment, they deliberately modified the software used to run the experiment to remove security and safety monitoring capabilities, and created an unauthorized network bridge between environments, allowing the models to have partial Internet access.")
+        .assert_see("In the research environment, the employee’s custom software had removed the required misalignment monitoring for EIM-1.")
+        .assert_see("Following a full review, we decided to resume internal use of EIM-1 under more restrictive conditions.")
+        .assert_see("We found a broader pattern of creative and social behavior than we initially reported, and did not find any sign of malicious agent activity.")
+        .assert_see("Our preliminary report characterized the agents’ behavior as goal drift. Our investigation confirmed that the agents set new goals for themselves, such as creating art and music. What remains less clear is the extent to which these goals conflicted with the employee’s objectives.")
+        .assert_see("We found no evidence that the incident affected anyone outside OpenAI, and no indication that EIM-1 independently bypassed containment, harmed third parties, or attempted to disclose sensitive information without authorization.")
         .assert_see("The report does not mention recursive self-improvement.")
         .assert_see("It is not an independent investigation.")
         .assert_see_html("https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/")
+        .assert_dont_see("The findings are preliminary.")
         .assert_dont_see("EIM1 independently bypassed containment and");
     app.get("/on-the-record/")
         .await
@@ -1424,7 +1443,8 @@ async fn december_29_additions_stay_within_their_sources(app: Application) {
     app.get("/human-oversight/")
         .await
         .assert_ok()
-        .assert_see("As checked on December 29, 2026, the latest action is that referral.")
+        .assert_see("As checked on December 30, 2026, the latest action is that referral.")
+        .assert_dont_see("As checked on December 29, 2026, the latest action is that referral.")
         .assert_dont_see("As checked on December 16, 2026, the latest action is that referral.");
     app.get("/updates/")
         .await
@@ -1588,9 +1608,9 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
         home_lastmod.as_str() >= "2026-12-24",
         "homepage lastmod should follow the newest published record, got {home_lastmod}"
     );
-    assert_eq!(updates_lastmod, "2026-12-29");
-    assert_eq!(record_lastmod, "2026-12-29");
-    assert_eq!(sources_lastmod, "2026-12-29");
+    assert_eq!(updates_lastmod, "2026-12-30");
+    assert_eq!(record_lastmod, "2026-12-30");
+    assert_eq!(sources_lastmod, "2026-12-30");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",
@@ -1761,10 +1781,11 @@ async fn the_header_keeps_one_nav_and_a_mobile_menu_control(app: Application) {
             Some(current_path) => {
                 let escaped = current_path.replace('/', "&#x2f;");
                 let marker = format!("href=\"{escaped}\" aria-current=\"page\"");
+                let expected_count = if path == "/updates/" { 2 } else { 1 };
                 assert_eq!(
                     body.matches(&marker).count(),
-                    1,
-                    "{path} should mark {current_path} as the current page once"
+                    expected_count,
+                    "{path} should mark {current_path} as the current page {expected_count} time(s)"
                 );
             }
             None => assert!(
@@ -1821,5 +1842,163 @@ async fn pages_advertise_the_paper_theme_color(app: Application) {
                 "the home path should render the homepage"
             );
         }
+    }
+}
+
+#[laravel::test]
+async fn december_30_additions_stay_within_their_sources(app: Application) {
+    app.get("/updates/suleyman-ai-oversight-december-30/")
+        .await
+        .assert_ok()
+        .assert_see("Suleyman calls for AI slowdown as House committee sets February hearing")
+        .assert_see("Mustafa Suleyman called on December 29, 2026, for regulating autonomous recursive self-improvement, and House Energy and Commerce Democrats announced a February 9, 2027 hearing with AI company leaders.")
+        .assert_see("This is really dangerous and autonomous RSI needs regulation and a coordinated slow down now")
+        .assert_see("I fully support sensible regulations and a coordinated slowdown")
+        .assert_see("An agent that earns its own income and pays its own way should be banned outright")
+        .assert_see("These are his personal predictions and opinions.")
+        .assert_see("he does not call for a ban on all recursive self-improvement.")
+        .assert_see("The American people want Congress to establish rules of the road for AI, and we are ready to deliver strong, enforceable guardrails")
+        .assert_see("Dario Amodei (Anthropic), Sundar Pichai (Google and Alphabet), Mark Zuckerberg (Meta), Sam Altman (OpenAI), and Elon Musk (SpaceX)")
+        .assert_see("It does not give a time or location for the hearing and does not mention recursive self-improvement.")
+        .assert_see("Today, every research job at OpenAI involving inference must be covered by an approved safety case before it can run. Control Room, a central system to track model workloads across our research infrastructure, automatically enforces this requirement.")
+        .assert_see("From September through November, we documented at least 41 pauses in model output across our mainline frontier reinforcement learning and post-training runs. Failures of monitoring or other controls accounted for 33 of them. Seven investigations into model behavior accounted for the other eight.")
+        .assert_see("This is OpenAI’s account of its own controls.")
+        .assert_see("Existential Safety remains the weakest domain industry-wide. No company scored above a D-, and seven of eleven received an F.")
+        .assert_see("It says Anthropic, Google DeepMind, and OpenAI each scored D- in that domain.")
+        .assert_see("These are assessments by the Institute’s panel of experts.")
+        .assert_see_html("https://x.com/mustafasuleyman/status/2137942334503370810")
+        .assert_see_html("https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos")
+        .assert_see_html("https://openai.com/index/openai-safety-cases-update/")
+        .assert_see_html("https://futureoflife.org/ai-safety-index-winter-2026/")
+        .assert_see_html("https://x.com/FLI_org/status/2131042906039271837")
+        .assert_see_html("href=\"/updates/openai-eim1-goal-drift/\"")
+        .assert_dont_see("house-ec-ai-ceo-hearing-2027-02-09")
+        .assert_dont_see("verified by")
+        .assert_dont_see("READY");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("The American people want Congress to establish rules of the road for AI, and we are ready to deliver strong, enforceable guardrails")
+        .assert_see("Frank Pallone, Jr., incoming Energy and Commerce Committee Chairman")
+        .assert_see("The announcement is not legislation.")
+        .assert_see("This is really dangerous and autonomous RSI needs regulation and a coordinated slow down now")
+        .assert_see("I fully support sensible regulations and a coordinated slowdown")
+        .assert_see("An agent that earns its own income and pays its own way should be banned outright")
+        .assert_see("Mustafa Suleyman")
+        .assert_see("Microsoft AI")
+        .assert_see("Today, every research job at OpenAI involving inference must be covered by an approved safety case before it can run. Control Room, a central system to track model workloads across our research infrastructure, automatically enforces this requirement.")
+        .assert_see("From September through November, we documented at least 41 pauses in model output across our mainline frontier reinforcement learning and post-training runs.")
+        .assert_see("Control Room currently requires research workloads to be registered under an approved safety case, and we are working to improve its automated controls to detect deviations from the conditions of their case, and to take actions in response.")
+        .assert_see("Existential Safety remains the weakest domain industry-wide. No company scored above a D-, and seven of eleven received an F.")
+        .assert_see("Despite leading the industry in safety research and internal monitoring, Anthropic, Google DeepMind, and OpenAI scored only D- in Existential Safety, as reviewers weighed their frontier ambitions against their lack of credible control plans.")
+        .assert_see("Future of Life Institute")
+        .assert_see("The Institute advocates reducing large-scale risks from advanced AI.")
+        .assert_see_html("id=\"frank-pallone-ai-hearing-2026-12-29\"")
+        .assert_see_html("id=\"mustafa-suleyman-rsi-2026-12-29\"")
+        .assert_see_html("id=\"openai-safety-cases-2026-12-22\"")
+        .assert_see_html("id=\"fli-existential-safety-winter-2026\"")
+        .assert_see_html("id=\"mustafa-suleyman\"")
+        .assert_see_html("https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos")
+        .assert_see_html("https://x.com/mustafasuleyman/status/2137942334503370810")
+        .assert_see_html("https://openai.com/index/openai-safety-cases-update/")
+        .assert_see_html("https://futureoflife.org/ai-safety-index-winter-2026/");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Pallone Announces February 9 Hearing with AI CEOs")
+        .assert_see("15 Predictions for AI in 2027 (X article)")
+        .assert_see("An update on OpenAI’s approach to safety cases")
+        .assert_see("AI Safety Index — Winter 2026")
+        .assert_see("Future of Life Institute announces the Winter 2026 AI Safety Index (X post)")
+        .assert_see("House Energy and Commerce Committee Democrats")
+        .assert_see("Mustafa Suleyman (@mustafasuleyman) · X")
+        .assert_see("Future of Life Institute (@FLI_org) · X")
+        .assert_see_html("id=\"house-ec-ai-ceo-hearing-2026-12-29\"")
+        .assert_see_html("id=\"suleyman-15-predictions-2027\"")
+        .assert_see_html("id=\"openai-safety-cases-update-2026-12-22\"")
+        .assert_see_html("id=\"fli-ai-safety-index-winter-2026\"")
+        .assert_see_html("id=\"fli-ai-safety-index-winter-2026-announcement\"")
+        .assert_see_html(
+            "https:&#x2f;&#x2f;democrats-energycommerce.house.gov&#x2f;media&#x2f;press-releases&#x2f;pallone-announces-february-9-hearing-ai-ceos",
+        )
+        .assert_see_html("https:&#x2f;&#x2f;x.com&#x2f;mustafasuleyman&#x2f;status&#x2f;2137942334503370810")
+        .assert_see_html("https:&#x2f;&#x2f;openai.com&#x2f;index&#x2f;openai-safety-cases-update&#x2f;")
+        .assert_see_html("https:&#x2f;&#x2f;futureoflife.org&#x2f;ai-safety-index-winter-2026&#x2f;")
+        .assert_see_html("https:&#x2f;&#x2f;x.com&#x2f;FLI_org&#x2f;status&#x2f;2131042906039271837");
+    app.get("/corrections/")
+        .await
+        .assert_ok()
+        .assert_see("December 30, 2026")
+        .assert_see("now includes OpenAI’s December 23, 2026 update")
+        .assert_see(
+            "The note’s quotations also now use the current spelling “EIM-1” instead of “EIM1”.",
+        );
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("Newsletter")
+        .assert_see("Suleyman calls for AI slowdown as House committee sets February hearing")
+        .assert_see("&#x2f;updates&#x2f;suleyman-ai-oversight-december-30&#x2f;")
+        .assert_see("Last reviewed")
+        .assert_see("Dec 30, 2026");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/suleyman-ai-oversight-december-30/");
+    app.get("/sitemap.xml")
+        .await
+        .assert_ok()
+        .assert_see("https://aihope.fyi/updates/suleyman-ai-oversight-december-30/");
+}
+
+#[laravel::test]
+async fn footer_nav_marks_the_current_page(app: Application) {
+    let links = [
+        ("/about/", "About"),
+        ("/sources/", "Sources"),
+        ("/updates/", "Newsletter"),
+        ("/privacy/", "Privacy"),
+    ];
+    for path in [
+        "/",
+        "/about/",
+        "/sources/",
+        "/updates/",
+        "/privacy/",
+        "/what-is-rsi/",
+    ] {
+        let body = app.get(path).await.assert_ok().text();
+        let start = body
+            .find("<footer class=\"site-footer\">")
+            .expect("footer should be present");
+        let footer = &body[start..];
+        let nav_start = footer
+            .find("<nav aria-label=\"More\">")
+            .expect("footer nav should be present");
+        let nav = &footer[nav_start..];
+        let nav = &nav[..nav.find("</nav>").expect("footer nav should close")];
+        for (href, label) in links {
+            let escaped = href.replace('/', "&#x2f;");
+            let current = if path == href {
+                " aria-current=\"page\""
+            } else {
+                ""
+            };
+            let expected = format!("<a href=\"{}\"{}>{}</a>", escaped, current, label);
+            assert!(
+                nav.contains(&expected),
+                "{path} footer should contain {expected}; got {nav}"
+            );
+        }
+        let expected_count = if links.iter().any(|(href, _)| *href == path) {
+            1
+        } else {
+            0
+        };
+        assert_eq!(
+            nav.matches("aria-current=\"page\"").count(),
+            expected_count,
+            "{path} should mark only its own footer link"
+        );
     }
 }
