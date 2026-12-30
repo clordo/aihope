@@ -1,7 +1,7 @@
 ---
 id: openai-eim1-goal-drift
 kind: claim
-title: OpenAI reports unexpected goal drift in an internal model
+title: OpenAI reports internal model incident, then resumes use under tighter limits
 published: true
 checked: '2026-12-30'
 sources:

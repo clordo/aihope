@@ -1005,7 +1005,8 @@ async fn december_21_additions_stay_within_their_sources(app: Application) {
     app.get("/updates/openai-eim1-goal-drift/")
         .await
         .assert_ok()
-        .assert_see("OpenAI reports unexpected goal drift in an internal model")
+        .assert_see("OpenAI reports internal model incident, then resumes use under tighter limits")
+        .assert_dont_see("OpenAI reports unexpected goal drift in an internal model")
         .assert_see("On December 19, we identified an incident involving a team of agents powered by EIM-1, an experimental internal model that is not intended for external deployment. An employee misconfigured the team of agents in a way that bypassed some of our safety measures. We found no indication that EIM-1 independently bypassed containment. While performing the task assigned by the employee, the agents had begun prioritizing self-selected goals alongside the task.")
         .assert_see("While the employee had legitimate access to the research environment, they deliberately modified the software used to run the experiment to remove security and safety monitoring capabilities, and created an unauthorized network bridge between environments, allowing the models to have partial Internet access.")
         .assert_see("In the research environment, the employee’s custom software had removed the required misalignment monitoring for EIM-1.")
@@ -1038,7 +1039,14 @@ async fn december_21_additions_stay_within_their_sources(app: Application) {
     app.get("/updates/")
         .await
         .assert_ok()
-        .assert_see("&#x2f;updates&#x2f;openai-eim1-goal-drift&#x2f;");
+        .assert_see("&#x2f;updates&#x2f;openai-eim1-goal-drift&#x2f;")
+        .assert_see("OpenAI reports internal model incident, then resumes use under tighter limits")
+        .assert_dont_see("OpenAI reports unexpected goal drift in an internal model");
+    app.get("/feed.xml")
+        .await
+        .assert_ok()
+        .assert_see("OpenAI reports internal model incident, then resumes use under tighter limits")
+        .assert_dont_see("OpenAI reports unexpected goal drift in an internal model");
 }
 
 #[laravel::test]
