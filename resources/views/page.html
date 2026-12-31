@@ -191,6 +191,7 @@
         </aside>
         {% endif %}
         {% if page.data.source_records %}<aside class="page-sources"><h2>{{ site.labels.source_list }}</h2>{{ source_links(page) }}</aside>{% endif %}
+        {% if page.data.update_article|default(false) %}<p><a class="back-link" href="/updates/">{{ site.labels.back_to_updates }}</a></p>{% endif %}
         {% if page.data.path != '/404/' %}<div class="editorial-actions"><a href="{{ page.data.edit_url }}">{{ site.labels.edit }}</a><a href="{{ repository }}/issues/new?template=factual-correction.yml">{{ site.labels.correction }}</a></div>{% endif %}
     </div>
 {% endif %}

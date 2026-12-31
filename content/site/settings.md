@@ -69,6 +69,7 @@ labels:
   speakers: Browse by speaker
   back_to_topics: Back to topics
   related_update: Related update
+  back_to_updates: ← All updates
   recent_updates: Recent updates
   past_events: Past events
   cancelled: Cancelled

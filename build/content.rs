@@ -582,6 +582,12 @@ pub fn build(root: &Path, output: &Path, date: &str, noindex: bool) -> Result<()
             site["branch"].as_str().unwrap(),
             record.file.trim_start_matches("./")
         ));
+        record.data["update_article"] = json!(
+            record.data["kind"] == "page"
+                && record.data["path"]
+                    .as_str()
+                    .is_some_and(is_update_article_path)
+        );
     }
     let newest_update_article = records
         .values()

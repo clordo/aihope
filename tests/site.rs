@@ -89,6 +89,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/anthropic-aird-risk-update/",
         "/updates/house-ai-framework-wiener/",
         "/updates/suleyman-ai-oversight-december-30/",
+        "/updates/ai-oversight-december-31/",
         "/updates/metr-anthropic-assessments/",
         "/updates/fmf-accord-progress/",
         "/human-oversight/",
@@ -699,6 +700,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
         [
             "https://aihope.fyi/",
             "https://aihope.fyi/corrections/",
+            "https://aihope.fyi/updates/ai-oversight-december-31/",
             "https://aihope.fyi/updates/alliance-sf-pi-motion/",
             "https://aihope.fyi/updates/anthropic-ai-rd-automation/",
             "https://aihope.fyi/updates/anthropic-aird-risk-update/",
@@ -736,6 +738,10 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             item.path == "https://aihope.fyi/updates/suleyman-ai-oversight-december-30/"
         })
         .expect("Suleyman oversight update should be in the feed");
+    let december_31_at = items
+        .iter()
+        .position(|item| item.path == "https://aihope.fyi/updates/ai-oversight-december-31/")
+        .expect("December 31 oversight update should be in the feed");
     let corrections_at = items
         .iter()
         .position(|item| item.path == "https://aihope.fyi/corrections/")
@@ -743,6 +749,10 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
     assert!(
         openai_at < corrections_at && suleyman_at < corrections_at,
         "same-day update articles should appear before other pages: openai {openai_at}, suleyman {suleyman_at}, corrections {corrections_at}"
+    );
+    assert!(
+        december_31_at < openai_at && december_31_at < suleyman_at,
+        "the December 31 update should appear before older update articles: december_31 {december_31_at}, openai {openai_at}, suleyman {suleyman_at}"
     );
 }
 
@@ -846,6 +856,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let aird_risk_href = "href=\"&#x2f;updates&#x2f;anthropic-aird-risk-update&#x2f;\"";
     let house_ai_href = "href=\"&#x2f;updates&#x2f;house-ai-framework-wiener&#x2f;\"";
     let suleyman_href = "href=\"&#x2f;updates&#x2f;suleyman-ai-oversight-december-30&#x2f;\"";
+    let december_31_href = "href=\"&#x2f;updates&#x2f;ai-oversight-december-31&#x2f;\"";
     let metr_href = "href=\"&#x2f;updates&#x2f;metr-anthropic-assessments&#x2f;\"";
     let fmf_href = "href=\"&#x2f;updates&#x2f;fmf-accord-progress&#x2f;\"";
     assert_eq!(body.matches(strike_href).count(), 1);
@@ -857,6 +868,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert_eq!(body.matches(aird_risk_href).count(), 1);
     assert_eq!(body.matches(house_ai_href).count(), 1);
     assert_eq!(body.matches(suleyman_href).count(), 1);
+    assert_eq!(body.matches(december_31_href).count(), 1);
     assert_eq!(body.matches(metr_href).count(), 1);
     assert_eq!(body.matches(fmf_href).count(), 1);
     let strike_at = body
@@ -886,6 +898,9 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let suleyman_at = body
         .find(suleyman_href)
         .expect("Suleyman oversight update should be listed");
+    let december_31_at = body
+        .find(december_31_href)
+        .expect("December 31 update should be listed");
     let metr_at = body
         .find(metr_href)
         .expect("METR assessments update should be listed");
@@ -893,7 +908,8 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
         .find(fmf_href)
         .expect("FMF Accord progress update should be listed");
     assert!(
-        openai_at < suleyman_at
+        december_31_at < openai_at
+            && openai_at < suleyman_at
             && suleyman_at < house_ai_at
             && house_ai_at < aird_risk_at
             && aird_risk_at < fmf_at
@@ -903,8 +919,9 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
             && speed_limit_at < strike_at
             && strike_at < alliance_at
             && alliance_at < lawsuit_at,
-        "expected newer checked date first, then path: openai {openai_at}, suleyman {suleyman_at}, house-ai {house_ai_at}, aird-risk {aird_risk_at}, fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
+        "expected newer checked date first, then path: december-31 {december_31_at}, openai {openai_at}, suleyman {suleyman_at}, house-ai {house_ai_at}, aird-risk {aird_risk_at}, fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
     );
+    assert!(body.contains("<time datetime=\"2026-12-31\">Dec 31, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-30\">Dec 30, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-29\">Dec 29, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-28\">Dec 28, 2026</time>"));
@@ -915,7 +932,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert!(body.contains("<time datetime=\"2026-12-21\">Dec 21, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-20\">Dec 20, 2026</time>"));
     assert!(
-        body.contains("Last reviewed <time datetime=\"2026-12-30\">Dec 30, 2026</time>"),
+        body.contains("Last reviewed <time datetime=\"2026-12-31\">Dec 31, 2026</time>"),
         "visible Last reviewed date on /updates/ should match the newest listed article"
     );
     assert!(
@@ -1349,8 +1366,7 @@ async fn december_28_additions_stay_within_their_sources(app: Application) {
         .assert_see("Sen. Bernie Sanders")
         .assert_see("December 27, 2026")
         .assert_see_html("https://x.com/BernieSanders/status/2137322641950425233")
-        .assert_see("pause advanced AI and force the administration to negotiate a treaty with China to ban superintelligence.")
-        .assert_dont_see("pause advanced AI and ban superintelligence");
+        .assert_see("pause advanced AI and force the administration to negotiate a treaty with China to ban superintelligence.");
     app.get("/sources/")
         .await
         .assert_ok()
@@ -1616,9 +1632,9 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
         home_lastmod.as_str() >= "2026-12-24",
         "homepage lastmod should follow the newest published record, got {home_lastmod}"
     );
-    assert_eq!(updates_lastmod, "2026-12-30");
-    assert_eq!(record_lastmod, "2026-12-30");
-    assert_eq!(sources_lastmod, "2026-12-30");
+    assert_eq!(updates_lastmod, "2026-12-31");
+    assert_eq!(record_lastmod, "2026-12-31");
+    assert_eq!(sources_lastmod, "2026-12-31");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",
@@ -2007,6 +2023,160 @@ async fn footer_nav_marks_the_current_page(app: Application) {
             nav.matches("aria-current=\"page\"").count(),
             expected_count,
             "{path} should mark only its own footer link"
+        );
+    }
+}
+
+#[laravel::test]
+async fn december_31_additions_stay_within_their_sources(app: Application) {
+    app.get("/updates/ai-oversight-december-31/")
+        .await
+        .assert_ok()
+        .assert_see("Amodei urges stronger AI security, even if development slows")
+        .assert_see("On December 30, 2026, Anthropic CEO Dario Amodei called for greater investment in AI security, and Melanie Mitchell questioned whether recursive self-improvement would happen soon.")
+        .assert_see("There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.")
+        .assert_see("This is Alphabet’s account.")
+        .assert_see("We plan to increase this prioritization even further in January.")
+        .assert_see("I continue to think that stopping or pausing AI development is both infeasible and undesirable")
+        .assert_see("The declaration is not a court finding.")
+        .assert_see("I believe the right response is to greatly ramp up our investment in security, even if it slows down model development.")
+        .assert_see("The conclusion is that, while current AI models are improving at solving clear, well-specified problems with verifiable answers (such as the arguably non-recursive improvement of increasing efficiency), they still lack the ability to direct their own investigations and to come up with novel “transformative” ideas that would enable fully automating AI R&D. Whether this missing link will be overcome soon remains an open question.")
+        .assert_see("We've got to move as aggressively as we can to pause advanced A.I. and ban superintelligence.")
+        .assert_see("Frontier companies are not on track to align a superhuman AI researcher, and using a misaligned superhuman AI researcher for recursive self-improvement is likely to lead to loss of control.")
+        .assert_see_html("https://x.com/DarioAmodei/status/2138418069097906601")
+        .assert_see_html("https://darioamodei.com/post/we-must-pace-the-frontier-part-2")
+        .assert_see_html("https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm")
+        .assert_see_html("https://aiguide.substack.com/p/recursive-self-improvement")
+        .assert_see_html("https://abcnews.com/Politics/week-transcript-12-27-26-geoffrey-hinton-sen/story?id=139074509")
+        .assert_see_html("https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.15.pdf")
+        .assert_see_html("href=\"/updates/anthropic-speed-limit-pilot/\"")
+        .assert_see_html("href=\"/updates/four-states-ai-lawsuit/\"")
+        .assert_dont_see("READY")
+        .assert_dont_see("source:")
+        .assert_dont_see("editorial note")
+        .assert_dont_see("verified by");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("I believe the right response is to greatly ramp up our investment in security, even if it slows down model development.")
+        .assert_see("Dario Amodei")
+        .assert_see("Anthropic")
+        .assert_see("December 30, 2026")
+        .assert_see_html("id=\"dario-amodei-security-2026-12-30\"")
+        .assert_see("The conclusion is that, while current AI models are improving at solving clear, well-specified problems with verifiable answers (such as the arguably non-recursive improvement of increasing efficiency), they still lack the ability to direct their own investigations and to come up with novel “transformative” ideas that would enable fully automating AI R&D. Whether this missing link will be overcome soon remains an open question.")
+        .assert_see("Melanie Mitchell")
+        .assert_see("Santa Fe Institute")
+        .assert_see("December 30, 2026")
+        .assert_see_html("id=\"melanie-mitchell-rsi-2026-12-30\"")
+        .assert_see("We&#x27;ve got to move as aggressively as we can to pause advanced A.I. and ban superintelligence.")
+        .assert_see("Sen. Bernie Sanders")
+        .assert_see("U.S. Senate")
+        .assert_see("December 27, 2026")
+        .assert_see_html("id=\"bernie-sanders-abc-2026-12-27\"")
+        .assert_see("Frontier companies are not on track to align a superhuman AI researcher, and using a misaligned superhuman AI researcher for recursive self-improvement is likely to lead to loss of control.")
+        .assert_see("Jasmine Wang")
+        .assert_see("Formerly OpenAI")
+        .assert_see("November 12, 2026")
+        .assert_see_html("id=\"jasmine-wang-rsi-2026-11-12\"")
+        .assert_see_html("id=\"bernie-sanders-congress-must-act\"");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Dario Amodei on making AI security a top priority (X post)")
+        .assert_see("Dario Amodei (@DarioAmodei) · X")
+        .assert_see_html("id=\"amodei-x-security-2026-12-30\"")
+        .assert_see("We Must Pace the Frontier, Part 2")
+        .assert_see("Dario Amodei")
+        .assert_see_html("id=\"amodei-pacing-part-2\"")
+        .assert_see("Alphabet Form 8-K: Material cybersecurity incident involving Gemini 4")
+        .assert_see("Alphabet Inc. · U.S. Securities and Exchange Commission")
+        .assert_see_html("id=\"alphabet-8k-gemini-4-2026-12-29\"")
+        .assert_see("Recursive? Self? Improvement?")
+        .assert_see("Melanie Mitchell · AI: A Guide for Thinking Humans")
+        .assert_see_html("id=\"mitchell-recursive-self-improvement-2026-12-30\"")
+        .assert_see("&#x27;This Week&#x27; Transcript 12-27-26: Geoffrey Hinton, Sen. Bernie Sanders, Erin Brockovich &amp; Nicole Perlroth")
+        .assert_see("ABC News")
+        .assert_see_html("id=\"abc-sanders-this-week-2026-12-27\"")
+        .assert_see("Declaration of Jasmine Wang, State of Rhode Island v. OpenAI Foundation, Document 4-15")
+        .assert_see("Jasmine Wang · U.S. District Court for the District of Rhode Island, via CourtListener")
+        .assert_see_html("id=\"jasmine-wang-declaration-2026-12-16\"");
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("Amodei urges stronger AI security, even if development slows")
+        .assert_see_html("href=\"&#x2f;updates&#x2f;ai-oversight-december-31&#x2f;\"")
+        .assert_see_html("Last reviewed <time datetime=\"2026-12-31\">Dec 31, 2026</time>");
+    for path in ["/feed.xml", "/sitemap.xml"] {
+        app.get(path)
+            .await
+            .assert_ok()
+            .assert_see("https://aihope.fyi/updates/ai-oversight-december-31/");
+    }
+}
+
+#[laravel::test]
+async fn update_articles_link_back_to_all_updates(app: Application) {
+    let link = "<a class=\"back-link\" href=\"/updates/\">← All updates</a>";
+    let updates = [
+        "/updates/ai-oversight-december-31/",
+        "/updates/alliance-sf-pi-motion/",
+        "/updates/anthropic-ai-rd-automation/",
+        "/updates/anthropic-aird-risk-update/",
+        "/updates/anthropic-hunger-strike/",
+        "/updates/anthropic-speed-limit-pilot/",
+        "/updates/fmf-accord-progress/",
+        "/updates/four-states-ai-lawsuit/",
+        "/updates/house-ai-framework-wiener/",
+        "/updates/metr-anthropic-assessments/",
+        "/updates/openai-eim1-goal-drift/",
+        "/updates/suleyman-ai-oversight-december-30/",
+    ];
+    for path in updates {
+        let body = app.get(path).await.assert_ok().text();
+        let start = body.find("<main id=\"main\">").expect("main content");
+        let end = body.find("</main>").expect("end of main content");
+        let main = &body[start..end];
+        assert_eq!(
+            main.matches(link).count(),
+            1,
+            "{path} should link back to all updates"
+        );
+        let link_at = main.find(link).unwrap();
+        let actions_at = main
+            .find("<div class=\"editorial-actions\">")
+            .expect("editorial actions");
+        assert!(
+            link_at < actions_at,
+            "{path} back link should precede editorial actions"
+        );
+    }
+    let others = [
+        "/about/",
+        "/contribute/",
+        "/corrections/",
+        "/",
+        "/human-oversight/",
+        "/on-the-record/",
+        "/prevent-extinction/",
+        "/privacy/",
+        "/share/",
+        "/sources/",
+        "/updates/",
+        "/videos/",
+        "/what-is-rsi/",
+    ];
+    for path in others {
+        let body = app.get(path).await.assert_ok().text();
+        assert!(
+            !body.contains("← All updates"),
+            "{path} should not show the updates back link"
+        );
+    }
+    for path in ["/does-not-exist", "/404/"] {
+        let body = app.get(path).await.assert_not_found().text();
+        assert!(
+            !body.contains("← All updates"),
+            "{path} should not show the updates back link"
         );
     }
 }
