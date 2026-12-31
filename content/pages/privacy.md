@@ -3,7 +3,7 @@ id: privacy
 kind: page
 title: Privacy
 published: true
-checked: '2026-12-20'
+checked: '2026-12-31'
 path: /privacy/
 description: What loads here and what happens when you follow a link.
 layout: article
@@ -15,6 +15,6 @@ Video previews load from this site. When you press Play, your browser connects t
 
 [Buttondown](https://buttondown.com/aihope) handles newsletter subscriptions, confirmation and unsubscribe. Read [its privacy policy](https://buttondown.com/legal/privacy) before subscribing. Petitions and events are run by their own organizers; following or signing them does not subscribe you to this site.
 
-The car magnet listing is on Etsy. Following that link leaves this site. Etsy handles the order under its own terms.
+The car magnet listings are on Etsy. Following those links leaves this site. Etsy handles the order under its own terms.
 
 Please avoid posting private information in [public GitHub issues]({{repository}}/issues/new/choose).

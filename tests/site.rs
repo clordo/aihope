@@ -1665,38 +1665,56 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
 async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(app: Application) {
     let listing = "https:&#x2f;&#x2f;yourtorstore.etsy.com&#x2f;listing&#x2f;4644818750";
     let markdown_listing = "https://yourtorstore.etsy.com/listing/4644818750";
+    let prevent_listing = "https:&#x2f;&#x2f;www.etsy.com&#x2f;listing&#x2f;4651895354&#x2f;prevent-extinction-demand-human";
+    let prevent_markdown_listing =
+        "https://www.etsy.com/listing/4651895354/prevent-extinction-demand-human";
     app.get("/share/")
         .await
         .assert_ok()
         .assert_see("Share")
-        .assert_see("Ways to put “Keep humans in control of AI” in front of more people: a car magnet, and printable posters you can download and share.")
+        .assert_see("Ways to put car magnets and printable posters in front of more people: “Keep humans in control of AI,” “Prevent Extinction - Demand Human Oversight,” and downloads you can share.")
         .assert_see("CAR MAGNET")
         .assert_see("Keep humans in control of AI")
+        .assert_see("Prevent Extinction - Demand Human Oversight")
         .assert_see("car magnet")
         .assert_see("10 × 3")
         .assert_see("$9.99")
         .assert_see("KEEP HUMANS IN CONTROL OF AI")
+        .assert_see("PREVENT EXTINCTION")
+        .assert_see("DEMAND HUMAN OVERSIGHT")
         .assert_see("Get the car magnet")
         .assert_see("Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.")
         .assert_see("Printable posters")
         .assert_see("Prevent Extinction")
         .assert_see("Anyone may reuse")
         .assert_see_html(listing)
+        .assert_see_html(prevent_listing)
         .assert_see_html("id=\"car-magnet\"")
+        .assert_see_html("id=\"car-magnet-prevent-extinction\"")
         .assert_see_html("id=\"printable-posters\"")
         .assert_see_html("/media/car-magnet.jpg")
+        .assert_see_html("/media/car-magnet-prevent-extinction.jpg")
         .assert_see("prevent-extinction.svg")
         .assert_see("Download Original SVG")
         .assert_see_html("width=\"1200\"")
         .assert_see_html("height=\"1200\"")
+        .assert_see_html("loading=\"lazy\"")
         .assert_see("Blue 10 × 3 in car magnet reading KEEP HUMANS IN CONTROL OF AI and AIHOPE.FYI on the rear of a car.")
         .assert_see("A blue 10 × 3 in car magnet reads “KEEP HUMANS IN CONTROL OF AI,” with the Human Oversight emblem and AIHOPE.FYI.")
+        .assert_see("Black 10 × 3 in car magnet reading PREVENT EXTINCTION, DEMAND HUMAN OVERSIGHT and aihope.fyi on the rear of a car.")
+        .assert_see("A black 10 × 3 in car magnet reads “PREVENT EXTINCTION,” with “DEMAND HUMAN OVERSIGHT” in an orange band and aihope.fyi.")
+        .assert_see("Keep humans in control of AI car magnet on Etsy")
+        .assert_see("Prevent Extinction - Demand Human Oversight car magnet on Etsy")
         .assert_see_html("tormiller.net")
         .assert_dont_see("adhesive sticker")
         .assert_dont_see("decal")
         .assert_dont_see("car sticker")
         .assert_dont_see("See the car magnet on Etsy");
     app.get("/media/car-magnet.jpg")
+        .await
+        .assert_ok()
+        .assert_header("content-type", "image/jpeg");
+    app.get("/media/car-magnet-prevent-extinction.jpg")
         .await
         .assert_ok()
         .assert_header("content-type", "image/jpeg");
@@ -1707,8 +1725,11 @@ async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(
         .assert_see("10 × 3")
         .assert_see("$9.99")
         .assert_see("Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.")
+        .assert_see("A black 10 × 3 in car magnet reads “PREVENT EXTINCTION,” with “DEMAND HUMAN OVERSIGHT” in an orange band and aihope.fyi.")
         .assert_see_html(markdown_listing)
+        .assert_see_html(prevent_markdown_listing)
         .assert_see("/share/#car-magnet")
+        .assert_see("/share/#car-magnet-prevent-extinction")
         .assert_dont_see("adhesive sticker")
         .assert_dont_see("decal")
         .assert_dont_see("car sticker")
@@ -1727,6 +1748,7 @@ async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(
         .assert_see_html(listing)
         .assert_see("/share/#printable-posters")
         .assert_see_html("/media/car-magnet.jpg")
+        .assert_dont_see_html("/media/car-magnet-prevent-extinction.jpg")
         .assert_dont_see("adhesive sticker")
         .assert_dont_see("decal")
         .assert_dont_see("car sticker")
@@ -1735,7 +1757,7 @@ async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(
     app.get("/privacy/")
         .await
         .assert_ok()
-        .assert_see("The car magnet listing is on Etsy.")
+        .assert_see("The car magnet listings are on Etsy.")
         .assert_dont_see("decal")
         .assert_dont_see("car sticker");
 }

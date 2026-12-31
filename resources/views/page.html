@@ -156,8 +156,9 @@
         {% include "sources.html" %}
         {% endif %}
         {% if page.data.collection|default('') == 'posters' %}
+        <div class="car-magnets">
         <article class="car-magnet" id="car-magnet">
-            <a class="car-magnet-photo" href="{{ site.labels.magnet_url }}">
+            <a class="car-magnet-photo" href="{{ site.labels.magnet_url }}" aria-label="{{ site.labels.magnet_link_name }}">
                 <img src="/media/car-magnet.jpg" alt="{{ site.labels.magnet_alt }}" width="1200" height="1200">
             </a>
             <div class="car-magnet-copy">
@@ -166,12 +167,29 @@
                 <p>{{ site.labels.magnet_body }}</p>
                 <p class="magnet-spec">{{ site.labels.magnet_spec }}</p>
                 <div class="magnet-cta">
-                    <a class="button button-magnet" href="{{ site.labels.magnet_url }}">{{ site.labels.magnet_cta }}</a>
+                    <a class="button button-magnet" href="{{ site.labels.magnet_url }}" aria-label="{{ site.labels.magnet_link_name }}">{{ site.labels.magnet_cta }}</a>
                     <span class="magnet-price">{{ site.labels.magnet_price }}</span>
                 </div>
                 <p class="magnet-support">{{ site.labels.magnet_support }}</p>
             </div>
         </article>
+        <article class="car-magnet" id="car-magnet-prevent-extinction">
+            <a class="car-magnet-photo" href="{{ site.labels.magnet_prevent_url }}" aria-label="{{ site.labels.magnet_prevent_link_name }}">
+                <img src="/media/car-magnet-prevent-extinction.jpg" alt="{{ site.labels.magnet_prevent_alt }}" width="1200" height="1200" loading="lazy">
+            </a>
+            <div class="car-magnet-copy">
+                <p class="eyebrow">{{ site.labels.magnet_eyebrow }}</p>
+                <h2>{{ site.labels.magnet_prevent_share_heading }}</h2>
+                <p>{{ site.labels.magnet_prevent_body }}</p>
+                <p class="magnet-spec">{{ site.labels.magnet_spec }}</p>
+                <div class="magnet-cta">
+                    <a class="button button-magnet" href="{{ site.labels.magnet_prevent_url }}" aria-label="{{ site.labels.magnet_prevent_link_name }}">{{ site.labels.magnet_cta }}</a>
+                    <span class="magnet-price">{{ site.labels.magnet_prevent_price }}</span>
+                </div>
+                <p class="magnet-support">{{ site.labels.magnet_support }}</p>
+            </div>
+        </article>
+        </div>
         <section class="poster-collection" id="printable-posters" aria-labelledby="printable-posters-title">
             <h2 id="printable-posters-title">{{ site.labels.printable_posters }}</h2>
             {% for poster in posters %}<article class="poster-card" id="{{ poster.data.id }}">
