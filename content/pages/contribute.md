@@ -3,7 +3,7 @@ id: contribute
 kind: page
 title: Help improve the site
 published: true
-checked: '2026-12-20'
+checked: '2026-12-31'
 path: /contribute/
 description: Suggest a source, fix a mistake or share an event.
 layout: article
@@ -22,3 +22,5 @@ To edit text, use “Edit this page” below, change the Markdown and submit a p
 You may reuse, adapt and share Tor Miller’s artwork. Please credit aihope.fyi; extra artist credit to [Tor Miller](https://tormiller.net/) is appreciated.
 
 A blue 10 × 3 in car magnet reads “KEEP HUMANS IN CONTROL OF AI.” The price is $9.99. Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research. [Get the car magnet](https://yourtorstore.etsy.com/listing/4644818750), or see it on the [Share page](/share/#car-magnet).
+
+A black 10 × 3 in car magnet reads “PREVENT EXTINCTION,” with “DEMAND HUMAN OVERSIGHT” in an orange band and aihope.fyi. The price is $9.99. [Get the car magnet](https://www.etsy.com/listing/4651895354/prevent-extinction-demand-human), or see it on the [Share page](/share/#car-magnet-prevent-extinction).

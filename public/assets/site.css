@@ -232,12 +232,30 @@ h3 {
   color: var(--paper);
   padding-block: 52px 56px;
 }
-.magnet-feature-grid,
-.car-magnet {
+.magnet-feature-grid {
   display: grid;
   grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
   gap: 48px 60px;
   align-items: center;
+}
+.car-magnets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 36px;
+  align-items: stretch;
+  margin: 8px 0 0;
+}
+.car-magnet {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  height: 100%;
+}
+.car-magnet-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 .magnet-feature-photo,
 .car-magnet-photo {
@@ -279,12 +297,20 @@ h3 {
   letter-spacing: -0.8px;
   text-wrap: balance;
 }
+.car-magnets .car-magnet-copy h2 {
+  font-size: clamp(24px, 2.3vw, 32px);
+  min-height: calc(2 * 1.12em);
+}
+.car-magnets .magnet-cta {
+  margin-top: auto;
+}
 .magnet-feature-copy p,
 .car-magnet-copy p {
   margin-bottom: 16px;
 }
 .magnet-spec {
   display: inline-block;
+  align-self: flex-start;
   margin: 0 0 20px;
   padding: 6px 10px;
   border: 1px solid currentColor;
@@ -318,9 +344,6 @@ h3 {
 }
 .magnet-feature :focus-visible {
   outline-color: var(--paper);
-}
-.car-magnet {
-  margin: 8px 0 0;
 }
 .car-magnet-copy h2 {
   color: var(--ink);
@@ -872,6 +895,27 @@ dd {
   .footer-top nav {
     gap: 0 10px;
   }
+  .car-magnets {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .car-magnets .car-magnet {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 28px 36px;
+    align-items: center;
+    height: auto;
+  }
+  .car-magnets .car-magnet-copy {
+    display: block;
+  }
+  .car-magnets .car-magnet-copy h2 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    min-height: 0;
+  }
+  .car-magnets .magnet-cta {
+    margin-top: 4px;
+  }
 }
 @media (max-width: 760px) {
   body {
@@ -943,9 +987,12 @@ dd {
     padding-block: 36px 40px;
   }
   .magnet-feature-grid,
-  .car-magnet {
+  .car-magnets .car-magnet {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+  .car-magnets .car-magnet-copy h2 {
+    min-height: 0;
   }
   .magnet-feature-photo,
   .car-magnet-photo {

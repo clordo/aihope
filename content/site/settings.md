@@ -89,6 +89,13 @@ labels:
   magnet_url: https://yourtorstore.etsy.com/listing/4644818750
   magnet_alt: Blue 10 × 3 in car magnet reading KEEP HUMANS IN CONTROL OF AI and AIHOPE.FYI on the rear of a car.
   magnet_support: Buying the car magnet helps pay to keep aihope.fyi online and continue collecting and sharing research.
+  magnet_link_name: Keep humans in control of AI car magnet on Etsy
+  magnet_prevent_share_heading: Prevent Extinction - Demand Human Oversight
+  magnet_prevent_body: A black 10 × 3 in car magnet reads “PREVENT EXTINCTION,” with “DEMAND HUMAN OVERSIGHT” in an orange band and aihope.fyi.
+  magnet_prevent_price: $9.99
+  magnet_prevent_url: https://www.etsy.com/listing/4651895354/prevent-extinction-demand-human
+  magnet_prevent_alt: Black 10 × 3 in car magnet reading PREVENT EXTINCTION, DEMAND HUMAN OVERSIGHT and aihope.fyi on the rear of a car.
+  magnet_prevent_link_name: Prevent Extinction - Demand Human Oversight car magnet on Etsy
   magnet_print: Prefer print? Download the free printable posters →
   video_privacy: YouTube connects only when you choose to play a video.
   record_note: Quotes about AI, human control and slowing down.
