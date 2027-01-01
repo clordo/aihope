@@ -3,7 +3,7 @@ id: human-oversight
 kind: page
 title: What does human oversight mean?
 published: true
-checked: '2026-12-20'
+checked: '2027-01-01'
 path: /human-oversight/
 description: People need the information, time and authority to stop an AI system.
 layout: article
@@ -40,6 +40,10 @@ sources:
 - courtlistener-four-states-docket
 - nj-governor-ai-framework-2026
 - alliance-sf-pi-motion-release
+- il-ai-safety-measures-program
+- ny-hochul-raise-act-2026-12-31
+- nj-five-governors-ai-op-ed-2026-12-30
+- wapo-five-governors-ai-op-ed-2026-12-30
 ---
 
 Having a person somewhere in the process is not enough. Meaningful oversight means people can understand what is proposed, question the evidence, and stop the next step.
@@ -54,13 +58,13 @@ Paul Christiano, speaking only for himself on November 10, 2026, said: “As we 
 
 ## What current laws require
 
-As checked on December 10, 2026, several frontier-AI laws require disclosure, incident reporting, or whistleblower protections. They do not, by themselves, limit how fast AI is developed. None of them is a pause. Check them again monthly. Federal preemption was not reviewed here.
+The Illinois and New York laws described below were reviewed on January 1, 2027; the California law and the EU rules were reviewed on December 10, 2026. These laws and rules center on published safety frameworks, disclosure, incident reporting, or whistleblower protections. They do not, by themselves, limit how fast AI is developed. None of them is a pause.
 
 [California SB 53](source:ca-sb53-status) was chaptered on September 29, 2025, as a non-urgency statute, so it took effect January 1, 2026. The [Governor’s signing statement](source:ca-sb53-governor) says it requires large frontier developers to publish a safety framework, report critical safety incidents, and protect whistleblowers. Some reporting duties in the bill text are dated 2027.
 
-[Illinois SB 315](source:il-sb315-act) was signed July 6, 2026, and takes effect January 1, 2027. The [Governor’s office](source:il-sb315-governor) says it is the first state law requiring regular independent third-party safety audits of covered systems. In the act, that audit duty begins January 1, 2028, or 90 days after a developer first qualifies, whichever is later. Those audits are not underway under this statute.
+[Illinois SB 315](source:il-sb315-act), Public Act 104-0538, was signed July 6, 2026, and took effect January 1, 2027, under Section 99. The [Governor’s office](source:il-sb315-governor) says it is the first state law requiring regular independent third-party safety audits of covered systems. Since January 1, 2027, large frontier developers must have a current disclosure statement on file with the [Illinois Emergency Management Agency and Office of Homeland Security](source:il-ai-safety-measures-program) to develop, deploy or operate a frontier model in Illinois. In the act, the independent-audit duty begins January 1, 2028, or 90 days after a developer first qualifies as a large frontier developer, whichever is later. Those audits are not yet required under this statute.
 
-[New York’s RAISE Act](source:ny-raise-statute) shows an effective date of January 1, 2027. The [Governor’s December 19, 2025 announcement](source:ny-raise-governor) says she signed it, describes agreed-upon chapter amendments, and says large developers must publish safety protocols and report incidents within 72 hours. This page does not state a later date for a chapter-amendment signature, because that date was not confirmed on an official page.
+[New York’s RAISE Act](source:ny-raise-statute), Article 44-B of the General Business Law, took effect on January 1, 2027. On December 31, 2026, [Governor Kathy Hochul’s office](source:ny-hochul-raise-act-2026-12-31) said the largest AI developers must register with the State by January 1, 2027, and comply with New York’s requirements on transparency, safety and incident reporting. The [Governor’s December 19, 2025 announcement](source:ny-raise-governor) says she signed the legislation, describes agreed-upon chapter amendments, and says large developers must publish safety protocols and report incidents within 72 hours, with an oversight office in the Department of Financial Services.
 
 The European Commission’s [General-Purpose AI Code of Practice](source:eu-gpai-code) is a voluntary tool, published July 10, 2025. Signing it is not, by itself, proof of compliance. [Commission enforcement powers](source:eu-gpai-enforcement) for providers of the most advanced models entered application on August 2, 2026. The code does not require a pause.
 
@@ -86,9 +90,11 @@ On December 16, 2026, Sen. Mark Kelly’s office said he introduced three bills.
 
 On December 17, 2026, the [Office of the Governor of New Jersey](source:nj-governor-ai-framework-2026) said Governor Mikie Sherrill unveiled an AI safety framework and, with Senate President Scutari and Assembly Speaker Coughlin, announced a joint effort to translate those principles into comprehensive policy action. The release says: “The framework outlines five principles that contain and address the serious risks posed by powerful frontier AI models: 1. The state must know about imminent risks and have “kill procedures” to stop them, 2. Big tech must pay when they cause harm, 3. Humans must stay in control of advanced AI models, 4. Frontier companies must be subjected to independent and rigorous safety testing, and 5. The state must bolster its cybersecurity defenses to meet evolving AI threats.” It says that in the coming months the administration will work with the Legislature, as well as take executive action, to advance these principles into law. The third principle’s longer note says humans need to have their hands on the steering wheel, and that government needs visibility into frontier AI companies’ work on recursive self-improvement as well as the authority to slow down development and stop dangerous deployments. This is a state policy framework and a legislative commitment. It is not enacted law. A press release is not enactment.
 
+On December 30, 2026, New Jersey Governor Mikie Sherrill and the governors of Pennsylvania, Delaware, Virginia and Maryland published a [joint op-ed in The Washington Post](source:wapo-five-governors-ai-op-ed-2026-12-30), proposing a common AI framework that the [New Jersey Governor’s Office](source:nj-five-governors-ai-op-ed-2026-12-30) says is largely based on Sherrill’s December 17 framework. They wrote: “There should be “kill procedures” so governments can order AI companies to immediately shut down rogue systems that are threatening people’s lives.” They also called for oversight of companies’ attempts to automate AI development and the authority to stop companies from cutting humans out of the process. The op-ed presents a proposed framework, not law. [Read the January 1 update](/updates/ai-oversight-january-1/).
+
 ## A lawsuit is not an order
 
-On December 16, 2026, four state attorneys general sued several AI companies in federal court in Rhode Island. Among other relief, the complaint asks the court to “Preliminarily and permanently enjoin Defendants from relying on AI to lead or fully replace humans in developing High-Risk AI unless and until Defendants establish that such practices do not pose a meaningful risk to public safety.” A lawsuit is a request to a court, not a law or an order. As checked on December 20, 2026, the [federal court docket](source:courtlistener-four-states-docket) says responses to the preliminary-injunction motion are due December 30, 2026. [Read the update](/updates/four-states-ai-lawsuit/).
+On December 16, 2026, four state attorneys general sued several AI companies in federal court in Rhode Island. Among other relief, the complaint asks the court to “Preliminarily and permanently enjoin Defendants from relying on AI to lead or fully replace humans in developing High-Risk AI unless and until Defendants establish that such practices do not pose a meaningful risk to public safety.” A lawsuit is a request to a court, not a law or an order. As checked on January 1, 2027, the [federal court docket](source:courtlistener-four-states-docket) still lists December 30, 2026, as the date responses to the preliminary-injunction motion were due. On December 30, 2026, the Machine Intelligence Research Institute filed a motion for leave to file an amicus brief; responses to that motion are due January 13, 2027. The docket lists a December 31, 2026, entry as “Extension of Time to File Response/Reply”, without publicly showing which filing it concerns or a new date. [Read the update](/updates/four-states-ai-lawsuit/).
 
 On December 17, 2026, [The Alliance for Secure AI](source:alliance-sf-pi-motion-release) said a nonprofit coalition asked the Superior Court of California, County of San Francisco, for a preliminary injunction. The release says the plaintiffs ask the court to block further development or deployment of AI models more capable than each company’s most capable model as of their Nov. 12, 2026 complaint, and to halt further automation of AI research and development, known as recursive self-improvement. This is a filed motion as described in that press release. It is not a court order. [Read the update](/updates/alliance-sf-pi-motion/).
 
