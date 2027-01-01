@@ -90,6 +90,7 @@ async fn the_remaining_pages_are_real_html_routes(app: Application) {
         "/updates/house-ai-framework-wiener/",
         "/updates/suleyman-ai-oversight-december-30/",
         "/updates/ai-oversight-december-31/",
+        "/updates/ai-oversight-january-1/",
         "/updates/metr-anthropic-assessments/",
         "/updates/fmf-accord-progress/",
         "/human-oversight/",
@@ -250,7 +251,8 @@ async fn new_sourced_material_stays_attributed_and_limited(app: Application) {
         .await
         .assert_ok()
         .assert_see("January 1, 2027")
-        .assert_see("not confirmed on an official page")
+        .assert_see("took effect on January 1, 2027")
+        .assert_dont_see("not confirmed on an official page")
         .assert_see("does not require a pause")
         .assert_see("It is not a cap in force")
         .assert_see("the capacity to enforce a cap on the development and use of RSI")
@@ -531,7 +533,8 @@ async fn the_four_states_lawsuit_update_is_a_request_and_is_in_the_feed(app: App
         .assert_see("Four states sue AI companies over high-risk models")
         .assert_see("Case 1:26-cv-00944")
         .assert_see("111 pages")
-        .assert_see("They are not findings, and no court has ruled")
+        .assert_see("They are not findings.")
+        .assert_dont_see("no court has ruled")
         .assert_see("A request is not an order")
         .assert_see("a process by which existing AI models autonomously build the next generation of AI models")
         .assert_see("dramatically multiplies the likelihood that humans will not be able to understand or control future AI systems")
@@ -580,7 +583,8 @@ async fn the_four_states_lawsuit_update_is_a_request_and_is_in_the_feed(app: App
         .assert_see("A lawsuit is not an order")
         .assert_see("A lawsuit is a request to a court, not a law or an order.")
         .assert_see_html("href=\"/updates/four-states-ai-lawsuit/\"")
-        .assert_see("responses to the preliminary-injunction motion are due December 30, 2026")
+        .assert_see("still lists December 30, 2026, as the date responses to the preliminary-injunction motion were due")
+        .assert_dont_see("responses to the preliminary-injunction motion are due December 30, 2026")
         .assert_see("It is not a cap in force");
     app.get("/sources/")
         .await
@@ -701,6 +705,7 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
             "https://aihope.fyi/",
             "https://aihope.fyi/corrections/",
             "https://aihope.fyi/updates/ai-oversight-december-31/",
+            "https://aihope.fyi/updates/ai-oversight-january-1/",
             "https://aihope.fyi/updates/alliance-sf-pi-motion/",
             "https://aihope.fyi/updates/anthropic-ai-rd-automation/",
             "https://aihope.fyi/updates/anthropic-aird-risk-update/",
@@ -742,6 +747,18 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
         .iter()
         .position(|item| item.path == "https://aihope.fyi/updates/ai-oversight-december-31/")
         .expect("December 31 oversight update should be in the feed");
+    let january_1_at = items
+        .iter()
+        .position(|item| item.path == "https://aihope.fyi/updates/ai-oversight-january-1/")
+        .expect("January 1 oversight update should be in the feed");
+    let lawsuit_january_at = items
+        .iter()
+        .position(|item| item.path == "https://aihope.fyi/updates/four-states-ai-lawsuit/")
+        .expect("four-state lawsuit update should be in the feed");
+    assert!(
+        january_1_at < lawsuit_january_at && lawsuit_january_at < december_31_at,
+        "January 1 update articles should come first, ordered by path: january_1 {january_1_at}, lawsuit {lawsuit_january_at}, december_31 {december_31_at}"
+    );
     let corrections_at = items
         .iter()
         .position(|item| item.path == "https://aihope.fyi/corrections/")
@@ -907,8 +924,15 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     let fmf_at = body
         .find(fmf_href)
         .expect("FMF Accord progress update should be listed");
+    let january_1_href = "href=\"&#x2f;updates&#x2f;ai-oversight-january-1&#x2f;\"";
+    assert_eq!(body.matches(january_1_href).count(), 1);
+    let january_1_at = body
+        .find(january_1_href)
+        .expect("January 1 update should be listed");
     assert!(
-        december_31_at < openai_at
+        january_1_at < lawsuit_at
+            && lawsuit_at < december_31_at
+            && december_31_at < openai_at
             && openai_at < suleyman_at
             && suleyman_at < house_ai_at
             && house_ai_at < aird_risk_at
@@ -917,10 +941,10 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
             && metr_at < rd_automation_at
             && rd_automation_at < speed_limit_at
             && speed_limit_at < strike_at
-            && strike_at < alliance_at
-            && alliance_at < lawsuit_at,
+            && strike_at < alliance_at,
         "expected newer checked date first, then path: december-31 {december_31_at}, openai {openai_at}, suleyman {suleyman_at}, house-ai {house_ai_at}, aird-risk {aird_risk_at}, fmf {fmf_at}, metr {metr_at}, rd-automation {rd_automation_at}, speed-limit {speed_limit_at}, strike {strike_at}, alliance {alliance_at}, lawsuit {lawsuit_at}"
     );
+    assert!(body.contains("<time datetime=\"2027-01-01\">Jan 1, 2027</time>"));
     assert!(body.contains("<time datetime=\"2026-12-31\">Dec 31, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-30\">Dec 30, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-29\">Dec 29, 2026</time>"));
@@ -932,7 +956,7 @@ async fn the_newsletter_page_lists_update_articles_newest_first_without_duplicat
     assert!(body.contains("<time datetime=\"2026-12-21\">Dec 21, 2026</time>"));
     assert!(body.contains("<time datetime=\"2026-12-20\">Dec 20, 2026</time>"));
     assert!(
-        body.contains("Last reviewed <time datetime=\"2026-12-31\">Dec 31, 2026</time>"),
+        body.contains("Last reviewed <time datetime=\"2027-01-01\">Jan 1, 2027</time>"),
         "visible Last reviewed date on /updates/ should match the newest listed article"
     );
     assert!(
@@ -1632,9 +1656,9 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
         home_lastmod.as_str() >= "2026-12-24",
         "homepage lastmod should follow the newest published record, got {home_lastmod}"
     );
-    assert_eq!(updates_lastmod, "2026-12-31");
-    assert_eq!(record_lastmod, "2026-12-31");
-    assert_eq!(sources_lastmod, "2026-12-31");
+    assert_eq!(updates_lastmod, "2027-01-01");
+    assert_eq!(record_lastmod, "2027-01-01");
+    assert_eq!(sources_lastmod, "2027-01-01");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",
@@ -1730,6 +1754,12 @@ async fn the_car_magnet_is_listed_as_a_magnet_with_the_owner_supplied_etsy_link(
         .assert_see_html(prevent_markdown_listing)
         .assert_see("/share/#car-magnet")
         .assert_see("/share/#car-magnet-prevent-extinction")
+        .assert_see_html("<a href=\"https://yourtorstore.etsy.com/listing/4644818750\" rel=\"noopener noreferrer\">Get the blue car magnet</a>")
+        .assert_see_html("<a href=\"/share/#car-magnet\" rel=\"noopener noreferrer\">blue magnet on the Share page</a>")
+        .assert_see_html("<a href=\"https://www.etsy.com/listing/4651895354/prevent-extinction-demand-human\" rel=\"noopener noreferrer\">Get the Prevent Extinction car magnet</a>")
+        .assert_see_html("<a href=\"/share/#car-magnet-prevent-extinction\" rel=\"noopener noreferrer\">Prevent Extinction magnet on the Share page</a>")
+        .assert_dont_see_html(">Get the car magnet</a>")
+        .assert_dont_see_html(">Share page</a>")
         .assert_dont_see("adhesive sticker")
         .assert_dont_see("decal")
         .assert_dont_see("car sticker")
@@ -2127,7 +2157,7 @@ async fn december_31_additions_stay_within_their_sources(app: Application) {
         .assert_ok()
         .assert_see("Amodei urges stronger AI security, even if development slows")
         .assert_see_html("href=\"&#x2f;updates&#x2f;ai-oversight-december-31&#x2f;\"")
-        .assert_see_html("Last reviewed <time datetime=\"2026-12-31\">Dec 31, 2026</time>");
+        .assert_see_html("Last reviewed <time datetime=\"2027-01-01\">Jan 1, 2027</time>");
     for path in ["/feed.xml", "/sitemap.xml"] {
         app.get(path)
             .await
@@ -2141,6 +2171,7 @@ async fn update_articles_link_back_to_all_updates(app: Application) {
     let link = "<a class=\"back-link\" href=\"/updates/\">← All updates</a>";
     let updates = [
         "/updates/ai-oversight-december-31/",
+        "/updates/ai-oversight-january-1/",
         "/updates/alliance-sf-pi-motion/",
         "/updates/anthropic-ai-rd-automation/",
         "/updates/anthropic-aird-risk-update/",
@@ -2200,5 +2231,96 @@ async fn update_articles_link_back_to_all_updates(app: Application) {
             !body.contains("← All updates"),
             "{path} should not show the updates back link"
         );
+    }
+}
+
+#[laravel::test]
+async fn january_1_additions_stay_within_their_sources(app: Application) {
+    app.get("/updates/ai-oversight-january-1/")
+        .await
+        .assert_ok()
+        .assert_see("Five governors propose AI oversight framework as New York and Illinois laws take effect")
+        .assert_see("Five Democratic governors published a joint AI framework on December 30, 2026. New York’s RAISE Act and Illinois’s AI Safety Measures Act took effect on January 1, 2027.")
+        .assert_see("Third, humans must remain in control. AI companies are racing to develop a capability known as recursive self-improvement, which would enable AI to construct models without supervision. Humans must keep their hands on the steering wheel. That requires oversight into companies’ attempts to automate development and the authority to stop them from cutting humans out of the process. Letting technology build itself is too big a decision for any one company to make on its own.")
+        .assert_see("There should be “kill procedures” so governments can order AI companies to immediately shut down rogue systems that are threatening people’s lives.")
+        .assert_see("This is an op-ed presenting a proposed policy framework. It is not law, and it does not itself impose requirements on AI companies.")
+        .assert_see("New York’s")
+        .assert_see_html(">RAISE Act</a> took effect on January 1, 2027.")
+        .assert_see("also took effect on January 1, 2027")
+        .assert_see("The independent-audit duty begins January 1, 2028, or 90 days after a developer first qualifies as a large frontier developer, whichever is later.")
+        .assert_see("As checked on January 1, 2027")
+        .assert_see("On December 30, 2026, the Machine Intelligence Research Institute filed Document 43, a motion for leave to file an amicus brief")
+        .assert_see("responses to that motion are due by January 13, 2027")
+        .assert_see("Document 46 as “Extension of Time to File Response/Reply”")
+        .assert_see("the public entry does not say which filing the extension concerns or give a new date.")
+        .assert_see_html("href=\"https://www.nj.gov/governor/news/2026/20261230a.shtml\"")
+        .assert_see_html("href=\"https://www.washingtonpost.com/opinions/2026/12/30/five-democratic-governors-rein-ai-before-its-too-late/\"")
+        .assert_see_html("href=\"https://www.governor.ny.gov/news/governor-hochul-announces-new-policies-taking-effect-2027-protect-new-yorkers-against-online\"")
+        .assert_see_html("href=\"https://iemaohs.illinois.gov/hs/ai-safety-measures-act.html\"")
+        .assert_see_html("href=\"https://www.nysenate.gov/legislation/laws/GBS/A44-B\"")
+        .assert_see_html("href=\"https://www.ilga.gov/documents/legislation/PublicActs/104/104-0538.htm\"")
+        .assert_see_html("href=\"https://gov-pritzker-newsroom.prezly.com/gov-pritzker-signs-nation-leading-artificial-intelligence-safety-law\"")
+        .assert_see_html("href=\"https://www.courtlistener.com/docket/75520540/state-of-rhode-island-v-openai-foundation/\"")
+        .assert_see_html("href=\"/updates/four-states-ai-lawsuit/\"")
+        .assert_see_html("href=\"/human-oversight/\"")
+        .assert_dont_see("READY")
+        .assert_dont_see("source:")
+        .assert_dont_see("editorial note")
+        .assert_dont_see("verified by")
+        .assert_dont_see("H.R. 11453")
+        .assert_dont_see("Frontier Model Forum");
+    app.get("/on-the-record/")
+        .await
+        .assert_ok()
+        .assert_see("Third, humans must remain in control. AI companies are racing to develop a capability known as recursive self-improvement, which would enable AI to construct models without supervision. Humans must keep their hands on the steering wheel. That requires oversight into companies’ attempts to automate development and the authority to stop them from cutting humans out of the process. Letting technology build itself is too big a decision for any one company to make on its own.")
+        .assert_see("Mikie Sherrill, Josh Shapiro, Matt Meyer, Abigail Spanberger and Wes Moore")
+        .assert_see("Governors of New Jersey, Pennsylvania, Delaware, Virginia and Maryland")
+        .assert_see("December 30, 2026")
+        .assert_see_html("id=\"five-governors-rsi-2026-12-30\"");
+    app.get("/sources/")
+        .await
+        .assert_ok()
+        .assert_see("Governor Sherrill Announces Joint Effort on AI Safety with Other Governors")
+        .assert_see("Office of the Governor of New Jersey")
+        .assert_see_html("id=\"nj-five-governors-ai-op-ed-2026-12-30\"")
+        .assert_see("Five Democratic governors: Rein in AI before it’s too late")
+        .assert_see("The Washington Post")
+        .assert_see_html("id=\"wapo-five-governors-ai-op-ed-2026-12-30\"")
+        .assert_see("Governor Hochul Announces New Policies Taking Effect in 2027 to Protect New Yorkers Against Online Harms, Put Money Back in Pockets and Protect Workers")
+        .assert_see("Office of the Governor of New York")
+        .assert_see_html("id=\"ny-hochul-raise-act-2026-12-31\"")
+        .assert_see("Artificial Intelligence Safety Measures Program")
+        .assert_see("Illinois Emergency Management Agency and Office of Homeland Security")
+        .assert_see_html("id=\"il-ai-safety-measures-program\"");
+    app.get("/human-oversight/")
+        .await
+        .assert_ok()
+        .assert_see("was signed July 6, 2026, and took effect January 1, 2027, under Section 99")
+        .assert_see("Article 44-B of the General Business Law, took effect on January 1, 2027")
+        .assert_see("The op-ed presents a proposed framework, not law.")
+        .assert_see_html("href=\"/updates/ai-oversight-january-1/\"")
+        .assert_dont_see("takes effect January 1, 2027")
+        .assert_dont_see("shows an effective date of January 1, 2027")
+        .assert_dont_see("Check them again monthly");
+    app.get("/updates/four-states-ai-lawsuit/")
+        .await
+        .assert_ok()
+        .assert_see("As checked on January 1, 2027")
+        .assert_see("lists no ruling on the claims or on the requested injunctions")
+        .assert_see("responses to that motion are due by January 13, 2027")
+        .assert_see("Document 46 as “Extension of Time to File Response/Reply”")
+        .assert_dont_see("As checked on December 20, 2026")
+        .assert_dont_see("the docket was last updated December 17, 2026");
+    app.get("/updates/")
+        .await
+        .assert_ok()
+        .assert_see("Five governors propose AI oversight framework as New York and Illinois laws take effect")
+        .assert_see_html("href=\"&#x2f;updates&#x2f;ai-oversight-january-1&#x2f;\"")
+        .assert_see_html("Last reviewed <time datetime=\"2027-01-01\">Jan 1, 2027</time>");
+    for path in ["/feed.xml", "/sitemap.xml"] {
+        app.get(path)
+            .await
+            .assert_ok()
+            .assert_see("https://aihope.fyi/updates/ai-oversight-january-1/");
     }
 }
