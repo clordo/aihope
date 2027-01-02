@@ -13,7 +13,6 @@ document.querySelectorAll("[data-video]").forEach((preview) => {
     player.title = title;
     player.referrerPolicy = "strict-origin-when-cross-origin";
     player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    player.allowFullscreen = true;
     player.src = "https://www.youtube-nocookie.com/embed/" + video + "?autoplay=1";
     button.replaceWith(player);
     player.focus();
