@@ -20,7 +20,7 @@
             <blockquote><p>{{ statement.data.excerpt }}</p></blockquote>
             <figcaption>
                 <strong>{{ statement.data.speaker }}</strong>{% if statement.data.organization != statement.data.speaker %} · {{ statement.data.organization }}{% endif %}
-                <span class="small">{{ statement.data.source_date }} · <a href="{{ statement.data.source_records[0].url }}">{{ site.labels.source }}</a> · {{ reviewed(statement) }}</span>
+                <span class="small">{{ statement.data.source_date }} · <a href="{{ statement.data.source_records[0].url }}" aria-label="{{ site.labels.source }}: {{ statement.data.speaker }}, {{ statement.data.source_date }}, {{ statement.data.title }}">{{ site.labels.source }}</a> · {{ reviewed(statement) }}</span>
             </figcaption>
             {% if statement.html %}<div class="quote-note prose">{{ statement.html|safe }}</div>{% endif %}
         </figure>

@@ -3,7 +3,7 @@ id: corrections
 kind: page
 title: Corrections
 published: true
-checked: '2026-12-30'
+checked: '2027-01-02'
 path: /corrections/
 description: Spot a mistake? Please link the original source.
 layout: article
@@ -11,6 +11,8 @@ feed: true
 ---
 
 [Suggest a correction]({{repository}}/issues/new?template=factual-correction.yml) with the passage, original source and proposed change. Edits remain visible in [Git history]({{repository}}/commits/main/).
+
+**January 2, 2027:** the Sacramento listing previously titled “Freeze AI Ice Cream Rally @ Sacramento” now uses the organizer’s current title, “Sacramento Day of Action: Demonstration to Freeze AI at the Governor Inauguration & Vigil at the Governor's Mansion.” The listing previously gave Wednesday, January 6, 2027, 12:00 PM–3:00 PM PST, location to be announced, and hosts Joseph Miller and Isha Harris. The current listing gives Monday, January 4, 2027, 11:00 AM–6:30 PM PST, Sacramento Memorial Auditorium, 1515 J St, Sacramento, CA 95814, with the demonstration on the sidewalk at the corner of 15th & J, and hosts Isha Harris, Emily O'Keefe, March to Freeze AI, Sophia Stanzo and Stop The AI Race. Source: [the Luma listing](https://luma.com/safeai-wy64), checked January 2, 2027.
 
 **December 30, 2026:** the [note on OpenAI’s EIM-1 incident](/updates/openai-eim1-goal-drift/) now includes OpenAI’s December 23, 2026 update. The note previously said the findings were preliminary and quoted OpenAI’s December 20 statement that it had paused use of the model apart from the investigation and necessary safety testing. OpenAI now says it decided to resume internal use under more restrictive conditions. The note’s quotations also now use the current spelling “EIM-1” instead of “EIM1”. Source: [OpenAI’s misalignment report](source:openai-eim1-goal-drift-2026-12-20), checked December 30, 2026.
 

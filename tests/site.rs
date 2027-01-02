@@ -763,9 +763,13 @@ async fn the_feed_lists_newer_items_before_older_ones(app: Application) {
         .iter()
         .position(|item| item.path == "https://aihope.fyi/corrections/")
         .expect("corrections page should be in the feed");
+    assert_eq!(
+        corrections_at, 0,
+        "the January 2 corrections page should be the newest feed item, got index {corrections_at}"
+    );
     assert!(
-        openai_at < corrections_at && suleyman_at < corrections_at,
-        "same-day update articles should appear before other pages: openai {openai_at}, suleyman {suleyman_at}, corrections {corrections_at}"
+        openai_at < suleyman_at,
+        "same-day update articles should stay ordered by path: openai {openai_at}, suleyman {suleyman_at}"
     );
     assert!(
         december_31_at < openai_at && december_31_at < suleyman_at,
@@ -1192,7 +1196,9 @@ async fn december_23_additions_stay_within_their_sources(app: Application) {
         .assert_ok()
         .assert_see("How AI is changing AI research")
         .assert_see("March to Freeze AI")
-        .assert_see("Freeze AI Ice Cream Rally @ Sacramento")
+        .assert_see(
+            "Sacramento Day of Action: Demonstration to Freeze AI at the Governor Inauguration",
+        )
         .assert_see_html("id=\"anthropic-ai-changing-ai-research\"")
         .assert_see_html(
             "https:&#x2f;&#x2f;www.anthropic.com&#x2f;research&#x2f;ai-changing-ai-research",
@@ -1214,10 +1220,16 @@ async fn december_23_additions_stay_within_their_sources(app: Application) {
         .assert_ok()
         .assert_see("March to Freeze AI — San Francisco")
         .assert_see("March to Freeze AI — London")
-        .assert_see("Freeze AI Ice Cream Rally @ Sacramento")
+        .assert_see(
+            "Sacramento Day of Action: Demonstration to Freeze AI at the Governor Inauguration",
+        )
         .assert_see("San Francisco · confirm assembly point with organizer")
         .assert_see("London · confirm assembly point with organizer")
-        .assert_see("Sacramento · location to be announced")
+        .assert_see("Sacramento Memorial Auditorium, 1515 J St, Sacramento, CA 95814")
+        .assert_see("demonstration on the sidewalk at the corner of 15th &amp; J")
+        .assert_dont_see("Freeze AI Ice Cream Rally @ Sacramento")
+        .assert_dont_see("Sacramento · location to be announced")
+        .assert_dont_see("Joseph Miller")
         .assert_dont_see("To Be Announced · confirm assembly point with organizer")
         .assert_see("March to Freeze AI")
         .assert_see_html("https://marchtofreeze.ai/")
@@ -1658,7 +1670,7 @@ async fn aggregate_pages_report_the_newest_rendered_review_date(app: Application
     );
     assert_eq!(updates_lastmod, "2027-01-01");
     assert_eq!(record_lastmod, "2027-01-01");
-    assert_eq!(sources_lastmod, "2027-01-01");
+    assert_eq!(sources_lastmod, "2027-01-02");
     assert_ne!(
         sitemap_lastmod(&sitemap, "https://aihope.fyi/"),
         "2026-12-10",
@@ -2323,4 +2335,61 @@ async fn january_1_additions_stay_within_their_sources(app: Application) {
             .assert_ok()
             .assert_see("https://aihope.fyi/updates/ai-oversight-january-1/");
     }
+}
+
+#[laravel::test]
+async fn on_the_record_source_links_have_distinct_accessible_names(app: Application) {
+    let body = app.get("/on-the-record/").await.assert_ok().text();
+    let mut labels = Vec::new();
+    let mut rest = body.as_str();
+    while let Some(start) = rest.find("aria-label=\"Source: ") {
+        let after = &rest[start + "aria-label=\"".len()..];
+        let end = after.find('"').expect("source aria-label should close");
+        labels.push(after[..end].to_owned());
+        rest = &after[end + 1..];
+    }
+    assert!(
+        labels.len() >= 41,
+        "expected a Source aria-label on each on-the-record statement, got {}",
+        labels.len()
+    );
+    let visible_source_links = body.matches(">Source</a>").count();
+    assert_eq!(
+        visible_source_links,
+        labels.len(),
+        "visible Source text should stay on every labeled source link"
+    );
+    assert!(
+        !body.contains(">Source</a>") || body.contains("aria-label=\"Source: "),
+        "Source links should not rely on the visible word alone"
+    );
+    let mut unique = labels.clone();
+    unique.sort();
+    unique.dedup();
+    assert_eq!(
+        unique.len(),
+        labels.len(),
+        "each Source link needs a distinct accessible name"
+    );
+    assert!(
+        labels.iter().any(|label| label.contains("Paul Christiano")
+            && label.contains("November 10, 2026")
+            && label.contains("Oversight thins as AI research is automated")),
+        "Christiano statements that share a date still need distinct names"
+    );
+    assert!(
+        labels.iter().any(|label| label.contains("Dario Amodei")
+            && label.contains("December 13, 2026")
+            && label.contains("A snowball effect in making the next model")),
+        "Amodei statements that share a date still need distinct names"
+    );
+    assert!(
+        labels
+            .iter()
+            .any(|label| label.contains("Sen. Bernie Sanders")
+                && label.contains("December 27, 2026")
+                && label
+                    .contains("A televised call to pause advanced AI and ban superintelligence")),
+        "Sanders statements that share a date still need distinct names"
+    );
 }

@@ -431,11 +431,32 @@ fn march_to_freeze_event_records_keep_organizer_wording_and_omit_counts() {
         assert!(!text.contains("SB 27 would"));
     }
     let sacramento = fs::read_to_string("content/events/freeze-ai-sacramento-rally.md").unwrap();
-    assert!(sacramento.contains("Joseph Miller and Isha Harris"));
-    assert!(sacramento.contains("location: Sacramento · location to be announced"));
-    assert!(sacramento.contains("The listing gives the location as To Be Announced."));
+    assert!(sacramento.contains(
+        "Sacramento Day of Action: Demonstration to Freeze AI at the Governor Inauguration & Vigil at the Governor's Mansion"
+    ));
+    assert!(sacramento.contains("start: '2027-01-04T11:00:00-08:00'"));
+    assert!(sacramento.contains("end: '2027-01-04T18:30:00-08:00'"));
+    assert!(sacramento.contains(
+        "location: \"Sacramento Memorial Auditorium, 1515 J St, Sacramento, CA 95814 (demonstration on the sidewalk at the corner of 15th & J)\""
+    ));
+    assert!(sacramento.contains(
+        "Isha Harris, Emily O'Keefe, March to Freeze AI, Sophia Stanzo and Stop The AI Race"
+    ));
+    assert!(sacramento.contains("11:00 AM to 2:00 PM"));
+    assert!(sacramento.contains("corner of 15th & J"));
+    assert!(sacramento.contains("Governor's Mansion, 1526 H St"));
+    assert!(sacramento.contains("5:00 PM"));
+    assert!(sacramento.contains("call a special legislative session and pass AB 1 and SB 27"));
+    assert!(sacramento.contains("https://luma.com/earlybus"));
+    assert!(sacramento.contains("https://luma.com/bus"));
     assert!(sacramento.contains(
         "Consult the organizer for the assembly point, accessibility and registration updates."
     ));
+    assert!(!sacramento.contains("Joseph Miller"));
+    assert!(!sacramento.contains("January 6, 2027"));
+    assert!(!sacramento.contains("location to be announced"));
+    assert!(!sacramento.contains("53 Going"));
     assert!(!sacramento.contains("6 Going"));
+    assert!(!sacramento.contains("AB 1 would"));
+    assert!(!sacramento.contains("SB 27 would"));
 }
